@@ -200,6 +200,58 @@ export const FILMS=[
   ]
  },
  {
+  "id": "west-side-story",
+  "t": "West Side Story",
+  "y": 1961,
+  "d": "Robert Wise, Jerome Robbins",
+  "c": [
+   "Natalie Wood",
+   "Richard Beymer",
+   "Rita Moreno",
+   "George Chakiris"
+  ],
+  "q": "A gang that don’t own the street is nothin’!",
+  "by": "Action",
+  "p": "West 68th Street",
+  "a": "W. 68th St between Amsterdam and West End Aves, Manhattan",
+  "ll": [
+   -73.98343,
+   40.77562
+  ],
+  "k": "Filmed here",
+  "line": "The street has gone. The playground, across town on East 110th, is still there.",
+  "b": "Manhattan",
+  "why": {
+   "text": "These blocks were about to be torn down to make way for Lincoln Center and new apartments. So the crew could knock through walls, build fences and paint graffiti wherever they liked.",
+   "src": "https://artsandculture.google.com/story/the-making-of-west-side-story-the-movie/7QWRH6l99m7SJQ"
+  },
+  "story": {
+   "text": "The opening dance jumps across town. The street is West 68th, but the playground is on East 110th. Jerome Robbins said his dancers leapt on the West Side and landed on the East Side.",
+   "src": "https://popspotsnyc.com/west_side_story"
+  },
+  "now": {
+   "text": "That stretch of West 68th Street is gone, replaced by the Lincoln Towers apartments. The playground on East 110th is still there.",
+   "src": "https://movie-locations.com/movies/w/West-Side-Story-1961.php"
+  },
+  "details": [
+   {
+    "title": "The leap",
+    "text": "To make the dancers fly, the directors dug a shallow hole in the ground, put the camera in it and pointed it up at them.",
+    "src": "https://lincolncenter.org/article/the-ground-beneath-lessemgreaterwest-side-storylessemgreater"
+   },
+   {
+    "title": "The paint",
+    "text": "Two Sharks tip paint over the Jets. After every take the dancers had to change all their clothes, so it took hours, and by evening they had the giggles.",
+    "src": "https://popspotsnyc.com/west_side_story"
+   },
+   {
+    "title": "The jeans and sneakers",
+    "text": "The jeans were strengthened for dancing, then dyed and painted to look worn out. The shoes came from Keds and Capezio.",
+    "src": "https://artsandculture.google.com/story/pwWx1MvzC-_XLw"
+   }
+  ]
+ },
+ {
   "id": "midnight-cowboy",
   "t": "Midnight Cowboy",
   "y": 1969,

@@ -1060,5 +1060,48 @@
    "That real shops buzz visitors in comes from The Ringer; the single door on the set comes from the directors in DGA Quarterly.",
    "'Still trades' rests on 2019 reporting. Not checked in person."
   ]
+ },
+ "west-side-story": {
+  "why": {
+   "text": "These blocks were about to be torn down to make way for Lincoln Center and new apartments. So the crew could knock through walls, build fences and paint graffiti wherever they liked.",
+   "src": "https://artsandculture.google.com/story/the-making-of-west-side-story-the-movie/7QWRH6l99m7SJQ",
+   "conf": "high"
+  },
+  "story": {
+   "text": "The opening dance jumps across town. The street is West 68th, but the playground is on East 110th. Jerome Robbins said his dancers leapt on the West Side and landed on the East Side.",
+   "src": "https://popspotsnyc.com/west_side_story",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The leap",
+    "text": "To make the dancers fly, the directors dug a shallow hole in the ground, put the camera in it and pointed it up at them.",
+    "src": "https://lincolncenter.org/article/the-ground-beneath-lessemgreaterwest-side-storylessemgreater",
+    "conf": "high"
+   },
+   {
+    "title": "The paint",
+    "text": "Two Sharks tip paint over the Jets. After every take the dancers had to change all their clothes, so it took hours, and by evening they had the giggles.",
+    "src": "https://popspotsnyc.com/west_side_story",
+    "conf": "medium"
+   },
+   {
+    "title": "The jeans and sneakers",
+    "text": "The jeans were strengthened for dancing, then dyed and painted to look worn out. The shoes came from Keds and Capezio.",
+    "src": "https://artsandculture.google.com/story/pwWx1MvzC-_XLw",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "That stretch of West 68th Street is gone, replaced by the Lincoln Towers apartments. The playground on East 110th is still there.",
+   "src": "https://movie-locations.com/movies/w/West-Side-Story-1961.php",
+   "conf": "medium"
+  },
+  "corrections": [
+   "The set joins two places: West 68th Street, and the playground on East 110th Street between Second and Third Avenues (Wikipedia and movie-locations.com agree).",
+   "The final scene at the playground was filmed on a studio copy of it.",
+   "The paint story comes from one fan site relaying the actors' own accounts.",
+   "The Lincoln Towers replacement comes from Google Arts & Culture; the surviving playground from movie-locations.com. Neither was checked in person."
+  ]
  }
 }
