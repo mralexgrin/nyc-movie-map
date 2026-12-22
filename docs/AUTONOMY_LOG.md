@@ -4,7 +4,7 @@
 **Decisions**
 - Direction: "New York is the set". Alternatives set aside: retouched stills (rights), flat illustration (too close to the sketch).
 - 3D is drawn live with three.js, not pre-rendered video: you can look around, and the whole site stays small.
-- Live since 22 December 2026, approved by the owner. GitHub Pages serves the branch `autonomous/product-improvements`, so every push there goes live. Switch it to `main` once the pull request is merged.
+- Live since 22 December 2026, approved by the owner. GitHub Pages serves `main`, so a change goes live when its pull request is merged.
 - Nine films have no reliable account of why the place was chosen. Those show what happened there instead.
 - Pins moved or added where research showed the old one was wrong: see `tools/films.mjs`.
 - The daily game has no streaks or reminders on purpose: come back because it is fun, not to protect a number.
