@@ -1,0 +1,15 @@
+// The pace part of the visitor test: draws only when needed, eases off on a slow phone, tidies up, and comes back after the phone takes the graphics chip away.
+export default async function({b,ok,go,title,U}){
+ const frames=()=>b.js("APP.st.calls.frame"),live=()=>b.until("APP.st?.set&&!document.querySelector('#cover').classList.contains('on')&&!document.querySelector('#curtain').classList.contains('on')"),pace=(ms,n)=>b.js(`(()=>{for(let i=0;i<${n*24};i++)APP.st.pace(${ms});return APP.st.quality})()`);
+ await b.open(U+'#map','window.APP');await title('Every set, where it belongs');await b.sleep(2600);let a=await frames();await b.sleep(700);ok('a still map is not redrawn',await frames()-a<=2,await frames()-a);
+ await b.js("(async()=>{(await import(location.origin+location.pathname+'js/city.js')).CITY_SET.posts.visible=false})()");await b.sleep(200);ok('a change is noticed',await frames()>a);
+ await go('joker');await title('Joker');await live();a=await frames();await b.sleep(1000);ok('a moving set keeps moving',await frames()-a>8,await frames()-a);
+ // sharpness and shadows give way one step at a time, and return
+ const wide=()=>b.js("document.querySelector('#set').width"),best=await wide();await b.js("APP.st.pause();APP.st.pace(0)");ok('slow frames ease the quality down',await pace(40,5)==5&&await wide()<=best,await wide());ok('and it stays while that helps',await pace(30,2)==5);ok('fast frames bring it back',await pace(16,13)==4);ok('all the way',await pace(16,60)==0&&await wide()==best);
+ await b.js('APP.st.pace(0)');await pace(33,5);ok('a phone that caps its own speed keeps full quality',await pace(33,1)==0&&await pace(33,4)==0);ok('unless it gets slower still',await pace(60,2)>0);await b.js('APP.st.pace(0)');await b.js("dispatchEvent(new Event('hashchange'))");
+ // nothing piles up from set to set
+ const mem=()=>b.js("(({textures,geometries})=>[textures,geometries])(APP.st.gl.info.memory)"),visit=async id=>{await go(id);await b.until("location.hash=='#"+id+"'&&APP.mode=='set'&&document.querySelector('#spots').className=='spots-on'");await live();await b.sleep(150)};
+ await visit('joker');const m0=await mem();for(const id of['big','youve-got-mail','ghostbusters','moonstruck','taxi-driver','joker'])await visit(id);const m1=await mem();ok('old sets are cleared away',m1[0]<=m0[0]+2&&m1[1]<=m0[1]+2,m0+' then '+m1);
+ // the phone takes the graphics chip back while the app is away
+ await go('wall-street');await visit('wall-street');const tone=()=>b.js("(()=>{const s=APP.st,g=s.gl.getContext(),w=g.drawingBufferWidth,h=g.drawingBufferHeight,p=new Uint8Array(w*h*4);s.time(3);s.frame();g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,p);let t=0;for(let i=0;i<p.length;i+=4)t+=p[i]+p[i+1]+p[i+2];return t/(w*h*3)})()"),t0=await tone();
+ await b.js("(async()=>{const x=APP.st.gl.getContext().getExtension('WEBGL_lose_context');x.loseContext();await new Promise(r=>setTimeout(r,300));x.restoreContext();await new Promise(r=>setTimeout(r,700))})()");const t1=await tone();ok('the set comes back after the graphics chip was lost',Math.abs(t1-t0)<2,t0+' then '+t1)}

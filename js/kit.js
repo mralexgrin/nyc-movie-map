@@ -1,7 +1,6 @@
 // The model shop. Every set is built from these parts. Units are metres; y is up; +z faces the camera.
 import * as T from 'three';
 import {RoundedBoxGeometry} from '../vendor/RoundedBoxGeometry.js';
-import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 
 const mats=new Map(),geos=new Map();
 // one material per look, shared by every set
@@ -139,10 +138,18 @@ export function kit(root){
 
 // Fold still parts into one mesh per material, so a phone draws dozens of things instead of a thousand.
 export function bake(root){
- root.updateMatrixWorld(true);const sets=new Map(),gone=[],inv=new T.Matrix4();
- const walk=(e,host)=>{if(e.userData.live)host=e;if(e.isMesh&&!e.userData.keep){const g=e.geometry.index?e.geometry.toNonIndexed():e.geometry.clone();for(const n of Object.keys(g.attributes))if(!['position','normal','uv'].includes(n))g.deleteAttribute(n);
-   g.applyMatrix4(inv.copy(host.matrixWorld).invert().multiply(e.matrixWorld));const key=host.uuid+e.material.uuid+e.castShadow+e.receiveShadow;if(!sets.has(key))sets.set(key,{host,m:e.material,c:e.castShadow,r:e.receiveShadow,g:[]});sets.get(key).g.push(g);gone.push(e)}
-  for(const c of[...e.children])walk(c,host)};
- walk(root,root);for(const e of gone)e.removeFromParent();
- for(const{host,m,c,r,g}of sets.values()){const q=mergeGeometries(g);g.forEach(x=>x.dispose());const e=new T.Mesh(q,m);e.castShadow=c;e.receiveShadow=r;e.userData.own=1;host.add(e)}
+ root.updateMatrixWorld(true);const sets=new Map(),gone=[];
+ const walk=(e,host,back)=>{if(e.userData.live&&e!=host){host=e;back=new T.Matrix4().copy(e.matrixWorld).invert()}
+  if(e.isMesh&&!e.userData.keep){const key=host.id+'|'+e.material.id+'|'+e.castShadow+e.receiveShadow;let s=sets.get(key);if(!s)sets.set(key,s={host,m:e.material,c:e.castShadow,r:e.receiveShadow,parts:[],n:0,i:0,index:false});
+   const g=e.geometry,n=g.attributes.position.count;s.parts.push([g,new T.Matrix4().multiplyMatrices(back,e.matrixWorld)]);s.n+=n;s.i+=g.index?g.index.count:n;if(g.index)s.index=true;gone.push(e)}
+  for(const c of e.children)walk(c,host,back)};
+ walk(root,null,new T.Matrix4());for(const e of gone)e.removeFromParent();
+ const N=new T.Matrix3();
+ for(const s of sets.values()){const P=new Float32Array(s.n*3),Q=new Float32Array(s.n*3),U=s.m.map?new Float32Array(s.n*2):null,I=s.index?new(s.n>65535?Uint32Array:Uint16Array)(s.i):null;let v=0,w=0;
+  for(const[g,M]of s.parts){const p=g.attributes.position.array,q=g.attributes.normal.array,n=p.length/3,m=M.elements,k=N.getNormalMatrix(M).elements;
+   for(let i=0,o=v*3;i<p.length;i+=3,o+=3){let x=p[i],y=p[i+1],z=p[i+2];P[o]=m[0]*x+m[4]*y+m[8]*z+m[12];P[o+1]=m[1]*x+m[5]*y+m[9]*z+m[13];P[o+2]=m[2]*x+m[6]*y+m[10]*z+m[14];
+    x=q[i];y=q[i+1];z=q[i+2];const a=k[0]*x+k[3]*y+k[6]*z,b=k[1]*x+k[4]*y+k[7]*z,c=k[2]*x+k[5]*y+k[8]*z,l=1/(Math.sqrt(a*a+b*b+c*c)||1);Q[o]=a*l;Q[o+1]=b*l;Q[o+2]=c*l}
+   if(U)U.set(g.attributes.uv.array,v*2);if(I){if(g.index){const a=g.index.array;for(let i=0;i<a.length;i++)I[w++]=a[i]+v}else for(let i=0;i<n;i++)I[w++]=v+i}v+=n}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(Q,3));if(U)g.setAttribute('uv',new T.BufferAttribute(U,2));if(I)g.setIndex(new T.BufferAttribute(I,1));
+  const e=new T.Mesh(g,s.m);e.castShadow=s.c;e.receiveShadow=s.r;e.userData.own=1;e.matrixAutoUpdate=false;s.host.add(e)}
 }

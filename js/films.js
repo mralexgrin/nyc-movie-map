@@ -51,6 +51,58 @@ export const FILMS=[
   ]
  },
  {
+  "id": "rear-window",
+  "t": "Rear Window",
+  "y": 1954,
+  "d": "Alfred Hitchcock",
+  "c": [
+   "James Stewart",
+   "Grace Kelly",
+   "Thelma Ritter",
+   "Raymond Burr"
+  ],
+  "q": "We’ve become a race of Peeping Toms.",
+  "by": "Stella",
+  "p": "The courtyard",
+  "a": "125 Christopher St, Manhattan",
+  "ll": [
+   -74.00601,
+   40.73328
+  ],
+  "k": "Set here",
+  "line": "The whole courtyard was built indoors in Hollywood, modeled on this one.",
+  "b": "Manhattan",
+  "why": {
+   "text": "Hitchcock thought about filming in Greenwich Village, then had it rebuilt on a stage instead. Four photographers went to New York to shoot the real thing from every angle, in every weather and light.",
+   "src": "https://www.tcm.com/articles/71575/behind-the-camera-rear-window-1954"
+  },
+  "story": {
+   "text": "The lamps for the giant set once ran so hot that the sprinklers went off and everything went dark. Hitchcock asked for an umbrella, and to be told when the rain stopped.",
+   "src": "https://www.tcm.com/articles/71575/behind-the-camera-rear-window-1954"
+  },
+  "now": {
+   "text": "The film gives a made-up address on West 9th Street. The courtyard that is said to have inspired it is at 125 Christopher Street. It’s private, so look from the sidewalk.",
+   "src": "https://www.brickunderground.com/blog/2014/08/reel_estate_rear_window"
+  },
+  "details": [
+   {
+    "title": "The long lens",
+    "text": "He spots a wedding ring from about 70 feet away. The film camera couldn’t get that shot from his room, so it was swung out over the courtyard on a boom.",
+    "src": "https://theasc.com/articles/hitchcocks-techniques-rear-window"
+   },
+   {
+    "title": "The songwriter",
+    "text": "The man at the piano is Ross Bagdasarian, who wrote real hits and later created the Chipmunks. The visitor winding his clock is Hitchcock.",
+    "src": "https://www.tcm.com/articles/71578/trivia-rear-window-1954"
+   },
+   {
+    "title": "The salesman’s windows",
+    "text": "All 31 apartments were lit for day and for night before filming began. A remote switch worked the lights in each one.",
+    "src": "https://theasc.com/articles/hitchcocks-techniques-rear-window"
+   }
+  ]
+ },
+ {
   "id": "seven-year-itch",
   "t": "The Seven Year Itch",
   "y": 1955,
@@ -144,6 +196,58 @@ export const FILMS=[
     "title": "The Atlas clock",
     "text": "The figure above the door looks like weathered bronze. He is painted wood, made in 1853 by a carver of ship figureheads.",
     "src": "https://daytoninmanhattan.blogspot.com/2011/01/tiffany-cos-1853-atlas-clock.html?m=1"
+   }
+  ]
+ },
+ {
+  "id": "west-side-story",
+  "t": "West Side Story",
+  "y": 1961,
+  "d": "Robert Wise, Jerome Robbins",
+  "c": [
+   "Natalie Wood",
+   "Richard Beymer",
+   "Rita Moreno",
+   "George Chakiris"
+  ],
+  "q": "A gang that don’t own the street is nothin’!",
+  "by": "Action",
+  "p": "West 68th Street",
+  "a": "W. 68th St between Amsterdam and West End Aves, Manhattan",
+  "ll": [
+   -73.98343,
+   40.77562
+  ],
+  "k": "Filmed here",
+  "line": "The street has gone. The playground, across town on East 110th, is still there.",
+  "b": "Manhattan",
+  "why": {
+   "text": "These blocks were about to be torn down to make way for Lincoln Center and new apartments. So the crew could knock through walls, build fences and paint graffiti wherever they liked.",
+   "src": "https://artsandculture.google.com/story/the-making-of-west-side-story-the-movie/7QWRH6l99m7SJQ"
+  },
+  "story": {
+   "text": "The opening dance jumps across town. The street is West 68th, but the playground is on East 110th. Jerome Robbins said his dancers leapt on the West Side and landed on the East Side.",
+   "src": "https://popspotsnyc.com/west_side_story"
+  },
+  "now": {
+   "text": "That stretch of West 68th Street is gone, replaced by the Lincoln Towers apartments. The playground on East 110th is still there.",
+   "src": "https://movie-locations.com/movies/w/West-Side-Story-1961.php"
+  },
+  "details": [
+   {
+    "title": "The leap",
+    "text": "To make the dancers fly, the directors dug a shallow hole in the ground, put the camera in it and pointed it up at them.",
+    "src": "https://lincolncenter.org/article/the-ground-beneath-lessemgreaterwest-side-storylessemgreater"
+   },
+   {
+    "title": "The paint",
+    "text": "Two Sharks tip paint over the Jets. After every take the dancers had to change all their clothes, so it took hours, and by evening they had the giggles.",
+    "src": "https://popspotsnyc.com/west_side_story"
+   },
+   {
+    "title": "The jeans and sneakers",
+    "text": "The jeans were strengthened for dancing, then dyed and painted to look worn out. The shoes came from Keds and Capezio.",
+    "src": "https://artsandculture.google.com/story/pwWx1MvzC-_XLw"
    }
   ]
  },
@@ -1117,6 +1221,58 @@ export const FILMS=[
   ]
  },
  {
+  "id": "spider-man",
+  "t": "Spider-Man",
+  "y": 2002,
+  "d": "Sam Raimi",
+  "c": [
+   "Tobey Maguire",
+   "Kirsten Dunst",
+   "Willem Dafoe",
+   "Rosemary Harris"
+  ],
+  "q": "With great power comes great responsibility.",
+  "by": "Uncle Ben",
+  "p": "The Parker house",
+  "a": "69th Rd near Metropolitan Ave, Forest Hills, Queens",
+  "ll": [
+   -73.85505,
+   40.7104
+  ],
+  "k": "Filmed here",
+  "line": "The two houses are real. The kiss was filmed on a studio lot in Los Angeles.",
+  "b": "Queens",
+  "why": {
+   "text": "The location manager said they settled on this street because the trees aren’t that big and you can see all the houses.",
+   "src": "https://qns.com/2001/03/spiderman-to-cast-his-web-on-forest-hills"
+  },
+  "story": {
+   "text": "The comics put Peter Parker at 20 Ingram Street, a few blocks away. When the movie came out, a real family named Parker lived there, and people called Osborn across the street.",
+   "src": "https://qns.com/2002/05/spider-man-brings-fame-to-two-forest-hills-blocks"
+  },
+  "now": {
+   "text": "Both houses are private homes on 69th Road, just off Metropolitan Avenue. The couple who lent theirs asked not to be named, so enjoy it from the sidewalk.",
+   "src": "https://mculocationscout.com/2002/05/03/parker-house-queens-mcu-location-scout"
+  },
+  "details": [
+   {
+    "title": "The upside-down kiss",
+    "text": "This one was filmed at night on a studio lot in Los Angeles. Rain ran into Tobey Maguire’s nose under the mask, and he could hardly breathe.",
+    "src": "https://www.theringer.com/movies/2022/5/3/23053906/spider-man-kiss-tobey-maguire-kirsten-dunst"
+   },
+   {
+    "title": "Lunch, caught",
+    "text": "In the school cafeteria he catches a whole lunch on a tray. The DVD commentary says he did it for real, with his hand glued to the tray, on take 156.",
+    "src": "https://www.snopes.com/fact-check/tray-catch-scene-spider-man/"
+   },
+   {
+    "title": "The suit",
+    "text": "It took six months to make, and it was all one piece, with the mask and boots attached. A second suit had a mask that came off.",
+    "src": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)"
+   }
+  ]
+ },
+ {
   "id": "joker",
   "t": "Joker",
   "y": 2019,
@@ -1163,6 +1319,58 @@ export const FILMS=[
     "title": "The long steps",
     "text": "One stair-street explorer counted 132 steps here, split into 11 flights of 12.",
     "src": "https://onfootonwheels.squarespace.com/the-stair-streets-of-new-york-city/the-joker-stairs-west-bronx-and-high-bridge-bronx-to-manhattan"
+   }
+  ]
+ },
+ {
+  "id": "uncut-gems",
+  "t": "Uncut Gems",
+  "y": 2019,
+  "d": "Josh Safdie, Benny Safdie",
+  "c": [
+   "Adam Sandler",
+   "Julia Fox",
+   "LaKeith Stanfield",
+   "Kevin Garnett"
+  ],
+  "q": "This is how I win.",
+  "by": "Howard Ratner",
+  "p": "The Diamond District",
+  "a": "W. 47th St between Fifth and Sixth Aves, Manhattan",
+  "ll": [
+   -73.98041,
+   40.75719
+  ],
+  "k": "Set here",
+  "line": "The street is real. Howard’s shop was built on a stage on Long Island.",
+  "b": "Manhattan",
+  "why": {
+   "text": "They searched 47th Street for a real shop. The trouble was the elevator: on Fridays and Saturdays it runs by itself for the Sabbath and stops at every floor. So they built the shop on a stage.",
+   "src": "https://www.dga.org/craft/dgaq/issues/2002-spring-2020/gen-next-josh-benny-safdie"
+  },
+  "story": {
+   "text": "The film took about ten years to get made. It took Josh Safdie a couple of those years to win the jewelers’ trust, before they let him photograph their shops.",
+   "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city"
+  },
+  "now": {
+   "text": "The block between Fifth and Sixth Avenues still trades in diamonds. The street-level counters are open to anyone. The bigger deals happen upstairs.",
+   "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city"
+  },
+  "details": [
+   {
+    "title": "The black opal",
+    "text": "No single stone that size was affordable. The designers packed chunks of real opal together, worth perhaps $20,000 to $30,000.",
+    "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city"
+   },
+   {
+    "title": "The jeweled Furbies",
+    "text": "Howard sells Furbies on gold chains, eyes and all. The sparkle on the real props isn’t diamond. It’s cubic zirconia.",
+    "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city"
+   },
+   {
+    "title": "The buzzer door",
+    "text": "Real shops here buzz you in too. The set was built with one way in, and every actor had to come through it.",
+    "src": "https://www.dga.org/craft/dgaq/issues/2002-spring-2020/gen-next-josh-benny-safdie"
    }
   ]
  },

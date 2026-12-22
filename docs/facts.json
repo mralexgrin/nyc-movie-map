@@ -935,5 +935,173 @@
   "corrections": [
    "No errors found. The exact address is 196 Audubon Ave, southwest corner of W. 175th St. \"Filmed here\" is right for exteriors only; the bodega interior was a set in a Brooklyn armory."
   ]
+ },
+ "rear-window": {
+  "why": {
+   "text": "Hitchcock thought about filming in Greenwich Village, then had it rebuilt on a stage instead. Four photographers went to New York to shoot the real thing from every angle, in every weather and light.",
+   "src": "https://www.tcm.com/articles/71575/behind-the-camera-rear-window-1954",
+   "conf": "high"
+  },
+  "story": {
+   "text": "The lamps for the giant set once ran so hot that the sprinklers went off and everything went dark. Hitchcock asked for an umbrella, and to be told when the rain stopped.",
+   "src": "https://www.tcm.com/articles/71575/behind-the-camera-rear-window-1954",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The long lens",
+    "text": "He spots a wedding ring from about 70 feet away. The film camera couldn't get that shot from his room, so it was swung out over the courtyard on a boom.",
+    "src": "https://theasc.com/articles/hitchcocks-techniques-rear-window",
+    "conf": "high"
+   },
+   {
+    "title": "The songwriter",
+    "text": "The man at the piano is Ross Bagdasarian, who wrote real hits and later created the Chipmunks. The visitor winding his clock is Hitchcock.",
+    "src": "https://www.tcm.com/articles/71578/trivia-rear-window-1954",
+    "conf": "high"
+   },
+   {
+    "title": "The salesman's windows",
+    "text": "All 31 apartments were lit for day and for night before filming began. A remote switch worked the lights in each one.",
+    "src": "https://theasc.com/articles/hitchcocks-techniques-rear-window",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "The film gives a made-up address on West 9th Street. The courtyard that is said to have inspired it is at 125 Christopher Street. It's private, so look from the sidewalk.",
+   "src": "https://www.brickunderground.com/blog/2014/08/reel_estate_rear_window",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Set in New York but filmed at Paramount in Hollywood (Stage 18). The film's address, 125 West 9th Street, is fictional; the link to 125 Christopher Street comes from Donald Spoto's research as reported by the New York Post in 2014, read here through Brick Underground.",
+   "Quote checked against TCM's trivia page. Some transcripts give 'becoming'."
+  ]
+ },
+ "spider-man": {
+  "why": {
+   "text": "The location manager said they settled on this street because the trees aren't that big and you can see all the houses.",
+   "src": "https://qns.com/2001/03/spiderman-to-cast-his-web-on-forest-hills",
+   "conf": "high"
+  },
+  "story": {
+   "text": "The comics put Peter Parker at 20 Ingram Street, a few blocks away. When the movie came out, a real family named Parker lived there, and people called Osborn across the street.",
+   "src": "https://qns.com/2002/05/spider-man-brings-fame-to-two-forest-hills-blocks",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The upside-down kiss",
+    "text": "This one was filmed at night on a studio lot in Los Angeles. Rain ran into Tobey Maguire's nose under the mask, and he could hardly breathe.",
+    "src": "https://www.theringer.com/movies/2022/5/3/23053906/spider-man-kiss-tobey-maguire-kirsten-dunst",
+    "conf": "high"
+   },
+   {
+    "title": "Lunch, caught",
+    "text": "In the school cafeteria he catches a whole lunch on a tray. The DVD commentary says he did it for real, with his hand glued to the tray, on take 156.",
+    "src": "https://www.snopes.com/fact-check/tray-catch-scene-spider-man/",
+    "conf": "medium"
+   },
+   {
+    "title": "The suit",
+    "text": "It took six months to make, and it was all one piece, with the mask and boots attached. A second suit had a mask that came off.",
+    "src": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "Both houses are private homes on 69th Road, just off Metropolitan Avenue. The couple who lent theirs asked not to be named, so enjoy it from the sidewalk.",
+   "src": "https://mculocationscout.com/2002/05/03/parker-house-queens-mcu-location-scout",
+   "conf": "high"
+  },
+  "corrections": [
+   "House number left out on purpose: in 2002 the owners asked the local paper not to print it.",
+   "Only the outside is here. The kiss was shot on the Warner Bros. lot. Some guides list other streets (Fuller Place in Brooklyn, Sunnyside); two location guides and two local newspaper reports agree on 69th Road.",
+   "Take count and glue come from DVD commentaries quoted by the press; Snopes had not confirmed them independently."
+  ]
+ },
+ "uncut-gems": {
+  "why": {
+   "text": "They searched 47th Street for a real shop. The trouble was the elevator: on Fridays and Saturdays it runs by itself for the Sabbath and stops at every floor. So they built the shop on a stage.",
+   "src": "https://www.dga.org/craft/dgaq/issues/2002-spring-2020/gen-next-josh-benny-safdie",
+   "conf": "high"
+  },
+  "story": {
+   "text": "The film took about ten years to get made. It took Josh Safdie a couple of those years to win the jewelers' trust, before they let him photograph their shops.",
+   "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The black opal",
+    "text": "No single stone that size was affordable. The designers packed chunks of real opal together, worth perhaps $20,000 to $30,000.",
+    "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city",
+    "conf": "high"
+   },
+   {
+    "title": "The jeweled Furbies",
+    "text": "Howard sells Furbies on gold chains, eyes and all. The sparkle on the real props isn't diamond. It's cubic zirconia.",
+    "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city",
+    "conf": "high"
+   },
+   {
+    "title": "The buzzer door",
+    "text": "Real shops here buzz you in too. The set was built with one way in, and every actor had to come through it.",
+    "src": "https://www.dga.org/craft/dgaq/issues/2002-spring-2020/gen-next-josh-benny-safdie",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "The block between Fifth and Sixth Avenues still trades in diamonds. The street-level counters are open to anyone. The bigger deals happen upstairs.",
+   "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Set on 47th Street and filmed in and around it, but Howard's shop is a set, built at Gold Coast Studios on Long Island (Kodak's interview with the cinematographer).",
+   "That real shops buzz visitors in comes from The Ringer; the single door on the set comes from the directors in DGA Quarterly.",
+   "'Still trades' rests on 2019 reporting. Not checked in person."
+  ]
+ },
+ "west-side-story": {
+  "why": {
+   "text": "These blocks were about to be torn down to make way for Lincoln Center and new apartments. So the crew could knock through walls, build fences and paint graffiti wherever they liked.",
+   "src": "https://artsandculture.google.com/story/the-making-of-west-side-story-the-movie/7QWRH6l99m7SJQ",
+   "conf": "high"
+  },
+  "story": {
+   "text": "The opening dance jumps across town. The street is West 68th, but the playground is on East 110th. Jerome Robbins said his dancers leapt on the West Side and landed on the East Side.",
+   "src": "https://popspotsnyc.com/west_side_story",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The leap",
+    "text": "To make the dancers fly, the directors dug a shallow hole in the ground, put the camera in it and pointed it up at them.",
+    "src": "https://lincolncenter.org/article/the-ground-beneath-lessemgreaterwest-side-storylessemgreater",
+    "conf": "high"
+   },
+   {
+    "title": "The paint",
+    "text": "Two Sharks tip paint over the Jets. After every take the dancers had to change all their clothes, so it took hours, and by evening they had the giggles.",
+    "src": "https://popspotsnyc.com/west_side_story",
+    "conf": "medium"
+   },
+   {
+    "title": "The jeans and sneakers",
+    "text": "The jeans were strengthened for dancing, then dyed and painted to look worn out. The shoes came from Keds and Capezio.",
+    "src": "https://artsandculture.google.com/story/pwWx1MvzC-_XLw",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "That stretch of West 68th Street is gone, replaced by the Lincoln Towers apartments. The playground on East 110th is still there.",
+   "src": "https://movie-locations.com/movies/w/West-Side-Story-1961.php",
+   "conf": "medium"
+  },
+  "corrections": [
+   "The set joins two places: West 68th Street, and the playground on East 110th Street between Second and Third Avenues (Wikipedia and movie-locations.com agree).",
+   "The final scene at the playground was filmed on a studio copy of it.",
+   "The paint story comes from one fan site relaying the actors' own accounts.",
+   "The Lincoln Towers replacement comes from Google Arts & Culture; the surviving playground from movie-locations.com. Neither was checked in person."
+  ]
  }
 }

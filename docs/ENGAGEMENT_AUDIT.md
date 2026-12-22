@@ -60,10 +60,10 @@ None found. The daily round has no streak, and says when the next one comes. Wou
 | 4 | The front page knows you: carry on where you left off, or today's set; today's score on the button | 4 | Stored value [H p.98-103], pre-seeded session [EW p.103-106] | High | M | Safe | **Built** |
 | 5 | Search any movie, street or director, across the sets and the city's list | 1 | Shortest path from itch to answer [H p.44-56] | High | M | Safe | **Built** |
 | 6 | A proper picture when the link is shared | 2 | Shareable Wow [EW p.14-17] | Medium | S | Safe | **Built** |
-| 7 | My walk: save places, get walking directions through them | 4 | Investment that pays back in real life [H p.98-108] | High | M | Safe | Next |
-| 8 | Harder daily round: name the movie from one close-up | 5 | Renewable challenge [EW p.177-181] | High | M | Safe | Next |
+| 7 | My walk: save places, get walking directions through them | 4 | Investment that pays back in real life [H p.98-108] | High | M | Safe | **Built** |
+| 8 | Harder daily round: name the movie from one close-up | 5 | Renewable challenge [EW p.177-181] | High | M | Safe | **Built** |
 | 9 | Near me | 1 | Cue at the itch [H p.41] | Medium | M | Watch: ask only on tap, never store | Later |
-| 10 | Add to home screen, works offline | 4 | Owned trigger without notifications | Medium | M | Safe | Later |
+| 10 | Add to home screen, works offline | 4 | Owned trigger without notifications | Medium | M | Safe | **Built** |
 
 ## How we'll know
 No tracking is installed. Watch five people use it cold: at least 4 answer the first question, 3 finish a set, and 2 open it again within a week without being asked.
