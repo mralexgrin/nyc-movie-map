@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet"><style>body{margin:0;font:800 30px "Sofia Sans Extra Condensed"}canvas{display:block}</style>x<canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<script type=module>
+import{makeStage}from'../js/stage.js';import{SETS}from'../js/sets/index.js';
+await document.fonts.load('800 30px "Sofia Sans Extra Condensed"');await document.fonts.load('600 30px "Sofia Sans Extra Condensed"');
+const c=document.getElementById('c'),st=makeStage(c,{still:true,shot:true});let on='';
+window.ids=()=>Object.keys(SETS);window.shoot=(id,i,w,h,q=.86,type='image/webp')=>{c.style.width=w+'px';c.style.height=h+'px';if(on!=id){st.load(SETS[id]);on=id}st.size();const t=performance.now();st.cut(i);return{img:c.toDataURL(type,q),calls:st.calls.calls,tri:st.calls.triangles,shots:SETS[id].shots.length,ms:performance.now()-t}};window.ready=1;
+</script>

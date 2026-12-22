@@ -1,9 +1,21 @@
-# New York, scene by scene
+# New York is the set
 
-An interactive map of New York City movies. Pick a film, step into the scene, then see where in the city it happened.
+24 New York movies rebuilt as miniature 3D film sets. Step in, look closer, then see where in the city it happened.
 
-Static HTML, CSS and JavaScript with no build step.
+**Live:** https://mralexgrin.github.io/nyc-movie-map/
 
     node serve.mjs   # http://localhost:4220
 
-Map data: NYC Open Data. All scene artwork is original; no film stills are used.
+Plain HTML, CSS and JavaScript. No build step.
+
+| | |
+|---|---|
+| `js/sets/` | The film sets, one function each, built from the parts in `js/kit.js` |
+| `js/stage.js` | Camera and lights |
+| `js/city.js` | The model city and the cab route |
+| `js/app.js` | Screens |
+| `tools/films.mjs` | Makes `js/films.js` from the facts in `docs/facts.json` |
+| `tools/photos.mjs` | Photographs the sets for `img/`. Run it after changing a set |
+| `tools/test.sh` | Walks every screen at phone and desktop size |
+
+Map data: NYC Open Data. Every set is an original model; no film stills are used. three.js is MIT licensed, see `vendor/three-LICENSE`.
