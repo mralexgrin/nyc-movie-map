@@ -1169,6 +1169,58 @@ export const FILMS=[
   ]
  },
  {
+  "id": "spider-man",
+  "t": "Spider-Man",
+  "y": 2002,
+  "d": "Sam Raimi",
+  "c": [
+   "Tobey Maguire",
+   "Kirsten Dunst",
+   "Willem Dafoe",
+   "Rosemary Harris"
+  ],
+  "q": "With great power comes great responsibility.",
+  "by": "Uncle Ben",
+  "p": "The Parker house",
+  "a": "69th Rd near Metropolitan Ave, Forest Hills, Queens",
+  "ll": [
+   -73.85505,
+   40.7104
+  ],
+  "k": "Filmed here",
+  "line": "The two houses are real. The kiss was filmed on a studio lot in Los Angeles.",
+  "b": "Queens",
+  "why": {
+   "text": "The location manager said they settled on this street because the trees aren’t that big and you can see all the houses.",
+   "src": "https://qns.com/2001/03/spiderman-to-cast-his-web-on-forest-hills"
+  },
+  "story": {
+   "text": "The comics put Peter Parker at 20 Ingram Street, a few blocks away. When the movie came out, a real family named Parker lived there, and people called Osborn across the street.",
+   "src": "https://qns.com/2002/05/spider-man-brings-fame-to-two-forest-hills-blocks"
+  },
+  "now": {
+   "text": "Both houses are private homes on 69th Road, just off Metropolitan Avenue. The couple who lent theirs asked not to be named, so enjoy it from the sidewalk.",
+   "src": "https://mculocationscout.com/2002/05/03/parker-house-queens-mcu-location-scout"
+  },
+  "details": [
+   {
+    "title": "The upside-down kiss",
+    "text": "This one was filmed at night on a studio lot in Los Angeles. Rain ran into Tobey Maguire’s nose under the mask, and he could hardly breathe.",
+    "src": "https://www.theringer.com/movies/2022/5/3/23053906/spider-man-kiss-tobey-maguire-kirsten-dunst"
+   },
+   {
+    "title": "Lunch, caught",
+    "text": "In the school cafeteria he catches a whole lunch on a tray. The DVD commentary says he did it for real, with his hand glued to the tray, on take 156.",
+    "src": "https://www.snopes.com/fact-check/tray-catch-scene-spider-man/"
+   },
+   {
+    "title": "The suit",
+    "text": "It took six months to make, and it was all one piece, with the mask and boots attached. A second suit had a mask that came off.",
+    "src": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)"
+   }
+  ]
+ },
+ {
   "id": "joker",
   "t": "Joker",
   "y": 2019,

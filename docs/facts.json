@@ -976,5 +976,47 @@
    "Set in New York but filmed at Paramount in Hollywood (Stage 18). The film's address, 125 West 9th Street, is fictional; the link to 125 Christopher Street comes from Donald Spoto's research as reported by the New York Post in 2014, read here through Brick Underground.",
    "Quote checked against TCM's trivia page. Some transcripts give 'becoming'."
   ]
+ },
+ "spider-man": {
+  "why": {
+   "text": "The location manager said they settled on this street because the trees aren't that big and you can see all the houses.",
+   "src": "https://qns.com/2001/03/spiderman-to-cast-his-web-on-forest-hills",
+   "conf": "high"
+  },
+  "story": {
+   "text": "The comics put Peter Parker at 20 Ingram Street, a few blocks away. When the movie came out, a real family named Parker lived there, and people called Osborn across the street.",
+   "src": "https://qns.com/2002/05/spider-man-brings-fame-to-two-forest-hills-blocks",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The upside-down kiss",
+    "text": "This one was filmed at night on a studio lot in Los Angeles. Rain ran into Tobey Maguire's nose under the mask, and he could hardly breathe.",
+    "src": "https://www.theringer.com/movies/2022/5/3/23053906/spider-man-kiss-tobey-maguire-kirsten-dunst",
+    "conf": "high"
+   },
+   {
+    "title": "Lunch, caught",
+    "text": "In the school cafeteria he catches a whole lunch on a tray. The DVD commentary says he did it for real, with his hand glued to the tray, on take 156.",
+    "src": "https://www.snopes.com/fact-check/tray-catch-scene-spider-man/",
+    "conf": "medium"
+   },
+   {
+    "title": "The suit",
+    "text": "It took six months to make, and it was all one piece, with the mask and boots attached. A second suit had a mask that came off.",
+    "src": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "Both houses are private homes on 69th Road, just off Metropolitan Avenue. The couple who lent theirs asked not to be named, so enjoy it from the sidewalk.",
+   "src": "https://mculocationscout.com/2002/05/03/parker-house-queens-mcu-location-scout",
+   "conf": "high"
+  },
+  "corrections": [
+   "House number left out on purpose: in 2002 the owners asked the local paper not to print it.",
+   "Only the outside is here. The kiss was shot on the Warner Bros. lot. Some guides list other streets (Fuller Place in Brooklyn, Sunnyside); two location guides and two local newspaper reports agree on 69th Road.",
+   "Take count and glue come from DVD commentaries quoted by the press; Snopes had not confirmed them independently."
+  ]
  }
 }
