@@ -935,5 +935,46 @@
   "corrections": [
    "No errors found. The exact address is 196 Audubon Ave, southwest corner of W. 175th St. \"Filmed here\" is right for exteriors only; the bodega interior was a set in a Brooklyn armory."
   ]
+ },
+ "rear-window": {
+  "why": {
+   "text": "Hitchcock thought about filming in Greenwich Village, then had it rebuilt on a stage instead. Four photographers went to New York to shoot the real thing from every angle, in every weather and light.",
+   "src": "https://www.tcm.com/articles/71575/behind-the-camera-rear-window-1954",
+   "conf": "high"
+  },
+  "story": {
+   "text": "The lamps for the giant set once ran so hot that the sprinklers went off and everything went dark. Hitchcock asked for an umbrella, and to be told when the rain stopped.",
+   "src": "https://www.tcm.com/articles/71575/behind-the-camera-rear-window-1954",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The long lens",
+    "text": "He spots a wedding ring from about 70 feet away. The film camera couldn't get that shot from his room, so it was swung out over the courtyard on a boom.",
+    "src": "https://theasc.com/articles/hitchcocks-techniques-rear-window",
+    "conf": "high"
+   },
+   {
+    "title": "The songwriter",
+    "text": "The man at the piano is Ross Bagdasarian, who wrote real hits and later created the Chipmunks. The visitor winding his clock is Hitchcock.",
+    "src": "https://www.tcm.com/articles/71578/trivia-rear-window-1954",
+    "conf": "high"
+   },
+   {
+    "title": "The salesman's windows",
+    "text": "All 31 apartments were lit for day and for night before filming began. A remote switch worked the lights in each one.",
+    "src": "https://theasc.com/articles/hitchcocks-techniques-rear-window",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "The film gives a made-up address on West 9th Street. The courtyard that is said to have inspired it is at 125 Christopher Street. It's private, so look from the sidewalk.",
+   "src": "https://www.brickunderground.com/blog/2014/08/reel_estate_rear_window",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Set in New York but filmed at Paramount in Hollywood (Stage 18). The film's address, 125 West 9th Street, is fictional; the link to 125 Christopher Street comes from Donald Spoto's research as reported by the New York Post in 2014, read here through Brick Underground.",
+   "Quote checked against TCM's trivia page. Some transcripts give 'becoming'."
+  ]
  }
 }

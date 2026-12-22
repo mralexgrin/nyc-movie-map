@@ -51,6 +51,58 @@ export const FILMS=[
   ]
  },
  {
+  "id": "rear-window",
+  "t": "Rear Window",
+  "y": 1954,
+  "d": "Alfred Hitchcock",
+  "c": [
+   "James Stewart",
+   "Grace Kelly",
+   "Thelma Ritter",
+   "Raymond Burr"
+  ],
+  "q": "We’ve become a race of Peeping Toms.",
+  "by": "Stella",
+  "p": "The courtyard",
+  "a": "125 Christopher St, Manhattan",
+  "ll": [
+   -74.00601,
+   40.73328
+  ],
+  "k": "Set here",
+  "line": "The whole courtyard was built indoors in Hollywood, modeled on this one.",
+  "b": "Manhattan",
+  "why": {
+   "text": "Hitchcock thought about filming in Greenwich Village, then had it rebuilt on a stage instead. Four photographers went to New York to shoot the real thing from every angle, in every weather and light.",
+   "src": "https://www.tcm.com/articles/71575/behind-the-camera-rear-window-1954"
+  },
+  "story": {
+   "text": "The lamps for the giant set once ran so hot that the sprinklers went off and everything went dark. Hitchcock asked for an umbrella, and to be told when the rain stopped.",
+   "src": "https://www.tcm.com/articles/71575/behind-the-camera-rear-window-1954"
+  },
+  "now": {
+   "text": "The film gives a made-up address on West 9th Street. The courtyard that is said to have inspired it is at 125 Christopher Street. It’s private, so look from the sidewalk.",
+   "src": "https://www.brickunderground.com/blog/2014/08/reel_estate_rear_window"
+  },
+  "details": [
+   {
+    "title": "The long lens",
+    "text": "He spots a wedding ring from about 70 feet away. The film camera couldn’t get that shot from his room, so it was swung out over the courtyard on a boom.",
+    "src": "https://theasc.com/articles/hitchcocks-techniques-rear-window"
+   },
+   {
+    "title": "The songwriter",
+    "text": "The man at the piano is Ross Bagdasarian, who wrote real hits and later created the Chipmunks. The visitor winding his clock is Hitchcock.",
+    "src": "https://www.tcm.com/articles/71578/trivia-rear-window-1954"
+   },
+   {
+    "title": "The salesman’s windows",
+    "text": "All 31 apartments were lit for day and for night before filming began. A remote switch worked the lights in each one.",
+    "src": "https://theasc.com/articles/hitchcocks-techniques-rear-window"
+   }
+  ]
+ },
+ {
   "id": "seven-year-itch",
   "t": "The Seven Year Itch",
   "y": 1955,

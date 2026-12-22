@@ -1,7 +1,8 @@
 // Builds js/films.js from the original film list, the sourced facts and the corrections found while checking them.
-// node tools/films.mjs   (inputs: sketch/films.js, docs/facts.json)
+// node tools/films.mjs   (inputs: sketch/films.js, docs/films-more.json, docs/facts.json)
+// New films go in docs/films-more.json and docs/facts.json. sketch/ is an archive: leave it as it is.
 import fs from 'fs';
-const F=Function(fs.readFileSync('sketch/films.js','utf8')+';return FILMS')(),facts=JSON.parse(fs.readFileSync('docs/facts.json','utf8'));
+const F=Function(fs.readFileSync('sketch/films.js','utf8')+';return FILMS')(),facts=JSON.parse(fs.readFileSync('docs/facts.json','utf8')),more=JSON.parse(fs.readFileSync('docs/films-more.json','utf8')),isNew=f=>more.includes(f);
 const fix={
  'seven-year-itch':{a:'586 Lexington Ave at 52nd St, Manhattan',ll:[-73.97155,40.75744],q:'Oh, do you feel the breeze from the subway? Isn’t it delicious?'},
  'midnight-cowboy':{a:'Sixth Ave at 58th St, Manhattan'},
@@ -30,7 +31,7 @@ const nice=s=>s.replace(/(\w)'(\w|\b)/g,'$1’$2').replace(/(\w)'/g,'$1’');
 // sentence case, keeping names
 const NAMES=/^(Golden|Arcs|Soul|Glo|Radio|Raheem’s|Love|Hate|Chez|Bippy|Ecto-1|TV|Talkboy|Wonder|Wheel|Atlas|Variety|Checker|Danish|Pontiac|Flyer)$/,title=s=>nice(s).split(" ").map((w,i)=>!i||NAMES.test(w)||/’s$/.test(w)?w:w.toLowerCase()).join(" ").replace("Two-Tone","Two-tone").replace("Love Hate","LOVE and HATE");
 const g=f=>f&&{text:nice(f.text),src:f.src};
-const out=F.map(f=>{const x=facts[f.id];if(!x||x.details.length!=3)throw Error('no facts: '+f.id);const o={...f,...fix[f.id]},w=words[f.id]||{};delete o.n;o.b=boro(o);
- o.why=g(x.why);o.story={...g(x.story),...(w.story?{text:w.story}:{})};o.now=g(x.now);o.details=x.details.map((d,i)=>({title:title(d.title),text:w[i]||nice(d.text),src:d.src}));return o});
+const out=[...F,...more].sort((a,b)=>a.y-b.y).map(f=>{const x=facts[f.id];if(!x||x.details.length!=3)throw Error('no facts: '+f.id);const o={...f,...fix[f.id]},w=words[f.id]||{};delete o.n;o.b=boro(o);
+ o.why=g(x.why);o.story={...g(x.story),...(w.story?{text:w.story}:{})};o.now=g(x.now);o.details=x.details.map((d,i)=>({title:isNew(f)?nice(d.title):title(d.title),text:w[i]||nice(d.text),src:d.src}));return o});
 fs.writeFileSync('js/films.js','// Made by tools/films.mjs. Edit the inputs, not this file.\nexport const FILMS='+JSON.stringify(out,null,1)+';\n');
 console.log(out.length,'films');for(const f of out)console.log(f.b,'|',f.id,'|',f.details.map(d=>d.title).join(' / '));
