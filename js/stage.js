@@ -36,9 +36,11 @@ export function makeStage(canvas,{still=false,shot:grab=false}={}){
  function moved(){let d=false;const m=cam.matrixWorld.elements,p=cam.projectionMatrix.elements;for(let i=0;i<16;i++){if(eye[i]!==m[i]||eye[i+16]!==p[i])d=true;eye[i]=m[i];eye[i+16]=p[i]}return d}
  function changed(){let shade=false,diff=false,n=0;const add=(v,s)=>{if(had[n]!==v){diff=true;if(s)shade=true;had[n]=v}n++};
   const see=e=>{if(!e.visible)return;let c=casts.get(e);if(c==null){c=false;e.traverse(x=>{if(x.castShadow)c=true});casts.set(e,c)}
-   add(e.id,true);const o=e.position,q=e.quaternion,z=e.scale;add(o.x,c);add(o.y,c);add(o.z,c);add(q.x,c);add(q.y,c);add(q.z,c);add(q.w,c);add(z.x,c);add(z.y,c);add(z.z,c);
-   if(e.isLight){add(e.intensity);add(e.color.getHex())}
-   const t=e.material;if(t&&!Array.isArray(t)){add(t.id);add(t.version);add(t.opacity);if(t.color)add(t.color.getHex());if(t.emissive){add(t.emissive.getHex());add(t.emissiveIntensity)}add(t.map?.version||0)}
+   add(e.id,true);const t=e.material;if(t&&!Array.isArray(t)){add(t.id);add(t.version);add(t.opacity);const q=t.color,g=t.emissive;if(q)add(q.r+q.g*3+q.b*7);if(g)add((g.r+g.g*3+g.b*7)*(1+t.emissiveIntensity));add(t.map?.version||0)}
+   // a folded mesh never moves by itself
+   if(e.userData.own)return;
+   const o=e.position,q=e.quaternion,z=e.scale;add(o.x,c);add(o.y,c);add(o.z,c);add(q.x,c);add(q.y,c);add(q.z,c);add(q.w,c);add(z.x,c);add(z.y,c);add(z.z,c);
+   if(e.isLight){add(e.intensity);add(e.color.r+e.color.g*3+e.color.b*7)}
    if(e.geometry){add(e.geometry.id,c);add(e.geometry.attributes.position?.version||0,c)}if(e.isInstancedMesh){add(e.instanceMatrix.version,c);add(e.count,c);add(e.instanceColor?.version||0)}
    for(const k of e.children)see(k)};
   see(scene);if(had.length!=n){diff=shade=true;had.length=n;casts=new WeakMap()}if(shade)owed=true;return diff}
@@ -47,7 +49,7 @@ export function makeStage(canvas,{still=false,shot:grab=false}={}){
   const m=moved();onframe?.(clock,m);const d=changed()||m;if(!d&&!force)return false;
   if(owed&&(force||++beat%LEVELS[level].every==0)){gl.shadowMap.needsUpdate=true;owed=false}
   gl.render(scene,cam);return true}
- let drew=false;
+ let drew=false;const dot=new T.Vector3();
  function loop(t){raf=requestAnimationFrame(loop);const ms=t-last,dt=Math.min(.05,ms/1000||0);
   // a long gap is a set being built or the phone being put down, not slow drawing
   if(last&&drew&&ms<200&&!document.hidden)pace(ms);last=t;clock+=dt;drew=frame(owed&&++rest>3);if(drew)rest=0}
@@ -70,5 +72,5 @@ export function makeStage(canvas,{still=false,shot:grab=false}={}){
   pad(p,now){goal={l:0,r:0,t:0,b:0,...p};if(now||still||!raf){pad={...goal};frame()}},
   // follow: move the current shot without restarting a camera move
   aim(s){shot=s},get moving(){return!!from},get span(){return[W,H]},get raw(){return kept},
-  where(p){const v=new T.Vector3(...p).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H,v.z<1]},
+  where(p){const v=dot.set(p[0],p[1],p[2]).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H,v.z<1]},
   play(f){onframe=f||null;if(!raf){last=0;raf=requestAnimationFrame(loop)}},pause(){cancelAnimationFrame(raf);raf=0},drop,pace,time(t){clock=t}}}

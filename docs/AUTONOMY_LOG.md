@@ -15,6 +15,7 @@
 - Facts rated "medium" in `docs/facts.json` rest on one source or on search excerpts. Read those sources before promoting the site widely.
 - "If you go" notes change. The Plaza is due to close in January 2027.
 - Short movie quotes and store names appear as references. Get a view on this before any commercial use.
+- Offline use, speed and accessibility were tested in Chrome and in Safari on a simulated iPhone, not on a real phone or with someone who uses a screen reader. Fonts still come from Google.
 - Not tested on a real phone, or by ear: sound levels were measured, not listened to.
 
 **Next:** see [ROADMAP.md](ROADMAP.md).

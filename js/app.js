@@ -46,7 +46,8 @@ let live='';
 async function lower(me){if(me!=turnNo)return false;live='';line.hidden=true;spots.className='';curtain.classList.add('on');if(!still)await wait(330);return me==turnNo}
 
 // keep the subject clear of the board, whatever the screen
-function fit(now){if(view=='home'){st?.pad(small()?{t:64,b:Math.max(112,$('.marquee').offsetHeight-98)}:{t:70,b:120},now);return}const r=panel.hidden?null:panel.getBoundingClientRect(),w=innerWidth,h=innerHeight,bar=68;let p={t:bar};if(r&&r.height){if(small())p.b=Math.min(r.height,h*.62);else p.l=r.right+(step&&mode=='set'?0:-60)}
+let edge=null; // where the board is, measured when it changes rather than on every frame
+function fit(now){edge=panel.hidden?null:panel.getBoundingClientRect();if(view=='home'){st?.pad(small()?{t:64,b:Math.max(112,$('.marquee').offsetHeight-98)}:{t:70,b:120},now);return}const r=edge,w=innerWidth,h=innerHeight,bar=68;let p={t:bar};if(r&&r.height){if(small())p.b=Math.min(r.height,h*.62);else p.l=r.right+(step&&mode=='set'?0:-60)}
  // lift the scene clear of the subtitle
  if(!line.hidden)p.b=(p.b||0)+line.offsetHeight+(small()?30:24);
  st?.pad(p,now);
@@ -61,9 +62,9 @@ function tick(t,moved){
  every?.();if(st.set==CITY_SET&&CITY_SET.tall){low+=(lowTo-low)*.07;CITY_SET.tall.scale.y=low}
  // dots and pins only need placing when the camera or the list of them has changed
  const k=[pins.firstChild,pins.lastChild,spots.firstChild,mode,step,picked];if(moved===false&&++calm%15&&k.every((x,i)=>x==kids[i]))return;kids=k;
- if(mode=='set'&&film&&!step&&SETS[film.id]==st.set){const S=st.set,set=[];[...spots.children].forEach((b,i)=>{let[x,y,ok]=st.where(S.shots[i+1].at);
+ if(mode=='set'&&film&&!step&&SETS[film.id]==st.set){const S=st.set,set=[],r=edge||{top:1e4,right:0},[ww]=st.span,sm=ww<=760;[...spots.children].forEach((b,i)=>{let[x,y,ok]=st.where(S.shots[i+1].at);
   // dots that would touch step aside
-  for(const[u,v]of set){const d=Math.hypot(x-u,y-v);if(d<40){const a=d>4?Math.atan2(y-v,x-u):1;x=u+Math.cos(a)*40;y=v+Math.sin(a)*40}}set.push([x,y]);b.style.transform=`translate(${x}px,${y}px)`;const r=panel.getBoundingClientRect(),hid=!ok||x<14||y<74||x>innerWidth-14||(small()?y>r.top-10:x<r.right+6&&y>r.top-10);b.style.visibility=hid?'hidden':''})}
+  for(const[u,v]of set){const d=Math.hypot(x-u,y-v);if(d<40){const a=d>4?Math.atan2(y-v,x-u):1;x=u+Math.cos(a)*40;y=v+Math.sin(a)*40}}set.push([x,y]);b.style.transform=`translate(${x}px,${y}px)`;const hid=!ok||x<14||y<74||x>ww-14||(sm?y>r.top-10:x<r.right+6&&y>r.top-10);const vis=hid?'hidden':'';if(b.style.visibility!=vis)b.style.visibility=vis})}
  if(pins.childElementCount)place()}
 
 /* ---------- board ---------- */
@@ -151,7 +152,7 @@ async function toCity(me,start){if(!await ground(me))return false;
   if(!st){curtain.classList.remove('on');cover.classList.remove('on')}else{cover.classList.remove('on');await new Promise(r=>setTimeout(r,20));if(me!=turnNo)return false;st.load(CITY_SET);sound.set('city');st.size();st.cut(start||ALL);st.play(tick);curtain.classList.remove('on')}}
  return me==turnNo}
 function makePins(){pinList=FILMS.map(f=>{const e=el('button',{class:'pin',type:'button','aria-label':`${f.t}, ${f.p}`,onclick:()=>{location.hash='map--'+f.id}},el('img',{src:`img/${f.id}-1.webp`,alt:'',width:46,height:46,decoding:'async'}),el('b',{text:f.t}));return{e,f,ll:f.ll,img:1}});pins.replaceChildren(...pinList.map(p=>p.e))}
-function place(){const taken=[];const L=[...pinList].sort((a,b)=>(b.f==picked)-(a.f==picked));for(const p of L){const[x,z]=p.at||spot(p.ll),[u,v,ok]=st.where([x,TOP+.1,z]);const out=!ok||u<-40||v<-40||u>innerWidth+40||v>innerHeight+60;p.e.style.display=out?'none':'';if(out)continue;if(p.img){const c=taken.some(q=>Math.abs(q[0]-u)<50&&Math.abs(q[1]-v)<54)&&p.f!=picked;p.e.classList.toggle('small',c);if(!c)taken.push([u,v])}p.e.style.transform=`translate(${u}px,${v}px)`}}
+function place(){const taken=[],[ww,hh]=st.span,L=[...pinList].sort((a,b)=>(b.f==picked)-(a.f==picked));for(const p of L){const[x,z]=p.at||spot(p.ll),[u,v,ok]=st.where([x,TOP+.1,z]);const out=!ok||u<-40||v<-40||u>ww+40||v>hh+60;if(p.out!==out)p.e.style.display=(p.out=out)?'none':'';if(out)continue;if(p.img){const c=taken.some(q=>Math.abs(q[0]-u)<50&&Math.abs(q[1]-v)<54)&&p.f!=picked;if(p.c!==c)p.e.classList.toggle('small',p.c=c);if(!c)taken.push([u,v])}p.e.style.transform=`translate(${u}px,${v}px)`}}
 async function openMap(id,me){if(!await ground(me))return;
  const f=id&&by(id),c=/^p\d+$/.test(id||'')&&POSTS[id.slice(1)],fresh=st?.set!=CITY_SET||mode!='map';
  const from=f&&mode=='set'?over(f.ll,3.4):null;if(!st){flatMap(f);if(c)showPost(c);return}

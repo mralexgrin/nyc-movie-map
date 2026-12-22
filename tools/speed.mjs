@@ -15,7 +15,7 @@ const all=[],work=[];for(const id of ids){await b.send('Emulation.setCPUThrottli
  const r=await b.js(`new Promise(done=>{const F=[];let last=0,t0=performance.now(),n=0;const c=document.querySelector('#set'),ev=(t,x)=>c.dispatchEvent(new PointerEvent(t,{pointerId:7,pointerType:'touch',clientX:x,clientY:200,bubbles:true}));c.setPointerCapture=()=>{};ev('pointerdown',200);
   const go=t=>{if(last)F.push(t-last);last=t;ev('pointermove',200+Math.sin(++n/20)*60);if(t-t0<1500)return requestAnimationFrame(go);ev('pointerup',200);
    // then flat out, waiting for the graphics chip each time: what one frame really costs
-   const st=APP.st,g=st.gl.getContext(),px=new Uint8Array(4);let m=[];for(let i=0;i<60;i++){const a=performance.now();st.turn(Math.sin(i/9)*.01,0);st.time(9+i/60);st.frame();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);m.push(performance.now()-a)}m.sort((a,b)=>a-b);
-   done({fps:1000*F.length/F.reduce((a,b)=>a+b,0),ms:m[30],ratio:c.width/innerWidth})};requestAnimationFrame(go)})`);all.push(r.fps);work.push(r.ms);
- console.log(id.padEnd(16),r.fps.toFixed(0).padStart(3),'fps,',r.ms.toFixed(1).padStart(5),'ms to draw a frame, sharpness',r.ratio+',',idle,'draws a second when left alone')}
+   const st=APP.st,g=st.gl.getContext(),px=new Uint8Array(4);let m=[],ratio=c.width/innerWidth;st.pause();st.gl.setPixelRatio(2);st.gl.setSize(c.clientWidth,c.clientHeight,false);for(let i=0;i<60;i++){const a=performance.now();st.turn(Math.sin(i/9)*.01,0);st.time(9+i/60);st.frame();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);m.push(performance.now()-a)}m.sort((a,b)=>a-b);
+   done({fps:1000*F.length/F.reduce((a,b)=>a+b,0),ms:m[30],ratio:Math.round(ratio*100)/100})};requestAnimationFrame(go)})`);all.push(r.fps);work.push(r.ms);
+ console.log(id.padEnd(16),r.fps.toFixed(0).padStart(3),'fps,',r.ms.toFixed(1).padStart(5),'ms to draw one at full sharpness, sharpness kept',r.ratio+',',idle,'draws a second when left alone')}
 const avg=l=>(l.reduce((a,b)=>a+b,0)/l.length).toFixed(1);console.log('average',avg(all),'fps,',avg(work),'ms a frame, at',SLOW+'x slower',b.errors.join('\n')||'');await b.close();

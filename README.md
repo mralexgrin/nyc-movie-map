@@ -4,7 +4,9 @@
 
 **Live:** https://mralexgrin.github.io/nyc-movie-map/
 
-    node serve.mjs   # http://localhost:4220
+    node serve.mjs            # http://localhost:4220
+    PAGES=1 node serve.mjs    # http://localhost:4220/nyc-movie-map/, served the way the live site is
+    node tools/offline.mjs    # before every commit: lists the files for offline use
 
 Plain HTML, CSS and JavaScript. No build step.
 
@@ -14,6 +16,11 @@ Plain HTML, CSS and JavaScript. No build step.
 | `js/stage.js` | Camera and lights |
 | `js/city.js` | The model city and the cab route |
 | `js/app.js` | Screens |
+| `js/sets/index.js` | Which file holds which film. A new set file is one line |
+| `sw.js` | Keeps the app working offline. Off on localhost unless the address has `?worker` |
+| `tools/offline.mjs` | Finds every file by itself and marks its version in `sw.js` |
+| `tools/icons.mjs` | Makes the home-screen icons from the app's cab |
+| `tools/speed.mjs` | Measures loading and drawing on a slowed-down phone |
 | `tools/films.mjs` | Makes `js/films.js` from the facts in `docs/facts.json` |
 | `tools/photos.mjs` | Photographs the sets for `img/`. Run it after changing a set |
 | `tools/share.mjs` | Makes the picture for shared links |

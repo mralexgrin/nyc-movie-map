@@ -151,5 +151,5 @@ export function bake(root){
     x=q[i];y=q[i+1];z=q[i+2];const a=k[0]*x+k[3]*y+k[6]*z,b=k[1]*x+k[4]*y+k[7]*z,c=k[2]*x+k[5]*y+k[8]*z,l=1/(Math.sqrt(a*a+b*b+c*c)||1);Q[o]=a*l;Q[o+1]=b*l;Q[o+2]=c*l}
    if(U)U.set(g.attributes.uv.array,v*2);if(I){if(g.index){const a=g.index.array;for(let i=0;i<a.length;i++)I[w++]=a[i]+v}else for(let i=0;i<n;i++)I[w++]=v+i}v+=n}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(Q,3));if(U)g.setAttribute('uv',new T.BufferAttribute(U,2));if(I)g.setIndex(new T.BufferAttribute(I,1));
-  const e=new T.Mesh(g,s.m);e.castShadow=s.c;e.receiveShadow=s.r;e.userData.own=1;s.host.add(e)}
+  const e=new T.Mesh(g,s.m);e.castShadow=s.c;e.receiveShadow=s.r;e.userData.own=1;e.matrixAutoUpdate=false;s.host.add(e)}
 }
