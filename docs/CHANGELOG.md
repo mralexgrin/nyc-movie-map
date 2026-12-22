@@ -28,3 +28,6 @@
 - Fixed: a picked borough was unreadable under the mouse, and buttons stayed dark after a tap.
 - Fixed: opening the address of the movie wall directly showed an empty page.
 - Fixed: a movie's quote could stay on the front page after you left it.
+- Fixed: on a slow connection, moving on before a set had loaded could leave the map, your walk, an answer or the cab ride hidden behind its photo.
+- Fixed: two open tabs no longer erase each other's progress.
+- Fixed: a pin works again after you tap a red post, and Back works for red posts.

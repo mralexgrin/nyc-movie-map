@@ -19,6 +19,10 @@
 - My walk waits for the map data. Red posts already saved are kept if someone adds a place before it arrives; a test covers this.
 - Two Spider-Man close-ups are left out of the puzzle because the suit gives the answer away.
 
+**After an independent code review**
+- Nine bugs fixed, most of them on slow connections: the map, walk, game answers or cab ride could stay hidden behind a set's photograph. A new `slow` test part holds files back or drops them.
+- Left as it is: a page opened offline could, after reconnecting, load a newer set file with older code. Its set may then ask for a reload. Worth fixing if set files change often.
+
 **For a person to check**
 - Facts rated "medium" in `docs/facts.json` rest on one source or on search excerpts. Read those sources before promoting the site widely.
 - "If you go" notes change. The Plaza is due to close in January 2027.
