@@ -28,11 +28,13 @@ const photo=(id,i=0)=>`img/${id}${i?'-'+i:innerWidth/innerHeight<.8?'':'-wide'}.
 const fonts=Promise.all(['800','600'].map(w=>document.fonts?.load(w+' 30px "Sofia Sans Extra Condensed"').catch(()=>{}))).then(()=>{});
 // raise the curtain on a set: the photograph shows first, the live set fades in behind it
 async function raise(set,id,me){
- sound.set(id);const got=st&&need(id).catch(()=>null);cover.src=photo(id);const pic=await cover.decode().then(()=>true,()=>false);if(me!=turnNo)return;
- cover.classList.toggle('on',pic);curtain.classList.remove('on');if(!st)return pic||away(me);
+ sound.set(id);const got=st&&need(id).catch(()=>null);cover.src=photo(id);let pic=cover.decode().then(()=>true,()=>false);
+ // a picture that never arrives must not hold up the set
+ pic=await(st?Promise.race([pic,wait(4000)]):pic);if(me!=turnNo)return;
+ cover.classList.toggle('on',!!pic);if(pic)curtain.classList.remove('on');if(!st)return pic||away(me);
  set=await got;if(me!=turnNo)return;if(!set)return away(me);
  await Promise.race([fonts,wait(1500)]);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,20)));if(me!=turnNo)return;
- st.pause();st.load(set);await st.ready();if(me!=turnNo)return;st.size();fit(true);st.cut(0);st.play(tick);await new Promise(r=>requestAnimationFrame(r));cover.classList.remove('on');settle()}
+ st.pause();st.load(set);await st.ready();if(me!=turnNo)return;st.size();fit(true);st.cut(0);st.play(tick);await new Promise(r=>requestAnimationFrame(r));cover.classList.remove('on');curtain.classList.remove('on');settle()}
 // no connection, and this one was never kept on the device
 function away(me){if(me!=turnNo)return;turnNo++;const far=!navigator.onLine,last=[...seen].reverse().map(by).find(f=>SETS[f.id]||f!=film);
  if(view=='home'){$('#lead').textContent=(far?'You’re offline. ':'The set couldn’t load. ')+(last?'Sets you’ve visited still work.':'Come back when you’re connected.');$('#ask').hidden=true;$('#doors').replaceChildren(last?link('Open '+last.t,'#'+last.id):btn('Try again',()=>location.reload()));return}
@@ -220,8 +222,10 @@ function pay(){turnNo++;board('',head('$'+(3+.7*Math.floor(done*5)).toFixed(2)+'
 
 /* ---------- hands ---------- */
 const touch=new Map();let gap=0,moved=0;
-const panCity=(dx,dy)=>{if(st.moving)return;const s=st.shot,[W,H]=st.span,k=Math.max(small()&&s.pw||s.w,1)/W;st.aim({...s,at:[Math.max(-50,Math.min(50,s.at[0]-dx*k)),s.at[1],Math.max(-42,Math.min(46,s.at[2]-dy*k*1.35))]})};
+const panCity=(dx,dy)=>{if(st.moving)return;const{pat,...s}=st.shot,[W,H]=st.span,o=W/H<.8&&pat||s.at,k=Math.max(small()&&s.pw||s.w,1)/W;st.aim({...s,at:[Math.max(-50,Math.min(50,o[0]-dx*k)),o[1],Math.max(-42,Math.min(46,o[2]-dy*k*1.35))]})};
 const zoomCity=q=>{if(st.moving)return;const s=st.shot,c=v=>v&&Math.max(4,Math.min(90,v*q));if(s.w*q<5||s.w*q>80)return;st.aim({...s,w:c(s.w),h:c(s.h),pw:c(s.pw),ph:c(s.ph)})};
+// a pin reached with the Tab key slides out from under the bar or the board
+pins.addEventListener('focusin',e=>{if(!st||mode!='map'||!e.target.matches(':focus-visible'))return;const r=e.target.getBoundingClientRect(),top=$('#bar nav').getBoundingClientRect().bottom+8,low=(small()?panel.getBoundingClientRect().top:innerHeight)-8;if(r.top<top)panCity(0,(top-r.top)*1.4);else if(r.bottom>low)panCity(0,(low-r.bottom)*1.2)});
 const mapHands=()=>mode=='map'||mode=='guess'&&st.set==CITY_SET;
 canvas.addEventListener('pointerdown',e=>{touch.set(e.pointerId,[e.clientX,e.clientY]);if(view!='home'||e.pointerType=='mouse')canvas.setPointerCapture(e.pointerId);gap=0;moved=0});
 canvas.addEventListener('pointermove',e=>{const p=touch.get(e.pointerId);if(!p||!st)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];touch.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);

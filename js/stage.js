@@ -16,10 +16,12 @@ export function makeStage(canvas,{still=false,shot:grab=false}={}){
  const ratio=()=>grab?best:Math.min(best,LEVELS[level].ratio);
  function setLevel(n){level=n;times=[];good=0;dress();size()}
  function dress(){const l=scene?.userData.key,q=LEVELS[level].shadow;if(l&&l.shadow.mapSize.x!=q){l.shadow.mapSize.set(q,q);l.shadow.map?.dispose();l.shadow.map=null;gl.shadowMap.needsUpdate=true}}
- function pace(ms){if(settled||grab)return;times.push(ms);if(times.length<24)return;const a=[...times].sort((x,y)=>x-y)[14];times=[];
+ function pace(ms){if(grab)return;if(!ms){ceiling=0;settled=false;tried=-1;first=0;return setLevel(0)}times.push(ms);if(times.length<24)return;const a=[...times].sort((x,y)=>x-y)[14];times=[];
+  // full quality was put back at this speed; think again only if it gets slower still
+  if(settled){if(a>first*1.35)settled=false;else return}
   if(a>23){good=0;if(!level)first=a;if(level<LEVELS.length-1){setLevel(level+1)}
    // nothing helped, so drawing was never the reason (a phone saving power, say): put the quality back
-   else if(a>first*.92){settled=true;setLevel(0)}}
+   else if(first&&a>first*.92){settled=true;setLevel(0)}}
   else if(a<18.5&&level>ceiling&&++good>12){tried=level-1;setLevel(tried)}else if(tried==level&&good>6)tried=-1
   if(a>23&&tried>=0&&level==tried+1){ceiling=level;tried=-1}}
  let tried=-1;
@@ -53,7 +55,7 @@ export function makeStage(canvas,{still=false,shot:grab=false}={}){
  canvas.addEventListener('webglcontextrestored',()=>{env=light();for(const x of[scene,...[...kept.values()].map(k=>k.scene)])if(x)x.environment=env;had=[];owed=true;gl.shadowMap.needsUpdate=true;if(scene)frame()});
  function size(){W=canvas.clientWidth||1;H=canvas.clientHeight||1;gl.setPixelRatio(ratio());gl.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();frame()}
  function drop(){if(!scene)return;if(set?.keep){scene=null;anims=[];return}scene.traverse(e=>{if(e.isMesh){if(e.userData.own)e.geometry.dispose();const m=e.material;if(m.map){m.map.dispose();m.dispose()}}if(e.isLight)e.dispose?.()});scene.background?.dispose?.();scene=null;anims=[]}
- function load(s){drop();set=s;had=[];owed=true;gl.shadowMap.needsUpdate=true;cam.near=s.near||.1;cam.far=s.far||260;cam.updateProjectionMatrix();clock=0;from=null;aim={yaw:0,pitch:0};look={yaw:0,pitch:0};shot=s.shots[0];if(kept.has(s)){({scene,anims}=kept.get(s));dress();return}scene=new T.Scene();const[a,b]=s.sky,cv=document.createElement('canvas');cv.width=4;cv.height=512;const g=cv.getContext('2d'),q=g.createLinearGradient(0,0,0,512);q.addColorStop(0,a);q.addColorStop(s.horizon||.8,b);g.fillStyle=q;g.fillRect(0,0,4,512);const bg=new T.CanvasTexture(cv);bg.colorSpace=T.SRGBColorSpace;scene.background=bg;
+ function load(s){drop();times=[];if(!settled&&level)first=0;set=s;had=[];owed=true;gl.shadowMap.needsUpdate=true;cam.near=s.near||.1;cam.far=s.far||260;cam.updateProjectionMatrix();clock=0;from=null;aim={yaw:0,pitch:0};look={yaw:0,pitch:0};shot=s.shots[0];if(kept.has(s)){({scene,anims}=kept.get(s));dress();return}scene=new T.Scene();const[a,b]=s.sky,cv=document.createElement('canvas');cv.width=4;cv.height=512;const g=cv.getContext('2d'),q=g.createLinearGradient(0,0,0,512);q.addColorStop(0,a);q.addColorStop(s.horizon||.8,b);g.fillStyle=q;g.fillRect(0,0,4,512);const bg=new T.CanvasTexture(cv);bg.colorSpace=T.SRGBColorSpace;scene.background=bg;
   scene.environment=env;scene.environmentIntensity=s.env??.35;if(s.fog)scene.fog=new T.Fog(s.fog[0],s.fog[1],s.fog[2]);
   scene.add(new T.HemisphereLight(s.hemi?.[0]||a,s.hemi?.[1]||'#6b5b4b',s.hemi?.[2]??1));
   const key=new T.DirectionalLight(s.key[0],s.key[1]);key.position.set(...s.key[2]);const c=s.span||16;key.target.position.set(0,2,0);key.castShadow=true;key.shadow.mapSize.set(LEVELS[level].shadow,LEVELS[level].shadow);scene.userData.key=key;Object.assign(key.shadow.camera,{left:-c,right:c,top:c,bottom:-c,near:1,far:90});key.shadow.bias=-.0004;key.shadow.normalBias=.035;key.shadow.radius=4;scene.add(key,key.target);
