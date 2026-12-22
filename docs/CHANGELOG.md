@@ -16,4 +16,5 @@
 - **A front page that knows you.** Carry on where you left off, or visit today's set. Today's score shows on the button.
 - **Where was it filmed?** Search by movie, street or director, across the sets and 217 other places.
 - **A picture for shared links.**
+- **My walk.** Save any set or red post, see your places in walking order with distances, and open the route in Google Maps. Places too far apart, or across the water, get transit directions instead.
 - Fixed: a movie's quote could stay on the front page after you left it.

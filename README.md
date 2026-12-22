@@ -14,6 +14,7 @@ Plain HTML, CSS and JavaScript. No build step.
 | `js/stage.js` | Camera and lights |
 | `js/city.js` | The model city and the cab route |
 | `js/app.js` | Screens |
+| `js/walk.js` | My walk: saved places, walking order and Google Maps links |
 | `tools/films.mjs` | Makes `js/films.js` from the facts in `docs/facts.json` |
 | `tools/photos.mjs` | Photographs the sets for `img/`. Run it after changing a set |
 | `tools/share.mjs` | Makes the picture for shared links |

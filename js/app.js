@@ -3,6 +3,7 @@ import {SETS} from './sets/index.js';
 import {makeStage} from './stage.js';
 import {CITY_SET,LEGS,along,street,trail,spot,TOP,flat,others} from './city.js';
 import {sound} from './sound.js';
+import {makeWalk} from './walk.js';
 
 const $=s=>document.querySelector(s),by=id=>FILMS.find(f=>f.id==id),still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<=760;
 const el=(t,a={},...kids)=>{const e=document.createElement(t);for(const k in a){const v=a[k];if(v==null||v===false)continue;if(k.startsWith('on'))e[k]=v;else if(k=='class')e.className=v;else if(k=='text')e.textContent=v;else e.setAttribute(k,v===true?'':v)}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e};
@@ -114,7 +115,7 @@ function talk(i){step=i;const f=film,d=f.details[i-1],last=f.details.length;
  if(!i)board('',reel(),head(f.t,`${f.y}, directed by ${f.d}`),el('p',{class:'txt',text:`${where(f)}.`}),el('div',{class:'act'},btn('Look closer',()=>goto(1))));
  else if(i<=last)board('',reel(),head(d.title),el('p',{class:'txt',text:d.text}),source(d.src),el('div',{class:'act'},btn('Back',()=>goto(i-1),'alt'),btn(i<last?'Next close-up':f.why?'Why this place?':'What happened here?',()=>goto(i+1))));
  else{const s=f.why||f.story,maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(f.a);
-  board('story',reel(),wrapNote(f),head(f.why?'Why this place?':'What happened here?',f.p),el('p',{class:'txt',text:s.text}),source(s.src),
+  board('story',reel(),wrapNote(f),head(f.why?'Why this place?':'What happened here?',f.p),walk.saver(f.id),el('p',{class:'txt',text:s.text}),source(s.src),
    f.why&&[el('h3',{text:'On the day'}),el('p',{class:'txt',text:f.story.text}),source(f.story.src)],
    f.line&&[el('h3',{text:'Movie magic'}),el('p',{class:'txt',text:f.line})],
    el('h3',{text:'If you go'}),el('p',{class:'txt',text:f.now.text}),source(f.now.src),
@@ -138,7 +139,7 @@ async function toCity(me,start){
   if(!st){curtain.classList.remove('on');cover.classList.remove('on')}else{cover.classList.remove('on');await new Promise(r=>setTimeout(r,20));if(me!=turnNo)return false;st.load(CITY_SET);sound.set('city');st.size();st.cut(start||ALL);st.play(tick);curtain.classList.remove('on')}}
  return me==turnNo}
 function makePins(){pinList=FILMS.map(f=>{const e=el('button',{class:'pin',type:'button','aria-label':`${f.t}, ${f.p}`,onclick:()=>{location.hash='map--'+f.id}},el('img',{src:`img/${f.id}-1.webp`,alt:'',width:46,height:46,decoding:'async'}),el('b',{text:f.t}));return{e,f,ll:f.ll,img:1}});pins.replaceChildren(...pinList.map(p=>p.e))}
-function place(){const taken=[];const L=[...pinList].sort((a,b)=>(b.f==picked)-(a.f==picked));for(const p of L){const[x,z]=p.at||spot(p.ll),[u,v,ok]=st.where([x,TOP+.1,z]);const out=!ok||u<-40||v<-40||u>innerWidth+40||v>innerHeight+60;p.e.style.display=out?'none':'';if(out)continue;if(p.img){const c=taken.some(q=>Math.abs(q[0]-u)<50&&Math.abs(q[1]-v)<54)&&p.f!=picked;p.e.classList.toggle('small',c);if(!c)taken.push([u,v])}p.e.style.transform=`translate(${u}px,${v}px)`}}
+function place(){const taken=[];const L=[...pinList].sort((a,b)=>(b.f==picked)-(a.f==picked));for(const p of L){const[x,z]=p.at||spot(p.ll),[u,v,ok]=st.where([x,TOP+.1,z]);const out=!ok||u<-40||v<-40||u>innerWidth+40||v>innerHeight+60;p.e.style.display=out?'none':'';if(out)continue;if(p.img){const c=taken.some(q=>Math.abs(q[0]-u)<(p.gap||50)&&Math.abs(q[1]-v)<(p.gap||54))&&p.f!=picked;p.e.classList.toggle('small',c);if(!c)taken.push([u,v])}p.e.style.transform=`translate(${u}px,${v}px)`}}
 async function openMap(id,me){
  const f=id&&by(id),c=/^p\d+$/.test(id||'')&&POSTS[id.slice(1)],fresh=st?.set!=CITY_SET||mode!='map';
  const from=f&&mode=='set'?over(f.ll,3.4):null;if(!st){flatMap(f);if(c)showPost(c);return}
@@ -146,21 +147,25 @@ async function openMap(id,me){
  if(fresh)makePins();picked=f||null;pinList.forEach(p=>p.e.classList.toggle('on',p.f==picked));
  if(c){showPost(c);st.go({at:[c.at[0],TOP,c.at[1]],w:13,h:10,pw:8,ph:10,yaw:0,pitch:50},1500)}
  else if(f){mapCard(f);if(from)st.cut(from);st.go(over(f.ll),from?2400:1500);if(!fresh)focus()}
- else{board('',head('Every set, where it belongs'),el('p',{class:'txt',text:'Drag to move, pinch or scroll to get closer. Pins are sets you can visit. Red posts are other places movies were filmed.'}),el('div',{class:'act'},btn('Surprise me',()=>{const l=FILMS.filter(x=>!seen.includes(x.id)),p=l.length?l:FILMS;location.hash='map--'+p[Math.random()*p.length|0].id})));st.go(ALL,1500)}}
+ else{board('',head('Every set, where it belongs'),el('p',{class:'txt',text:'Drag to move, pinch or scroll to get closer. Pins are sets you can visit. Red posts are other places movies were filmed.'}),el('div',{class:'act'},btn('Surprise me',()=>{const l=FILMS.filter(x=>!seen.includes(x.id)),p=l.length?l:FILMS;location.hash='map--'+p[Math.random()*p.length|0].id}),link(walk.name(),'#walk','alt')));st.go(ALL,1500)}}
 // the red posts: places from the city's own film list 
 const POSTS=others(new Set());let post=null;
 function unpost(){if(!post)return;post.e.remove();pinList=pinList.filter(p=>p!=post);post=null}
 function tapPost(x,y){let best=null,d=28;for(const c of POSTS){const[u,v,ok]=st.where([c.at[0],TOP+.5,c.at[1]]),q=Math.hypot(u-x,v-y);if(ok&&q<d){d=q;best=c}}if(best)showPost(best)}
 function showPost(best){unpost();picked=null;pinList.forEach(p=>p.e.classList.remove('on'));const here=POSTS.filter(c=>c!=best&&Math.hypot(c.at[0]-best.at[0],c.at[1]-best.at[1])<.12);if(st){post={e:el('span',{class:'flag',text:best.t}),at:best.at,f:null};pins.append(post.e);pinList.push(post)}
  const far=f=>{const[x,z]=spot(f.ll);return Math.hypot(x-best.at[0],z-best.at[1])},n=[...FILMS].sort((a,b)=>far(a)-far(b))[0],maps=link('Find it on Google Maps','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(best.p+', New York'),'src');maps.target='_blank';maps.rel='noopener';
- board('',head(best.t,best.y+', directed by '+best.d),el('p',{class:'txt',text:best.p}),here.length&&el('p',{class:'by',text:'Also filmed here: '+here.slice(0,4).map(c=>c.t).join(', ')+'.'}),maps,el('div',{class:'act'},link('Nearest set: '+n.t,'#'+n.id)))}
+ board('',head(best.t,best.y+', directed by '+best.d),el('p',{class:'txt',text:best.p}),here.length&&el('p',{class:'by',text:'Also filmed here: '+here.slice(0,4).map(c=>c.t).join(', ')+'.'}),walk.saver(walk.postKey(best)),maps,el('div',{class:'act'},link('Nearest set: '+n.t,'#'+n.id)))}
 function near(f){const l=FILMS.filter(x=>x!=f&&!seen.includes(x.id)),p=l.length?l:FILMS.filter(x=>x!=f);return p.map(x=>[miles(f.ll,x.ll),x]).sort((a,b)=>a[0]-b[0])[0]}
 function mapCard(f,alt){const p=alt?f.alt:f,been=seen.includes(f.id),[m,n]=near(f);
- board('',head(p.p,p.a),el('p',{class:'txt',text:`${f.t}, ${f.y}. ${p.k}.`}),
+ board('',head(p.p,p.a),el('p',{class:'txt',text:`${f.t}, ${f.y}. ${p.k}.`}),walk.saver(alt?f.id+'~2':f.id),
   f.alt&&el('p',{},btn(alt?'Back to '+f.p:'There’s a second place',()=>{mapCard(f,!alt);st?.go(over(alt?f.ll:f.alt.ll),1800);const q=pinList.find(q=>q.f==f);if(q)q.ll=alt?f.ll:f.alt.ll},'src')),
   el('div',{class:'act'},link(been?'Back to the set':'Step onto the set','#'+f.id,been?'alt':'go'),been&&link('Next: '+n.t,'#'+n.id)),
   been&&el('p',{class:'by',text:m<.1?'It’s right around the corner.':`It’s ${m.toFixed(1)} miles from here.`}))}
-function flatMap(f){mode='map';spots.replaceChildren();line.hidden=true;cover.src=photo((f||FILMS[0]).id);cover.classList.add('on');curtain.classList.remove('on');if(f)mapCard(f);else board('',head('The map needs 3D'),el('p',{class:'txt',text:'This browser can’t draw the model city. You can still visit every set.'}),el('div',{class:'act'},link('Pick a movie','#movies')))}
+function flatMap(f){mode='map';spots.replaceChildren();line.hidden=true;cover.src=photo((f||FILMS[0]).id);cover.classList.add('on');curtain.classList.remove('on');if(f)mapCard(f);else board('',head('The map needs 3D'),el('p',{class:'txt',text:'This browser can’t draw the model city. You can still visit every set.'}),el('div',{class:'act'},link('Pick a movie','#movies'),link(walk.name(),'#walk','alt')))}
+// places people save, in walking order: see walk.js
+const walk=makeWalk({el,btn,link,head,board,focus,save,FILMS,POSTS,stage:()=>st,mark(l){pinList=l;pins.replaceChildren(...l.map(p=>p.e))}});
+async function openWalk(me){if(st){if(mode!='walk')panel.hidden=true;if(!await toCity(me))return;unpost();CITY_SET.posts.visible=CITY_SET.cab.visible=false}else flatMap();
+ mode='walk';film=null;step=0;every=null;picked=null;flatten(true);lowTo=.03;if(still)low=lowTo;document.title='My walk, New York is the set';canvas.setAttribute('aria-label','Your walk on a model of New York City');walk.leave();walk.show();focus()}
 
 /* ---------- guess where ---------- */
 const HOOD={'Midtown':[-73.984,40.7549],'Midtown East':[-73.9722,40.7577],'Fifth Avenue':[-73.9738,40.763],'East Village':[-73.9865,40.7285],'Tribeca':[-74.0085,40.7175],'Lower East Side':[-73.986,40.718],'Financial District':[-74.0105,40.7067],'Upper West Side':[-73.976,40.79],'Harlem':[-73.9455,40.8125],'Washington Heights':[-73.937,40.843],'Chinatown':[-73.997,40.7155],'Coney Island':[-73.98,40.5755],'Bensonhurst':[-73.996,40.61],'Bed-Stuy':[-73.94,40.687],'Brooklyn Heights':[-73.995,40.696],'Williamsburg':[-73.957,40.714],'Park Slope':[-73.98,40.671],'Astoria':[-73.918,40.766],'Elmhurst, Queens':[-73.879,40.737],'Flushing, Queens':[-73.838,40.75],'Highbridge, the Bronx':[-73.926,40.837],'Belmont, the Bronx':[-73.888,40.8553],'Staten Island':[-74.12,40.6],'New York Harbor':[-74.036,40.682]};
@@ -211,7 +216,7 @@ function pay(){turnNo++;board('',head('$'+(3+.7*Math.floor(done*5)).toFixed(2)+'
 const touch=new Map();let gap=0,moved=0;
 const panCity=(dx,dy)=>{if(st.moving)return;const s=st.shot,[W,H]=st.span,k=Math.max(small()&&s.pw||s.w,1)/W;st.aim({...s,at:[Math.max(-50,Math.min(50,s.at[0]-dx*k)),s.at[1],Math.max(-42,Math.min(46,s.at[2]-dy*k*1.35))]})};
 const zoomCity=q=>{if(st.moving)return;const s=st.shot,c=v=>v&&Math.max(4,Math.min(90,v*q));if(s.w*q<5||s.w*q>80)return;st.aim({...s,w:c(s.w),h:c(s.h),pw:c(s.pw),ph:c(s.ph)})};
-const mapHands=()=>mode=='map'||mode=='guess'&&st.set==CITY_SET;
+const mapHands=()=>mode=='map'||mode=='walk'||mode=='guess'&&st.set==CITY_SET;
 canvas.addEventListener('pointerdown',e=>{touch.set(e.pointerId,[e.clientX,e.clientY]);if(view!='home'||e.pointerType=='mouse')canvas.setPointerCapture(e.pointerId);gap=0;moved=0});
 canvas.addEventListener('pointermove',e=>{const p=touch.get(e.pointerId);if(!p||!st)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];touch.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
  if(touch.size==2){const[a,b]=[...touch.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap&&mapHands())zoomCity(gap/d);gap=d}
@@ -221,7 +226,7 @@ for(const n of['pointerup','pointercancel','lostpointercapture'])canvas.addEvent
 canvas.addEventListener('wheel',e=>{if(!st||view=='home')return;e.preventDefault();if(mapHands())zoomCity(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.0035))},{passive:false});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;panel.dataset.keys=1;
  if(mode=='set'&&film){if(e.key=='ArrowRight'&&step<=film.details.length)goto(step+1);else if(e.key=='ArrowLeft'&&step>0)goto(step-1);else if(e.key=='Escape')location.hash=step?film.id:'movies';else return;e.preventDefault()}
- else if(mode=='map'){const d={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(d)panCity(...d);else if(e.key=='+'||e.key=='=')zoomCity(.8);else if(e.key=='-')zoomCity(1.25);else if(e.key=='Escape')location.hash=picked?'map':'movies';else return;e.preventDefault()}
+ else if(mode=='map'||mode=='walk'){const d={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(d)panCity(...d);else if(e.key=='+'||e.key=='=')zoomCity(.8);else if(e.key=='-')zoomCity(1.25);else if(e.key=='Escape')location.hash=picked?'map':'movies';else return;e.preventDefault()}
  else if(e.key=='Escape'&&view!='home')location.hash='movies'});
 addEventListener('pointerdown',()=>delete panel.dataset.keys,true);
 
@@ -229,9 +234,9 @@ addEventListener('pointerdown',()=>delete panel.dataset.keys,true);
 let homeAt=0;
 function route(){const h=decodeURIComponent(location.hash.slice(1)),[a,b]=h.split('--'),me=++turnNo,was=view;
  if(was=='home')homeAt=scrollY;
- view=by(a)?'set':['map','guess','ride'].includes(a)?a:'home';if(a=='wall')return;
- document.body.dataset.view=view;for(const n of document.querySelectorAll('[data-nav]'))n.dataset.nav==(view=='set'?'home':view)?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current');
- if(view=='home'){home(me);scrollTo(0,was?homeAt:0)}else{if(was=='home'&&mode=='home')mode='';scrollTo(0,0);if(view=='set')openSet(a,Math.max(0,Math.min(4,parseInt(b)||0)),me);else if(view=='map')openMap(b,me);else if(view=='guess')guess(me);else ride(me)}}
+ view=by(a)?'set':['map','walk','guess','ride'].includes(a)?a:'home';if(a=='wall')return;
+ document.body.dataset.view=view;for(const n of document.querySelectorAll('[data-nav]'))n.dataset.nav==({set:'home',walk:'map'}[view]||view)?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current');
+ if(view=='home'){home(me);scrollTo(0,was?homeAt:0)}else{if(was=='home'&&mode=='home')mode='';scrollTo(0,0);if(view=='set')openSet(a,Math.max(0,Math.min(4,parseInt(b)||0)),me);else if(view=='map')openMap(b,me);else if(view=='walk')openWalk(me);else if(view=='guess')guess(me);else ride(me)}}
 addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{sound.hush(document.hidden);if(!st?.set)return;document.hidden?st.pause():st.play(tick)});
 window.APP={get st(){return st},get mode(){return mode},get step(){return step}};
