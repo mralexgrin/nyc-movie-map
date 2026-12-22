@@ -10,4 +10,4 @@ From the [engagement audit](ENGAGEMENT_AUDIT.md) of 22 December 2026.
 4. Done: works offline, and can be added to the home screen.
 5. Near me: asks only when tapped, location never leaves the device. [STRONG]
 6. Themed rides: Crime on the East Side, Brooklyn on foot. Needs street routes. [STRONG]
-7. More sets: The Devil Wears Prada, Spider-Man, Uncut Gems, Rear Window (set here, filmed on a stage). [STRONG]
+7. More sets: The Devil Wears Prada next. Steps are in the README. [STRONG]

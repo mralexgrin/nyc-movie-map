@@ -1,7 +1,7 @@
 {
  "name": "New York is the set",
  "short_name": "NYC sets",
- "description": "24 New York movies rebuilt as miniature film sets. Step in, look closer, then see where in the city it happened.",
+ "description": "New York movies rebuilt as miniature film sets. Step in, look closer, then see where in the city it happened.",
  "id": "./",
  "start_url": "./",
  "scope": "./",

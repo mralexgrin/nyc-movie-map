@@ -1,6 +1,6 @@
 # New York is the set
 
-24 New York movies rebuilt as miniature 3D film sets. Step in, look closer, then see where in the city it happened.
+New York movies rebuilt as miniature 3D film sets. Step in, look closer, then see where in the city it happened.
 
 **Live:** https://mralexgrin.github.io/nyc-movie-map/
 
@@ -21,7 +21,7 @@ Plain HTML, CSS and JavaScript. No build step.
 | `tools/offline.mjs` | Finds every file by itself and marks its version in `sw.js` |
 | `tools/icons.mjs` | Makes the home-screen icons from the app's cab |
 | `tools/speed.mjs` | Measures loading and drawing on a slowed-down phone |
-| `tools/films.mjs` | Makes `js/films.js` from the facts in `docs/facts.json` |
+| `tools/films.mjs` | Makes `js/films.js` from the film lists and the facts in `docs/facts.json`. Add new films in `docs/films-more.json` |
 | `tools/photos.mjs` | Photographs the sets for `img/`. Run it after changing a set |
 | `tools/share.mjs` | Makes the picture for shared links |
 | `tools/test.sh` | Walks every screen at phone and desktop size |

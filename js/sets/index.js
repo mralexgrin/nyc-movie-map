@@ -6,6 +6,7 @@ const FILES={
  './eighties.js':['moonstruck','wall-street','big','coming-to-america','working-girl'],
  './nineties.js':['do-the-right-thing','home-alone-2','a-bronx-tale','men-in-black','youve-got-mail'],
  './recent.js':['royal-tenenbaums','in-the-heights'],
+ './more.js':['rear-window','spider-man','uncut-gems','west-side-story'],
 };
 // sets already fetched. Ask need(id) first: it hands back the set, and fails when there is no connection and no kept copy
 export const SETS={};

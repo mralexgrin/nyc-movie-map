@@ -11,6 +11,9 @@
 - Engagement audit run on the live app; six fixes built. A set counts as wrapped only when its three close-ups and its place have been seen, not when it is opened. Sets visited before this change stay marked as visited.
 - What the device remembers: `nyc-sets`, `nyc-looks`, `nyc-guess`, `nyc-hello`. Nothing is sent anywhere.
 
+- Four sets added. New films live in `docs/films-more.json`. Rear Window and Uncut Gems were shot on stages, so both say "Set here", and their pages say so.
+- West Side Story joins two real places in one set: West 68th Street and the East 110th Street playground. The page says so.
+
 **For a person to check**
 - Facts rated "medium" in `docs/facts.json` rest on one source or on search excerpts. Read those sources before promoting the site widely.
 - "If you go" notes change. The Plaza is due to close in January 2027.
