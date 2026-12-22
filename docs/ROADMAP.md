@@ -5,8 +5,8 @@ Ranked by (impact × confidence) / effort.
 From the [engagement audit](ENGAGEMENT_AUDIT.md) of 22 December 2026.
 
 1. Real-phone check: frame rate, heat, touch feel. [person]
-2. My walk: save places, then open walking directions through them. [STRONG]
-3. A harder daily round: name the movie from one close-up. [STRONG]
+2. Done: My walk, with walking directions in Google Maps.
+3. Done: Name the movie, a harder daily round.
 4. Done: works offline, and can be added to the home screen.
 5. Near me: asks only when tapped, location never leaves the device. [STRONG]
 6. Themed rides: Crime on the East Side, Brooklyn on foot. Needs street routes. [STRONG]

@@ -4,6 +4,7 @@ import {makeStage} from './stage.js';
 import {CITY_SET,LEGS,along,street,trail,spot,TOP,flat,others,survey} from './city.js';
 import {sound} from './sound.js';
 import {makeWalk} from './walk.js';
+import {makeCloseup,result} from './closeup.js';
 
 const $=s=>document.querySelector(s),by=id=>FILMS.find(f=>f.id==id),still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<=760;
 const el=(t,a={},...kids)=>{const e=document.createElement(t);for(const k in a){const v=a[k];if(v==null||v===false)continue;if(k.startsWith('on'))e[k]=v;else if(k=='class')e.className=v;else if(k=='text')e.textContent=v;else e.setAttribute(k,v===true?'':v)}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e};
@@ -192,21 +193,28 @@ const dayNo=()=>{const d=new Date;return Math.floor(Date.UTC(d.getFullYear(),d.g
 // the pool is dealt out five a day, then shuffled again. Sets left over at the end of a deal sit that one out
 function todays(n){const a=Object.keys(ASK),days=Math.floor(a.length/5);let s=Math.floor(n/days)*2654435761>>>0;const r=()=>{s=s+0x6D2B79F5>>>0;let t=Math.imul(s^s>>>15,s|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};for(let i=a.length;i>1;){const j=r()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(n%days*5,n%days*5+5)}
 const kept=n=>{try{const k=JSON.parse(localStorage.getItem('nyc-guess'));if(k?.day==n&&Array.isArray(k.marks))return k.marks.slice(0,5).map(Boolean)}catch{}return[]};
-async function guess(me,extra){document.title='Guess where, New York is the set';const n=dayNo();game=extra?{list:shuffle(Object.keys(ASK)).slice(0,5),marks:[]}:{day:n,list:todays(n),marks:kept(n)};
+// two daily games, one tap apart
+const games=on=>{const n=dayNo(),five=kept(n),m=result(n),tab=(k,h,t,s)=>el('a',{href:h,'aria-current':k==on?'page':null,onclick(){if(location.hash==h)route()}},t,s&&el('small',{text:s}));return el('nav',{class:'games','aria-label':'Daily games'},tab('five','#guess','Today’s five',five.length==5&&`${five.filter(Boolean).length}/5`),tab('movie','#guess--movie','Name the movie',m!=null&&`${m}/9`))};
+const closeup=makeCloseup({st,still,small,el,btn,link,board,head,focus,save,dayNo,sound,lower,games,fonts:()=>Promise.race([fonts,wait(1500)]),send:(b,t)=>send(b,t),
+ now:me=>me==turnNo,turn:()=>++turnNo,every:f=>every=f,curtain:on=>curtain.classList.toggle('on',on),label:t=>canvas.setAttribute('aria-label',t),
+ away,
+ begin(){mode='guess';film=null;step=0;every=null;clearPins();spots.replaceChildren();cover.classList.remove('on')},
+ load(set,id,shot){sound.set(id);st.load(set);st.size();fit(true);st.cut(shot);st.play(tick)}});
+async function guess(me,extra){closeup.close();document.title='Guess where, New York is the set';const n=dayNo();game=extra?{list:shuffle(Object.keys(ASK)).slice(0,5),marks:[]}:{day:n,list:todays(n),marks:kept(n)};
  if(game.marks.length<5)return round(me);
  // today's five are done: straight to the score
  score()}
 const marks=()=>el('div',{class:'score',role:'img','aria-label':`${game.marks.filter(x=>x).length} right so far`},game.list.map((_,i)=>el('i',{class:game.marks[i]==null?'':game.marks[i]?'y':'n'})));
 async function round(me=++turnNo){const id=game.list[game.marks.length],f=by(id);if(!await lower(me))return;mode='guess';film=null;step=0;every=null;clearPins();spots.replaceChildren();
- board('',marks(),head('Where in New York is this?',game.day?'Today’s five':'Extra round'),el('div',{class:'opts',role:'group','aria-label':'Your guess'},shuffle(ASK[id]).map(t=>el('button',{type:'button',text:t,onclick:()=>answer(id,t)}))));canvas.setAttribute('aria-label','A film set. Guess which part of New York it belongs to.');
+ board('',games('five'),marks(),head('Where in New York is this?',game.day?'Today’s five':'Extra round'),el('div',{class:'opts',role:'group','aria-label':'Your guess'},shuffle(ASK[id]).map(t=>el('button',{type:'button',text:t,onclick:()=>answer(id,t)}))));canvas.setAttribute('aria-label','A film set. Guess which part of New York it belongs to.');
  await raise(SETS[id],id,me);if(me==turnNo&&game.marks.length)focus()}
 async function answer(id,t){const me=++turnNo,f=by(id),yes=ASK[id][0],ok=t==yes;game.marks.push(ok);if(game.day)try{localStorage.setItem('nyc-guess',JSON.stringify({day:game.day,marks:game.marks}))}catch{}sound.bell(ok);const end=game.marks.length==game.list.length;
- const m=miles(f.ll,HOOD[t]);board('',marks(),head(ok?'Yes, '+yes+'.':'It’s '+yes+'.'),el('p',{class:'txt',text:`${f.p}, from ${f.t}.`+(ok?'':` You were ${m.toFixed(1)} miles off.`)}),el('div',{class:'act'},link('Visit the set','#'+id,'alt'),btn(end?'See your score':'Next set',()=>end?score():round())));focus();
+ const m=miles(f.ll,HOOD[t]);board('',games('five'),marks(),head(ok?'Yes, '+yes+'.':'It’s '+yes+'.'),el('p',{class:'txt',text:`${f.p}, from ${f.t}.`+(ok?'':` You were ${m.toFixed(1)} miles off.`)}),el('div',{class:'act'},link('Visit the set','#'+id,'alt'),btn(end?'See your score':'Next set',()=>end?score():round())));focus();
  if(!st)return;mode='set';if(!await toCity(me,over(f.ll,3.4)))return;mode='guess';CITY_SET.posts.visible=false;trail(null);flatten(false);CITY_SET.cab.visible=false;const flag=(ll,s,c)=>({e:el('span',{class:'flag '+c,text:s}),ll,f:null});pinList=[flag(f.ll,ok?yes:f.t,'yes'),...(ok?[]:[flag(HOOD[t],'You said '+t,'')])];picked=null;pins.replaceChildren(...pinList.map(p=>p.e));
  const[a,b]=spot(f.ll),[c,d]=spot(HOOD[t]);if(ok)st.go(over(f.ll,16),2200);else{const w=Math.max(16,Math.abs(a-c)*1.7+7,Math.abs(b-d)*1.7+7);st.go({at:[(a+c)/2,TOP,(b+d)/2],w,h:w,pw:Math.abs(a-c)*1.6+9,ph:Math.abs(b-d)*1.35+9,yaw:0,pitch:54},2400)}}
-async function shareScore(e){const b=e.currentTarget,t='New York is the set, '+new Date().toLocaleDateString('en-US',{day:'numeric',month:'long'})+'\n'+game.marks.map(x=>x?'🟡':'⚫').join('')+'\n'+location.href.split('#')[0]+'#guess';
- try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);b.textContent='Score copied'}}catch(x){if(x.name!='AbortError')b.textContent='Couldn’t copy'}}
-async function score(){const n=game.marks.filter(x=>x).length,me=++turnNo;board('',marks(),head(n==5?'You know this town.':`${n} out of 5.`,game.day?'Today’s five. Five new ones tomorrow.':'Extra round'),el('p',{class:'txt',text:n==5?'Five for five. Nobody is giving you directions.':n>2?'A solid New Yorker.':'You’d make a great tourist.'}),el('div',{class:'act'},btn('Extra round',()=>guess(++turnNo,true),game.day?'alt':'go'),game.day&&btn('Share score',shareScore)));focus();clearPins();if(!st)return;
+const shareScore=e=>send(e.currentTarget,'New York is the set, '+new Date().toLocaleDateString('en-US',{day:'numeric',month:'long'})+'\n'+game.marks.map(x=>x?'🟡':'⚫').join('')+'\n'+location.href.split('#')[0]+'#guess');
+async function send(b,t){try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);b.textContent='Score copied'}}catch(x){if(x.name!='AbortError')b.textContent='Couldn’t copy'}}
+async function score(){const n=game.marks.filter(x=>x).length,me=++turnNo;board('',games('five'),marks(),head(n==5?'You know this town.':`${n} out of 5.`,game.day?'Today’s five. Five new ones tomorrow.':'Extra round'),el('p',{class:'txt',text:n==5?'Five for five. Nobody is giving you directions.':n>2?'A solid New Yorker.':'You’d make a great tourist.'}),el('div',{class:'act'},btn('Extra round',()=>guess(++turnNo,true),game.day?'alt':'go'),game.day&&btn('Share score',shareScore)));focus();clearPins();if(!st)return;
  // a quick tap can land here before the city has arrived
  if(st.set!=CITY_SET&&mode!='home')mode='set';if(!await toCity(me))return;mode='guess';curtain.classList.remove('on');CITY_SET.posts.visible=false;trail(null);flatten(false);CITY_SET.cab.visible=false;st.go(ALL,2000)}
 
@@ -255,7 +263,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1)),[a,b]=h.spli
  view=by(a)?'set':['map','walk','guess','ride'].includes(a)?a:'home';if(a=='wall'&&was=='home')return;
  document.body.dataset.view=view;for(const n of document.querySelectorAll('[data-nav]'))n.dataset.nav==({set:'home',walk:'map'}[view]||view)?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current');
  if(view=='home'){home(me);// back where you were: the poster you left by, or the top
-  if(was&&was!='home'&&(document.activeElement==document.body||panel.contains(document.activeElement)))(was=='set'&&homeAt&&$(`#posters a[href="#${seen.at(-1)}"]`)||$('h1')).focus({preventScroll:true});if(a=='wall')$('#wall').scrollIntoView();else scrollTo(0,was?homeAt:0)}else{if(was=='home'&&mode=='home')mode='';scrollTo(0,0);if(view=='set')openSet(a,Math.max(0,Math.min(4,parseInt(b)||0)),me);else if(view=='map')openMap(b,me);else if(view=='walk')openWalk(me);else if(view=='guess')guess(me);else ride(me)}}
+  if(was&&was!='home'&&(document.activeElement==document.body||panel.contains(document.activeElement)))(was=='set'&&homeAt&&$(`#posters a[href="#${seen.at(-1)}"]`)||$('h1')).focus({preventScroll:true});if(a=='wall')$('#wall').scrollIntoView();else scrollTo(0,was?homeAt:0)}else{if(was=='home'&&mode=='home')mode='';scrollTo(0,0);if(view=='set')openSet(a,Math.max(0,Math.min(4,parseInt(b)||0)),me);else if(view=='map')openMap(b,me);else if(view=='walk')openWalk(me);else if(view=='guess')b=='movie'?closeup.open(me):guess(me);else ride(me)}}
 addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{sound.hush(document.hidden);if(!st?.set)return;document.hidden?st.pause():st.play(tick)});
 /* ---------- once the first set is up: fetch the map quietly, and keep what is here for a trip underground ---------- */

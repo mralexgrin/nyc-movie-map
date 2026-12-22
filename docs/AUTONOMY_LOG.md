@@ -14,6 +14,11 @@
 - Four sets added. New films live in `docs/films-more.json`. Rear Window and Uncut Gems were shot on stages, so both say "Set here", and their pages say so.
 - West Side Story joins two real places in one set: West 68th Street and the East 110th Street playground. The page says so.
 
+**Four branches combined, 22 December, afternoon**
+- Sets now load only when needed, so Name the movie builds its puzzle from the film list and fetches each set as it comes up.
+- My walk waits for the map data. Red posts already saved are kept if someone adds a place before it arrives; a test covers this.
+- Two Spider-Man close-ups are left out of the puzzle because the suit gives the answer away.
+
 **For a person to check**
 - Facts rated "medium" in `docs/facts.json` rest on one source or on search excerpts. Read those sources before promoting the site widely.
 - "If you go" notes change. The Plaza is due to close in January 2027.

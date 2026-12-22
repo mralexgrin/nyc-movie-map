@@ -28,7 +28,7 @@ export function makeStage(canvas,{still=false,shot:grab=false}={}){
  // a shot names what must fit (w x h metres round a point) and the angle; the lens works out the distance for any screen
  function place(s){const pw=Math.max(80,W-pad.l-pad.r),ph=Math.max(80,H-pad.t-pad.b),v=Math.tan(cam.fov*D/2),unit=2*v/H,portrait=W/H<.8,w=portrait&&s.pw||s.w,h=portrait&&s.ph||s.h;return{at:new T.Vector3(...(portrait&&s.pat||s.at)),yaw:(s.yaw||0)*D,pitch:(s.pitch??6)*D,dist:Math.max(w/(unit*pw),h*(portrait&&pw/ph>.8?.84:1)/(unit*ph))}}
  function pose(p){const y=p.yaw+look.yaw,q=Math.max(-.02,Math.min(1.35,p.pitch+look.pitch)),c=Math.cos(q);cam.position.set(p.at.x+Math.sin(y)*c*p.dist,Math.max(.12,p.at.y+Math.sin(q)*p.dist),p.at.z+Math.cos(y)*c*p.dist);cam.lookAt(p.at);if(scene.fog&&set.fog){const far=Math.max(0,p.dist-set.shots[0].h*1.9);scene.fog.near=set.fog[1]+far;scene.fog.far=set.fog[2]+far}cam.setViewOffset(W,H,(pad.r-pad.l)/2,(pad.b-pad.t)/2,W,H);cam.updateMatrixWorld()}
- function now(){const b=place(shot);if(!from)return b;const u=Math.min(1,(clock-t0)/dur);if(u>=1){from=null;return b}const e=ease(u);return{at:from.at.clone().lerp(b.at,e),yaw:from.yaw+(b.yaw-from.yaw)*e,pitch:from.pitch+(b.pitch-from.pitch)*e,dist:Math.exp(Math.log(from.dist)+(Math.log(b.dist)-Math.log(from.dist))*e)}}
+ function now(){const b=place(shot);if(!from)return b;const u=Math.min(1,(clock-t0)/dur);if(u>=1){from=null;return b}const e=(from.curve||ease)(u);return{at:from.at.clone().lerp(b.at,e),yaw:from.yaw+(b.yaw-from.yaw)*e,pitch:from.pitch+(b.pitch-from.pitch)*e,dist:Math.exp(Math.log(from.dist)+(Math.log(b.dist)-Math.log(from.dist))*e)}}
  const near=(a,b,e)=>Math.abs(a-b)<e?b:a+(b-a)*.12;
  // Everything that can change how the set looks, as a list of numbers. The same list twice means the picture on screen is still right.
  let had=[],eye=[],casts=new WeakMap(),beat=0,owed=true;
@@ -67,7 +67,7 @@ export function makeStage(canvas,{still=false,shot:grab=false}={}){
  const ready=()=>scene?Promise.race([gl.compileAsync(scene,cam),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
  return{gl,cam,load,ready,size,frame:()=>frame(),ease,get quality(){return level},get set(){return set},get calls(){return gl.info.render},get shot(){return shot},
   cut(i){from=null;pad={...goal};shot=typeof i=='number'?set.shots[i]:i;aim={yaw:0,pitch:0};look={yaw:0,pitch:0};frame()},
-  go(i,ms=1900){const n=typeof i=='number'?set.shots[i]:i;if(still)return this.cut(n);const p=now();p.yaw+=look.yaw;p.pitch+=look.pitch;look={yaw:0,pitch:0};aim={yaw:0,pitch:0};from=p;t0=clock;dur=ms/1000;shot=n},
+  go(i,ms=1900,curve){const n=typeof i=='number'?set.shots[i]:i;if(still)return this.cut(n);const p=now();p.yaw+=look.yaw;p.pitch+=look.pitch;look={yaw:0,pitch:0};aim={yaw:0,pitch:0};p.curve=curve;from=p;t0=clock;dur=ms/1000;shot=n},
   turn(dx,dy,free=.5){aim.yaw=Math.max(-free,Math.min(free,aim.yaw+dx));aim.pitch=Math.max(-.22,Math.min(.4,aim.pitch+dy))},
   pad(p,now){goal={l:0,r:0,t:0,b:0,...p};if(now||still||!raf){pad={...goal};frame()}},
   // follow: move the current shot without restarting a camera move

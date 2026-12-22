@@ -18,6 +18,7 @@
 - **A front page that knows you.** Carry on where you left off, or visit today's set. Today's score shows on the button.
 - **Where was it filmed?** Search by movie, street or director, across the sets and 217 other places.
 - **A picture for shared links.**
+- **Name the movie.** A second daily game: start tight on one detail, pull back if you need to. Three close-ups a day, and none repeats until all have been used.
 - **My walk.** Save any set or red post, see your places in walking order with distances, and open the route in Google Maps. Places too far apart, or across the water, get transit directions instead.
 - **Works offline.** Sets you've visited, and the map, open without a connection. Add the app to your home screen from the browser's own menu.
 - **Faster to start.** The first set stands up about a third sooner, and a still map uses no drawing power at all.

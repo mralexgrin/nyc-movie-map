@@ -15,6 +15,7 @@ Plain HTML, CSS and JavaScript. No build step.
 | `js/sets/` | The film sets, one function each, built from the parts in `js/kit.js` |
 | `js/stage.js` | Camera and lights |
 | `js/city.js` | The model city and the cab route |
+| `js/closeup.js` | The daily close-ups: name the movie |
 | `js/app.js` | Screens |
 | `js/sets/index.js` | Which file holds which film. A new set file is one line |
 | `js/walk.js` | My walk: saved places, walking order and Google Maps links |
