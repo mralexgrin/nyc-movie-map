@@ -11,3 +11,9 @@
 - **Sound.** Every set has its own, made in the browser. Off until you turn it on.
 - **217 more places.** Red posts on the map mark other film locations from the city's own list.
 - **Today’s five.** Guess where has the same five sets for everyone each day, keeps your score, and lets you share it. Extra rounds are always there.
+- **A question to open with.** First-time visitors guess where the set in front of them is.
+- **That's a wrap.** See all four parts of a set and it's stamped, on the wall too. Boroughs count up as you go.
+- **A front page that knows you.** Carry on where you left off, or visit today's set. Today's score shows on the button.
+- **Where was it filmed?** Search by movie, street or director, across the sets and 217 other places.
+- **A picture for shared links.**
+- Fixed: a movie's quote could stay on the front page after you left it.

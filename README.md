@@ -16,6 +16,7 @@ Plain HTML, CSS and JavaScript. No build step.
 | `js/app.js` | Screens |
 | `tools/films.mjs` | Makes `js/films.js` from the facts in `docs/facts.json` |
 | `tools/photos.mjs` | Photographs the sets for `img/`. Run it after changing a set |
+| `tools/share.mjs` | Makes the picture for shared links |
 | `tools/test.sh` | Walks every screen at phone and desktop size |
 
 Map data: NYC Open Data. Every set is an original model; no film stills are used. three.js is MIT licensed, see `vendor/three-LICENSE`.
