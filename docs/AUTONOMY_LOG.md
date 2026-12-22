@@ -8,6 +8,8 @@
 - Nine films have no reliable account of why the place was chosen. Those show what happened there instead.
 - Pins moved or added where research showed the old one was wrong: see `tools/films.mjs`.
 - The daily game has no streaks or reminders on purpose: come back because it is fun, not to protect a number.
+- Engagement audit run on the live app; six fixes built. A set counts as wrapped only when its three close-ups and its place have been seen, not when it is opened. Sets visited before this change stay marked as visited.
+- What the device remembers: `nyc-sets`, `nyc-looks`, `nyc-guess`, `nyc-hello`. Nothing is sent anywhere.
 
 **For a person to check**
 - Facts rated "medium" in `docs/facts.json` rest on one source or on search excerpts. Read those sources before promoting the site widely.

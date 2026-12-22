@@ -1,76 +1,73 @@
-# Engagement Audit: New York movie map
+# Engagement audit: New York is the set
 
-**Date:** 2026-12-21 · **Method:** Played in the browser at phone size (375x812), plus code reading
-**Modules evaluated:** none (no social, payments or live content yet)
+**Date:** 2026-12-22 · **Method:** Played on the live site at phone size (390x844) with nothing saved, plus code reading
+**Modules evaluated:** Live ops (the daily round). No social or payments.
 
 ## Summary
-| Stage | Score | Verdict |
-|---|---|---|
-| 1 The Itch | 1/3 | "Where was that filmed?" is a real itch, but the app opens on a map, not on that question. |
-| 2 First Session | 2/3 | The ride is a real Wow, but it sits below the map and competes with four other choices. |
-| 3 Core Loop | 1/3 | The ride ends on "Ride again" or "Explore the map". Nothing leads to a next thing. |
-| 4 Coming Back | 0/3 | Nothing is saved. Reloading erases the ride. |
-| 5 Months Later | 1/3 | 24 drawn films and one ride. The other city-list locations are grey dots. |
+| Stage | Sketch | Now | Verdict |
+|---|---|---|---|
+| 1 The Itch | 1/3 | 2/3 | Answers "where was that filmed?" for 24 movies. You can't look up the one in your head. |
+| 2 First Session | 2/3 | 2/3 | A Wow in the first second. No win unless you happen to choose Guess. |
+| 3 Core Loop | 1/3 | 2/3 | Always a next set. But it's all "next", and finishing a set isn't noticed. |
+| 4 Coming Back | 0/3 | 1/3 | Visits and today's score are kept, but the front page ignores both. |
+| 5 Months Later | 1/3 | 1/3 | 24 sets, and the daily round repeats its pictures every four days. |
 
-**Top 3 fixes:** 1. Open on a moving scene and a question. 2. Make the phone map tappable. 3. Save what you've found.
+**Top 3 fixes:** 1. Open with a question people can win. 2. Make finishing a set count. 3. A front page that knows you.
 
 ## First-session Wow Test
-*Estimated user time. Screenshots in `docs/engagement-audit/`.*
-- First meaningful action: about 0:06, 1 tap, 0 fields
-- First win: none (nothing to guess, earn or keep)
-- First Wow: about 0:13, about 7 seconds after tapping Start the ride
-- Goods or Wows : Not Goods = 4 : 4 (target 3 : 1)
+*Estimated user time, not tool time. Screenshots in `docs/engagement-audit/`.*
+- First moving picture: 0.6 s
+- First meaningful action: about 0:05, 1 tap, 0 fields
+- First win: none on the main path
+- First Wow: about 0:01, the set itself. A second at about 1:10, rising from the set to the city
+- Goods or Wows : Not Goods = 6 : 5, plus one Yuck (target 3 : 1)
 
 | Time | What happened | Feeling | Label |
 |---|---|---|---|
-| 0:00 | [Map, search, Hail a cab, ride ticket and film strip all at once](engagement-audit/01-first-screen.jpg) | Which one? | Not Good |
-| 0:03 | At this zoom only 10 of 24 pins can be tapped at their centre; the rest are covered | Can't hit Midtown | Not Good |
-| 0:06 | Start the ride, cab moves at once | Here we go | Good |
-| 0:13 | Tiffany's sketches itself, quote writes in | Lovely | Wow |
-| 0:20-1:10 | Three more stops; drives of about 6 to 10 seconds, skippable | Pleasant | Good |
-| 1:10 | [Receipt with total and route](engagement-audit/02-ride-end.jpg) | Nice ending | Good |
-| 1:15 | Only "Ride again" or "Explore the map" | Now what? | Not Good |
-| later | Reload: 0 items saved, 0 films stamped | It forgot me | Not Good |
+| 0:01 | A tiny, moving film set fills the screen | Ooh | Wow |
+| 0:05 | "Step onto a set", the camera moves in | Easy | Good |
+| 0:12 | First close-up and its fact | I didn't know that | Good |
+| 0:20-0:45 | Next, next, next | Just tapping | Not Good |
+| 0:50 | Why this place, and what's there today | Interesting | Good |
+| 0:55 | [Every part seen, nothing marks it](engagement-audit/06-no-finish.jpg) | Did I finish? | Not Good |
+| 1:10 | Rises out of the set onto the map | Lovely | Wow |
+| 1:15 | "Next: Joker, 0.9 miles from here" | Sure | Good |
+| 1:40 | [Back to the front page: Joker's quote is stuck over another movie](engagement-audit/04-stuck-quote.jpg) | Broken | Yuck |
+| 1:42 | The front page is the same as before, and its button leads to a set already seen | It forgot me | Not Good |
+| 1:50 | [Seen sets look like unseen ones](engagement-audit/05-no-progress.jpg); the wall is 6 screens long | Where was I? | Not Good |
+| 2:00 | Thinks of another movie. No way to look it up | Oh well | Not Good |
 
 ## Stage findings
-### 1. The Itch (1/3)
-"Every time I recognise a New York corner in a movie, I want to know where it is." The app answers this only after you search or browse. A second itch, standing on a street and wondering what was shot there, has no feature yet (no location code in `sketch/`). [H p.24-41]
+**1. The Itch.** "Every time I recognise a New York corner in a movie, I want to know where it is." [H p.24-41] The map holds 217 more city locations, but only as unnamed red posts.
 
-### 2. First Session (2/3)
-No sign-up, one tap to the ride, a strong arrival. Gaps: too many choices at the first moment [H p.32], and no early win [EW p.53-55].
+**2. First Session.** No sign-up, no waiting. Missing: an early win. [EW p.53-55]
 
-### 3. Core Loop (1/3)
-Watch, quote, drive on. The viewer never does anything but tap Next, and the [film card](engagement-audit/03-film-card.jpg) has no "next scene" step. The restart step is missing. [EW p.181-186]
+**3. Core Loop.** Look, learn, rise to the map, go to the nearest unseen set: the restart step works. [EW p.181-186] The pinch point is the middle, where the visitor only taps Next, and there's no completion beat. [H p.78-79]
 
-### 4. Coming Back (0/3)
-No saved progress, no sharing button, no reminder, no visible collection. Films opened are remembered only until reload. [H p.98-108]
+**4. Coming Back.** `nyc-sets` and `nyc-guess` are saved, yet only one small line shows it. Progress that can't be seen doesn't pull anyone back. [EW p.168-171]
 
-### 5. Months Later (1/3)
-Content is the limit: every scene is drawn by hand in code. The city list stops at 2006.
+**5. Months Later.** Hand-built sets run out. The close-ups (72) and city list (217) are unused material. [H p.86-88]
 
 ## Ethics flags
-None found in the app today. For what comes next:
-
-| Mechanic | Label | Guardrail |
-|---|---|---|
-| Scene of the day | Safe | One a day, then "That's today's scene". Past days stay open. |
-| Collection | Safe | Nothing expires. |
-| Streak | Watch | Leave out for now. If added: count total days, never reset to zero. |
-| Near me | Watch | Ask for location only on tap; use it on the phone, never store or send it. |
+None found. The daily round has no streak, and says when the next one comes. Would we use it, and does it leave people better off? Yes to both. Guardrails for what's next: progress never expires or resets, no reminders unless asked for, and location stays on the device.
 
 ## Ranked fixes
-| # | Fix | Stage | Why | Impact | Effort | Risk |
-|---|---|---|---|---|---|---|
-| 1 | Cold open: one full-screen moving scene, its quote, "Where in New York is this?" and three answers. The answer pulls back to reveal the map. | 1, 2 | Win First, Win Fast [EW p.53-55] | High | M | Safe |
-| 2 | Phone map: group overlapping pins into one numbered stack; tap to spread. Swipe the card for the next nearest scene. | 2, 3 | Remove effort first [H p.44-56] | High | M | Safe |
-| 3 | My New York: scenes found, stamped and kept on the device, empty slots visible. | 4 | Trophy case [EW p.168-171] | High | S | Safe |
-| 4 | Next step on every ending: next ride, or nearest unseen scene. | 3 | Restart step [EW p.181-186] | High | S | Safe |
-| 5 | Scene of the day, with a shareable result. | 4, 5 | Optional daily [EW p.153-156] | High | M | Safe |
-| 6 | Then and now: the drawing beside a present-day photo of the place, plus filmed-here or set-here story. | 3 | Useful variety [H p.81-89] | High | L | Safe |
-| 7 | Near me: scenes within walking distance. | 1 | Cue at the itch moment [H p.41] | Medium | M | Watch |
+| # | Fix | Stage | Why | Impact | Effort | Risk | |
+|---|---|---|---|---|---|---|---|
+| 1 | Clear the last quote when going home | 2 | Fix Yucks first [EW p.37] | High | S | Safe | **Built** |
+| 2 | First visit opens with "Where in New York is this?" and three answers, on the set in view | 2 | Win First, Win Fast [EW p.53-55] | High | M | Safe | **Built** |
+| 3 | Finishing a set is a moment: "That's a wrap", a stamp, how many of 24, and what finishes the borough | 3, 4 | Completion beat [H p.78-79], trophy case [EW p.168-171], nested goals [EW p.165-168] | High | M | Safe | **Built** |
+| 4 | The front page knows you: carry on where you left off, or today's set; today's score on the button | 4 | Stored value [H p.98-103], pre-seeded session [EW p.103-106] | High | M | Safe | **Built** |
+| 5 | Search any movie, street or director, across the sets and the city's list | 1 | Shortest path from itch to answer [H p.44-56] | High | M | Safe | **Built** |
+| 6 | A proper picture when the link is shared | 2 | Shareable Wow [EW p.14-17] | Medium | S | Safe | **Built** |
+| 7 | My walk: save places, get walking directions through them | 4 | Investment that pays back in real life [H p.98-108] | High | M | Safe | Next |
+| 8 | Harder daily round: name the movie from one close-up | 5 | Renewable challenge [EW p.177-181] | High | M | Safe | Next |
+| 9 | Near me | 1 | Cue at the itch [H p.41] | Medium | M | Watch: ask only on tap, never store | Later |
+| 10 | Add to home screen, works offline | 4 | Owned trigger without notifications | Medium | M | Safe | Later |
+
+## How we'll know
+No tracking is installed. Watch five people use it cold: at least 4 answer the first question, 3 finish a set, and 2 open it again within a week without being asked.
 
 ## Not verified
-- Real phone, sound, screen reader and reduced-motion use.
-- Whether people come back: needs about 5 people trying it, then again a week later.
-- Photo sources and rights for then-and-now.
-- Most quotes and facts outside the four ride films.
+- Real phone, Safari, screen reader.
+- Whether people actually come back.
