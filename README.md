@@ -13,6 +13,7 @@ Plain HTML, CSS and JavaScript. No build step.
 | `js/sets/` | The film sets, one function each, built from the parts in `js/kit.js` |
 | `js/stage.js` | Camera and lights |
 | `js/city.js` | The model city and the cab route |
+| `js/closeup.js` | The daily close-ups: name the movie |
 | `js/app.js` | Screens |
 | `tools/films.mjs` | Makes `js/films.js` from the facts in `docs/facts.json` |
 | `tools/photos.mjs` | Photographs the sets for `img/`. Run it after changing a set |
