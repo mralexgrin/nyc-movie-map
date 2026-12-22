@@ -7,6 +7,7 @@
 - Repo is private. Free GitHub Pages needs it public, so going live waits for the owner.
 - Nine films have no reliable account of why the place was chosen. Those show what happened there instead.
 - Pins moved or added where research showed the old one was wrong: see `tools/films.mjs`.
+- The daily game has no streaks or reminders on purpose: come back because it is fun, not to protect a number.
 
 **For a person to check**
 - Facts rated "medium" in `docs/facts.json` rest on one source or on search excerpts. Read those sources before promoting the site widely.

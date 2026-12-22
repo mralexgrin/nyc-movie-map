@@ -32,3 +32,6 @@
 - **The model city:** a tabletop New York with every set pinned where it belongs.
 - **Guess where:** the set first, the answer on the map.
 - **The ride:** one cab, several films, one route.
+
+## Sound
+Muted on every visit. It plays only when someone has switched it on and the app is visible.
