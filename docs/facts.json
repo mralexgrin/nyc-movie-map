@@ -1,0 +1,939 @@
+{
+ "king-kong": {
+  "why": {
+   "text": "Cooper said it was his very first idea: put Kong on top of this tower and let airplanes kill him. Accounts of what sparked it conflict.",
+   "src": "https://catalog.afi.com/Film/4005-KING-KONG?cxt=filmography",
+   "conf": "medium"
+  },
+  "story": {
+   "text": "Kong got a growth spurt for Manhattan. The effects team scaled him at 18 feet on Skull Island, then 24 feet in New York.",
+   "src": "https://en.wikipedia.org/wiki/King_Kong",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The biplanes",
+    "text": "Look in the cockpit. Directors Cooper and Schoedsack play the airmen who gun down their own monster.",
+    "src": "https://military.com/off-duty/movies/2023/10/24/incredible-life-of-american-airman-who-created-king-kong.html",
+    "conf": "high"
+   },
+   {
+    "title": "Kong's fur",
+    "text": "The terror of New York was a jointed metal skeleton, padded out and covered in rabbit fur.",
+    "src": "https://www.tcm.com/articles/404772/trade-secrets-about-the-eighth-wonder-of-the-world",
+    "conf": "high"
+   },
+   {
+    "title": "The mooring mast",
+    "text": "Kong's perch was sold to the public as a parking spot for airships. The Met says none ever docked there.",
+    "src": "https://www.metmuseum.org/art/collection/search/294832",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "The observatory sells tickets, and its second-floor galleries opened a Kong room in 2019 with giant hands you can step into. Check that it is still on show.",
+   "src": "https://www.nymetroparents.com/article/empire-state-building-debuts-9-second-floor-exhibits-for-families20190819",
+   "conf": "medium"
+  },
+  "corrections": []
+ },
+ "seven-year-itch": {
+  "why": {
+   "text": "The street shoot doubled as a publicity event. Press and bystanders were invited to watch Monroe on Lexington Avenue and spread the word.",
+   "src": "https://www.biography.com/movies-tv/marilyn-monroe-seven-year-itch-dress-photos",
+   "conf": "medium"
+  },
+  "story": {
+   "text": "Cameras rolled around 1 a.m. on September 15, 1954. The noisy crowd forced a Hollywood reshoot that reportedly took forty more takes.",
+   "src": "https://www.mentalfloss.com/article/76653/16-faithful-facts-about-seven-year-itch",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The white dress",
+    "text": "Debbie Reynolds ended up owning it. At her 2011 auction it hammered at $4.6 million, before roughly another million in fees.",
+    "src": "https://en.wikipedia.org/wiki/White_dress_of_Marilyn_Monroe",
+    "conf": "high"
+   },
+   {
+    "title": "The grate",
+    "text": "A fan supplied the breeze. Wilder remembered crew members fighting over who got to work it in the shaft below.",
+    "src": "https://www.mentalfloss.com/article/76653/16-faithful-facts-about-seven-year-itch",
+    "conf": "medium"
+   },
+   {
+    "title": "The theater sign",
+    "text": "The couple walk out of Creature from the Black Lagoon, showing at the Trans-Lux, a real cinema on this corner.",
+    "src": "https://cinematreasures.org/theaters/6377",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "The cinema is gone, but the sidewalk is public. A 2016 visitor found an ordinary grate and no marker, so check for changes.",
+   "src": "https://www.roadsideamerica.com/tip/50299",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Pin: sources disagree on the corner. 586 Lexington (the Trans-Lux) geocodes to [-73.97155,40.75744], the southwest corner of 52nd St. Current pin is about 65 m northwest of that. Optional nudge, under a block.",
+   "Quote: Wikiquote opens the line with 'Oh,' before 'do you feel the breeze from the subway'. The current text is a fair trim, not an error."
+  ]
+ },
+ "breakfast-at-tiffanys": {
+  "why": null,
+  "story": {
+   "text": "Tiffany's let the crew film inside too. Real clerks appeared alongside the extras, and forty guards reportedly kept an eye on the jewels.",
+   "src": "https://bahighlife.com/destinations/a-breakfast-at-tiffany-s-guide-to-new-york",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The black dress",
+    "text": "Givenchy's original showed too much leg for the studio, so Edith Head reportedly redesigned the lower half for the screen.",
+    "src": "https://en.wikipedia.org/wiki/Black_Givenchy_dress_of_Audrey_Hepburn",
+    "conf": "medium"
+   },
+   {
+    "title": "The Danish",
+    "text": "Hepburn was no fan of the pastry. A 1960 newspaper report said she would rather have had ice cream from Schrafft's.",
+    "src": "https://thefilmtripper.squarespace.com/blog/breakfas-at-tiffanys-tiffany",
+    "conf": "high"
+   },
+   {
+    "title": "The Atlas clock",
+    "text": "The figure above the door looks like weathered bronze. He is painted wood, made in 1853 by a carver of ship figureheads.",
+    "src": "https://daytoninmanhattan.blogspot.com/2011/01/tiffany-cos-1853-atlas-clock.html?m=1",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "Still Tiffany's. The store reopened in April 2023 after a full renovation, with a Blue Box Cafe upstairs. Check cafe bookings and hours.",
+   "src": "https://press.tiffany.com/?p=38047",
+   "conf": "high"
+  },
+  "corrections": []
+ },
+ "midnight-cowboy": {
+  "why": null,
+  "story": {
+   "text": "The production could not afford permits to close Sixth Avenue, Hoffman said. So the camera hid in a van and filmed through real crowds and traffic.",
+   "src": "https://www.yahoo.com/lifestyle/dustin-hoffman-remembers-midnight-cowboys-150054771.html",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The taxi",
+    "text": "Contested: Hoffman said the cab jumped the light by surprise. Director John Schlesinger said its arrival was planned.",
+    "src": "https://movie-locations.com/movies/m/Midnight-Cowboy.php",
+    "conf": "high"
+   },
+   {
+    "title": "Ratso's shoes",
+    "text": "Costume designer Ann Roth found the battered black high-tops on 42nd Street. She called them cockroach-in-the-corner shoes.",
+    "src": "https://www.yahoo.com/lifestyle/half-century-later-clothes-midnight-183915505.html",
+    "conf": "medium"
+   },
+   {
+    "title": "Ratso's trousers",
+    "text": "Roth spotted the white trousers on a street table outside the Port Authority bus terminal. She pictured Ratso copying Fellini films.",
+    "src": "https://www.yahoo.com/lifestyle/half-century-later-clothes-midnight-183915505.html",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "It is still an ordinary public crossing, and a 2017 guide noted nothing marks the spot. Wait for the light.",
+   "src": "https://untappedcities.com/2017/07/12/10-lesser-known-but-still-famous-film-locations-in-nyc/2/",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Address: sources say they are crossing 58th St at Sixth Ave, so 'Sixth Ave at 58th St' is more exact than 'near'.",
+   "Do not present the line as a confirmed ad-lib. Hoffman says it was; Schlesinger and producer Jerome Hellman disputed that."
+  ]
+ },
+ "french-connection": {
+  "why": {
+   "text": "Friedkin's team settled on this elevated line after several scouting trips. They mapped the chase from Bay 50th Street station to 62nd Street.",
+   "src": "https://www.dga.org/craft/dgaq/issues/0603-fall-2006/feature-anatomy-of-a-chase",
+   "conf": "high"
+  },
+  "story": {
+   "text": "Transit officials ruled out a graphic train crash. So the crew faked it by filming one train backing away, then running the shot in reverse.",
+   "src": "https://www.dga.org/craft/dgaq/issues/0603-fall-2006/feature-anatomy-of-a-chase",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The bumper camera",
+    "text": "The famous street-level view came from a camera on the front bumper, run slow at 18 frames a second to exaggerate the speed.",
+    "src": "https://en.wikipedia.org/wiki/The_French_Connection_(film)",
+    "conf": "high"
+   },
+   {
+    "title": "The battered Pontiac",
+    "text": "The very first stunt went wrong and wrecked the car. A duplicate had to play it undamaged in the earlier shots.",
+    "src": "https://www.dga.org/craft/dgaq/issues/0603-fall-2006/feature-anatomy-of-a-chase",
+    "conf": "high"
+   },
+   {
+    "title": "The station stairs",
+    "text": "The chase ends on these steps, and the moment of the shooting became the image on a release poster.",
+    "src": "https://en.wikipedia.org/wiki/The_French_Connection_(film)",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "It is a working station on the D and N lines, with elevators since 2019. The 60th Street exit from the scene is part-time.",
+   "src": "https://en.wikipedia.org/wiki/62nd_Street/New_Utrecht_Avenue_station",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Quote: wording not confirmed. Wikiquote has 'I'm gonna nail you for picking your feet in Poughkeepsie.' Other sites give 'Ever pick your feet in Poughkeepsie?'. Check against the film, or use the Wikiquote line.",
+   "Address: the chase ends at the station's 60th St exit, two blocks north of the main 62nd St entrance (Wikipedia, station article). Consider moving the pin to New Utrecht Ave at 60th St.",
+   "Neighborhood: the station sits on the Borough Park and Bensonhurst border, not squarely in Bensonhurst."
+  ]
+ },
+ "the-godfather": {
+  "why": {
+   "text": "Scouts found nothing suitable on Long Island. Gianni Russo, who plays Carlo, suggested Staten Island, and he says producer Al Ruddy fell for the house.",
+   "src": "https://www.upi.com/Entertainment_News/Movies/2010/12/04/Godfather-home-for-sale-in-New-York/49051291474851/",
+   "conf": "high"
+  },
+  "story": {
+   "text": "Contested: location guides put the wedding party in the garden next door, at number 120. Local accounts place it behind the main house.",
+   "src": "https://maps.roadtrippers.com/us/new-york-ny/points-of-interest/the-godfather-filming-location-corleone-mansion",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The compound wall",
+    "text": "The Corleone fortress was scenery. A false wall and gate went up across the street to turn separate homes into one estate.",
+    "src": "https://www.movie-locations.com/movies/g/Godfather.php",
+    "conf": "high"
+   },
+   {
+    "title": "The tomato patch",
+    "text": "Coppola had tomatoes set up near the wedding shoot, then grabbed Vito's death scene between setups with two cameras.",
+    "src": "https://www.slashfilm.com/1533171/classic-godfather-scene-francis-ford-coppola-fight-for",
+    "conf": "medium"
+   },
+   {
+    "title": "Orange peel fangs",
+    "text": "The peel teeth were Brando's own idea, a game he played with his children. The boy's fright on screen looks real because it was.",
+    "src": "https://www.slashfilm.com/1533171/classic-godfather-scene-francis-ford-coppola-fight-for",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "Private homes on a dead-end street, so look from the road only. The house was briefly on Airbnb in 2022. Current ownership is unclear.",
+   "src": "https://screenbeat.substack.com/p/only-murders-in-the-building-shoots",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Not an error, but only exteriors were filmed here. If the card implies the study scene, note that interiors were shot elsewhere."
+  ]
+ },
+ "taxi-driver": {
+  "why": null,
+  "story": {
+   "text": "The street is real, but the shootout's interiors were filmed uptown in a condemned building. Crews cut through a ceiling for the overhead shot.",
+   "src": "https://cinephiliabeyond.org/taxi-driver-gods-lonely-pov/",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The Checker cab",
+    "text": "Travis drives a 1974 Checker, but it could pass for an older one. The design barely changed between 1959 and 1982.",
+    "src": "https://www.pressreader.com/uk/octane/20180801/282286730988452",
+    "conf": "medium"
+   },
+   {
+    "title": "The Variety marquee",
+    "text": "The Variety Photoplays cinema stood on Third Avenue, a block from the brothel scenes. It was torn down in 2005 for a condo tower.",
+    "src": "https://nycinfilm.com/2025/08/20/taxi-driver-1976/",
+    "conf": "high"
+   },
+   {
+    "title": "The mohawk",
+    "text": "The haircut came from Scorsese's friend Victor Magnotta, a Vietnam veteran who also plays a Secret Service agent.",
+    "src": "https://en.wikipedia.org/wiki/Taxi_Driver",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "226 East 13th Street, the brothel exterior, still stands as private apartments. View it from the sidewalk. A 2025 guide says most of the block survives.",
+   "src": "https://nycinfilm.com/2025/08/20/taxi-driver-1976/",
+   "conf": "high"
+  },
+  "corrections": [
+   "Address: no source found places a key scene at Third Ave and E. 12th St. The documented block is E. 13th St between Second and Third Aves. Use 226 E. 13th St, [-73.98673,40.73197].",
+   "Quote: 'You talkin' to me?' belongs to Travis's apartment, which was shot in a condemned Upper West Side building (the Village Voice in 1975 said W. 88th St; another source says 89th and Columbus), not in the East Village."
+  ]
+ },
+ "saturday-night-fever": {
+  "why": null,
+  "story": {
+   "text": "Badham blasted an early Stayin' Alive recording from big speakers on the street, so Travolta could strut in time with the Bee Gees.",
+   "src": "https://www.tcm.com/articles/293252/trivia-saturday-night-fever-trivia-saturday-night-fever",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The double-decker",
+    "text": "Tony stacks two slices and eats them as one. The person serving him is Travolta's real sister, Ann.",
+    "src": "https://www.tcm.com/articles/293252/trivia-saturday-night-fever-trivia-saturday-night-fever",
+    "conf": "high"
+   },
+   {
+    "title": "The paint can",
+    "text": "Tony swings it past 8520 20th Avenue, around the corner. A location hunter cracked the address from a phone number on a door.",
+    "src": "https://nycinfilm.com/2023/03/09/saturday-night-fever-1977/",
+    "conf": "medium"
+   },
+   {
+    "title": "The strutting shoes",
+    "text": "They may not always be Travolta's feet. A 1983 newspaper item named Jeff Zinn as his double for shots of the walk.",
+    "src": "https://catalog.afi.com/Film/55921-SATURDAY-NIGHT-FEVER",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "Lenny's closed on February 19, 2023, after about 70 years, and the building was sold. A Bonchon was reported for the site. Check before visiting.",
+   "src": "https://www.amny.com/news/lennys-pizza-saturday-night-fever-closes/",
+   "conf": "high"
+  },
+  "corrections": [
+   "Place: Lenny's Pizza closed on 19 Feb 2023. Label it as the former Lenny's Pizza.",
+   "Note: the shoe close-up and the paint can shot are on 20th Ave just north of 86th St, around the corner from Lenny's.",
+   "Quote: Wikiquote has 'Would ya just watch the hair?' ('ya', not 'you')."
+  ]
+ },
+ "the-warriors": {
+  "why": null,
+  "story": {
+   "text": "The gang gets home to Coney Island, but the final beach scene was reportedly shot at quieter Fort Tilden in Queens. The dunes give it away.",
+   "src": "https://timeout.com/newyork/news/the-6-new-york-locations-that-helped-turn-the-warriors-into-a-cult-classic-101624",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "Luther's bottles",
+    "text": "David Patrick Kelly found three little bottles and improvised the taunt. He borrowed the sing-song voice from a menacing neighbor.",
+    "src": "https://bookandfilmglobe.com/creators/making-the-scene-david-patrick-kelly-the-warriors/",
+    "conf": "high"
+   },
+   {
+    "title": "The Wonder Wheel",
+    "text": "It opens the movie. Only 8 of its 24 cars stay put on the rim; the other 16 slide along tracks as it turns.",
+    "src": "https://en.wikipedia.org/wiki/Wonder_Wheel",
+    "conf": "medium"
+   },
+   {
+    "title": "The leather vests",
+    "text": "The cast kept their gang vests on between takes. In some neighborhoods, that meant a real gang might challenge them.",
+    "src": "https://www.villagevoice.com/remember-the-warriors-behind-the-chaotic-drug-fueled-and-often-terrifying-making-of-a-cult-classic/",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "You can walk the public boardwalk and ride the 1920 Wonder Wheel, a city landmark. The wheel is seasonal, so check opening dates.",
+   "src": "https://en.wikipedia.org/wiki/Wonder_Wheel",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Quote: Luther stretches the ending. Wikiquote has 'Warriors, come out to play-i-ay!'",
+   "Kind: 'Filmed here' holds for the Wonder Wheel and boardwalk, but Time Out and Scouting NY place the final beach scene at Fort Tilden, Queens. Consider an alt pin."
+  ]
+ },
+ "ghostbusters": {
+  "why": {
+   "text": "Dan Aykroyd reportedly suggested it while scouting. He knew the neighborhood and liked the building's classic look.",
+   "src": "https://www.thepopverse.com/ghostbusters-firehouse-location-visit-history-ghostbusters-ii-afterlife-frozen-empire",
+   "conf": "medium"
+  },
+  "story": {
+   "text": "Step inside and you are in Los Angeles. Reitman picked a closed 1910 firehouse there because it best matched the New York one.",
+   "src": "https://www.laweekly.com/?p=39722",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The narrow front",
+    "text": "This is half a firehouse. It had two truck doors until 1913, when the widening of Varick Street sliced one side off.",
+    "src": "https://en.wikipedia.org/wiki/Firehouse,_Hook_%26_Ladder_Company_8",
+    "conf": "high"
+   },
+   {
+    "title": "The ghost sign",
+    "text": "The sign over the door is a gift. A Buffalo fan club raised money worldwide for a full-size replica in 2021.",
+    "src": "https://en.wikipedia.org/wiki/Firehouse,_Hook_%26_Ladder_Company_8",
+    "conf": "medium"
+   },
+   {
+    "title": "Ecto-1",
+    "text": "The script called for a black car. The 1959 Cadillac went white because black would have vanished in the night scenes.",
+    "src": "https://en.wikipedia.org/wiki/Ectomobile",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "It is an active FDNY station, so enjoy it from the sidewalk and keep the doors clear. Firefighters sometimes show visitors around.",
+   "src": "https://www.thepopverse.com/ghostbusters-firehouse-location-visit-history-ghostbusters-ii-afterlife-frozen-empire",
+   "conf": "high"
+  },
+  "corrections": []
+ },
+ "moonstruck": {
+  "why": null,
+  "story": {
+   "text": "The front door is Brooklyn, the kitchen is not. The production spent five weeks in New York, then six in Toronto, where interiors were filmed.",
+   "src": "https://catalog.afi.com/Film/57753-MOONSTRUCK",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The mansard roof",
+    "text": "The top floor is an add-on. It was put on in the later 1800s, decades after the plain Federal house below.",
+    "src": "https://www.brownstoner.com/real-estate-market/brooklyn-heights-moonstruck-house-19-cranberry-street",
+    "conf": "high"
+   },
+   {
+    "title": "The kicked can",
+    "text": "A neighbor watched Cher kick a can down Cranberry Street, and only later realized she had seen a scene being filmed.",
+    "src": "https://corcoran.com/nyc/PressMention/Display/3426",
+    "conf": "medium"
+   },
+   {
+    "title": "The giant moon",
+    "text": "That moonlight is electric. Cinematographer David Watkin clustered reflector lamps into huge lights that lit up Brooklyn.",
+    "src": "https://en.wikipedia.org/wiki/Moonstruck",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "A private home, so admire it from the sidewalk. Amy Schumer bought it in 2022, and it was reported sold again in 2025 for $11 million.",
+   "src": "https://www.aol.com/moonstruck-house-market-14-million-220700784.html",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Note: 'brownstones' does not describe this house, which is a Federal-style townhouse from about 1829 with a later mansard roof.",
+   "Quote and place: from the film itself (no source opened), Loretta says 'Snap out of it!' in Ronny's apartment, not at this house. Fine as the film's quote, but do not stage it here."
+  ]
+ },
+ "wall-street": {
+  "why": {
+   "text": "Stone got onto the floor with help from Kenneth Lipper, a Wall Street insider and former deputy mayor who was the film's chief technical adviser.",
+   "src": "https://www.mentalfloss.com/entertainment/movies/10-rich-facts-about-wall-street",
+   "conf": "medium"
+  },
+  "story": {
+   "text": "The crew filmed on the real floor while trading was under way. One location guide says Stone had just 45 minutes.",
+   "src": "https://paperspast.natlib.govt.nz/newspapers/CHP19871203.2.97",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The brick phone",
+    "text": "Gekko's Motorola DynaTAC 8000X was 13 inches long and weighed two pounds.",
+    "src": "https://www.mentalfloss.com/entertainment/movies/10-rich-facts-about-wall-street",
+    "conf": "medium"
+   },
+   {
+    "title": "Gekko's suspenders",
+    "text": "They were movie style that jumped to real life. Ellen Mirojnick's costumes helped make colorful suspenders an office trend.",
+    "src": "https://en.wikipedia.org/wiki/Ellen_Mirojnick",
+    "conf": "medium"
+   },
+   {
+    "title": "The rooftop figures",
+    "text": "The marble statues above the columns are not marble now. In 1936 they were swapped for coated sheet copper because the stone was too heavy.",
+    "src": "https://dome.mit.edu/handle/1721.3/182110",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "Still a working exchange. The building closed to the general public after September 11, 2001, so plan on seeing the outside only.",
+   "src": "https://downtownny.com/news/ultimate-wall-street-experience-nyse-tour/",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Quote and place: the 'greed is good' speech is the Teldar Paper shareholder meeting, filmed in the Grand Ballroom of the Roosevelt Hotel, 45 E. 45th St, not at the Exchange. Add an alt pin or change the quote.",
+   "Note: the brick phone belongs to Gekko's beach scene (from the film itself, no source opened), not the trading floor.",
+   "Address: the location guide gives 18 Broad St for the Exchange, which is more exact than 'Broad St and Exchange Pl'."
+  ]
+ },
+ "big": {
+  "why": {
+   "text": "The store volunteered. FAO Schwarz was short of cash and freshly moved, so boss Peter Harris and his team offered the filmmakers their 40,000 square foot shop.",
+   "src": "https://www.theringer.com/2018/06/04/movies/big-piano-tom-hanks-30th-anniversary",
+   "conf": "high"
+  },
+  "story": {
+   "text": "Dancers dressed as Hanks and Loggia stood by to double their feet. Loggia sent them packing, and the two stars played the piano themselves.",
+   "src": "https://www.theringer.com/2018/06/04/movies/big-piano-tom-hanks-30th-anniversary",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The Floor Piano",
+    "text": "The store’s own piano was about seven feet long. Two grown men needed more room, so inventor Remo Saraceni built one nearly 16 feet long.",
+    "src": "https://www.theringer.com/2018/06/04/movies/big-piano-tom-hanks-30th-anniversary",
+    "conf": "high"
+   },
+   {
+    "title": "Glowing Keys",
+    "text": "Director Penny Marshall wanted keys that lit when stepped on. It was the first piano Saraceni built with a light sensor system.",
+    "src": "https://www.theringer.com/2018/06/04/movies/big-piano-tom-hanks-30th-anniversary",
+    "conf": "high"
+   },
+   {
+    "title": "Radio Flyer Wagon",
+    "text": "The store closed for the shoot. Harris recalled pulling the actors around in a Radio Flyer wagon to keep Hanks in a kid’s frame of mind.",
+    "src": "https://www.theringer.com/2018/06/04/movies/big-piano-tom-hanks-30th-anniversary",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "The Fifth Avenue store closed in 2015. FAO Schwarz reopened at 30 Rockefeller Plaza in 2018, and visitors can shop there. Check hours and piano access first.",
+   "src": "https://en.wikipedia.org/wiki/FAO_Schwarz",
+   "conf": "high"
+  },
+  "corrections": [
+   "Quote is right (\"I wish I were big.\", per Wikiquote and IMDb excerpts) but it is spoken to the Zoltar machine at the carnival, not at FAO Schwarz. IMDb and movie-locations excerpts place that carnival at Ross Dock, Palisades Interstate Park, Fort Lee, New Jersey.",
+   "Address 767 Fifth Ave is right for 1988, but the store left in 2015. Label it as the former store; today it is at 30 Rockefeller Plaza."
+  ]
+ },
+ "coming-to-america": {
+  "why": null,
+  "story": {
+   "text": "The studio wanted a Soul Glo billboard here, but its renter refused. Crews unrolled a canvas ad over the real one for each shot, then rolled it back.",
+   "src": "https://nick-hirshon.com/2wall-street-journal/queens-boulevard-loses-a-movie-icon-disguised-as-a-fast-food-joint",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "Golden Arcs Sign",
+    "text": "The arcs were a disguise for a real Wendy’s, transformed for the film. When it closed in 2013, crews stripped out its tables, chairs and signs.",
+    "src": "https://nick-hirshon.com/2wall-street-journal/queens-boulevard-loses-a-movie-icon-disguised-as-a-fast-food-joint",
+    "conf": "high"
+   },
+   {
+    "title": "Soul Glo Billboard",
+    "text": "The fake hair ad was only canvas. John Landis said it hung just for the length of a shot, rolling up as soon as he called cut.",
+    "src": "https://nick-hirshon.com/2wall-street-journal/queens-boulevard-loses-a-movie-icon-disguised-as-a-fast-food-joint",
+    "conf": "high"
+   },
+   {
+    "title": "Robber’s Shotgun",
+    "text": "The stickup man firing a shotgun into the McDowell’s ceiling is future Pulp Fiction star Samuel L. Jackson.",
+    "src": "https://nick-hirshon.com/2wall-street-journal/queens-boulevard-loses-a-movie-icon-disguised-as-a-fast-food-joint",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "The restaurant is gone. The Elm, a seven-story rental building from 2020, covers the lot. You can visit the corner, but nothing from the film remains.",
+   "src": "https://www.cityrealty.com/nyc/elmhurst/the-elm-rentals-51-35-reeder-street/185463",
+   "conf": "medium"
+  },
+  "corrections": [
+   "No errors found. Quote, speaker and address check out. Untapped Cities calls the building a Wetson’s at the time of filming; the Wall Street Journal and others say Wendy’s, so keep Wendy’s."
+  ]
+ },
+ "working-girl": {
+  "why": {
+   "text": "The idea was born at the ferry. In 1984 writer Kevin Wade watched working women stream off it at Battery Park, sneakers on and heels in hand.",
+   "src": "https://flickeryflicks.blogspot.com/2021/08/working-girl-immortalized-staten-island.html",
+   "conf": "medium"
+  },
+  "story": {
+   "text": "Melanie Griffith says the shot of her and Joan Cusack leaving the boat was grabbed in secret, among real commuters who had no idea.",
+   "src": "https://www.slashfilm.com/932160/working-girl-had-to-break-some-laws-to-shoot-its-opening-scene",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "Commuter Sneakers",
+    "text": "Tess’s sneakers were reportage, not a gag. Women really did walk to work in them and carry their heels, which helped inspire the script.",
+    "src": "https://en.wikipedia.org/wiki/Working_Girl",
+    "conf": "high"
+   },
+   {
+    "title": "Cyn’s Tall Hair",
+    "text": "Joan Cusack rode the ferry for several mornings, doing her makeup on board. She called Cyn’s swept-back hair aerodynamically correct.",
+    "src": "https://flickeryflicks.blogspot.com/2021/08/working-girl-immortalized-staten-island.html",
+    "conf": "medium"
+   },
+   {
+    "title": "Orange Ferry Hull",
+    "text": "Early ferries were white, red or green. Reporters asked when and why the fleet went all orange, and the city could not say.",
+    "src": "https://www.dnainfo.com/new-york/20170630/st-george/staten-island-ferry-history-spider-man-homecoming-orange-prison-civil-war",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "Still sailing, and free to ride since July 4, 1997. Board at Whitehall Terminal in Lower Manhattan or St. George on Staten Island.",
+   "src": "https://www.untappedcities.com/the-top-13-secrets-of-nycs-staten-island-ferry/",
+   "conf": "high"
+  },
+  "corrections": [
+   "Quote wording and speaker are right, but Tess says it to Jack Trainer in a bar, not on the ferry (Filmsite)."
+  ]
+ },
+ "do-the-right-thing": {
+  "why": {
+   "text": "Spike Lee wanted brownstones neither too fancy nor too run-down. This block also had two empty lots facing each other, ready for a pizzeria and a grocery.",
+   "src": "https://scholarblogs.emory.edu/introtofilm2023/2023/11/15/do-the-right-thing-way-brooklyn-ny-searcher",
+   "conf": "medium"
+  },
+  "story": {
+   "text": "Security came from the Fruit of Islam. One of their first jobs was boarding up crack houses on the block and guarding them so users stayed out.",
+   "src": "https://www.mentalfloss.com/article/554245/facts-about-do-the-right-thing-spike-lee",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "Radio Raheem’s Boombox",
+    "text": "Spike Lee signed the prop and gave it to film critic Gene Siskel. It now belongs to the Smithsonian’s African American history museum.",
+    "src": "https://nmaahc.si.edu/radio-raheems-boom-box",
+    "conf": "high"
+   },
+   {
+    "title": "Love Hate Rings",
+    "text": "Raheem’s knuckle rings nod to a 1955 thriller. In The Night of the Hunter, Robert Mitchum has the same two words tattooed on his fingers.",
+    "src": "https://www.mentalfloss.com/article/554245/facts-about-do-the-right-thing-spike-lee",
+    "conf": "high"
+   },
+   {
+    "title": "The Red Wall",
+    "text": "Cinematographer Ernest Dickerson avoided cooling blues and greens. The heat rule covered clothes and props too, so nearly every scene has something red.",
+    "src": "https://www.mentalfloss.com/article/554245/facts-about-do-the-right-thing-spike-lee",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "Sal’s was a set and is long gone; its corner lot was parking as of 2023. The block is a public street, co-named Do the Right Thing Way.",
+   "src": "https://nycinfilm.com/2023/04/16/do-the-right-thing-1989",
+   "conf": "high"
+  },
+  "corrections": [
+   "Address can be exact: Sal’s stood on the lot at 170 Stuyvesant Ave, southwest corner of Lexington Ave (nycinfilm, movie-locations). Current coordinates are within half a block.",
+   "Sources disagree on whether the street was co-named in 2014 or 2015, so no year is given."
+  ]
+ },
+ "when-harry-met-sally": {
+  "why": null,
+  "story": {
+   "text": "Meg Ryan’s first takes were timid. So Rob Reiner sat across from Billy Crystal and showed her how, pounding the table while his own mother watched.",
+   "src": "https://time.com/2976152/meg-ryan-rob-reiner-when-harry-met-sally",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The Table Sign",
+    "text": "A sign hangs over the famous table, hoping you have what she had. Billy Crystal wrote that punchline, and the director’s mother delivered it.",
+    "src": "https://en.wikipedia.org/wiki/When_Harry_Met_Sally...",
+    "conf": "high"
+   },
+   {
+    "title": "Paper Meal Ticket",
+    "text": "Everyone gets a numbered ticket at the door, and counter staff tally your food on it. Lose it and Katz’s adds a $50 fee.",
+    "src": "https://en.wikipedia.org/wiki/Katz%27s_Delicatessen",
+    "conf": "medium"
+   },
+   {
+    "title": "Salami Slogan Sign",
+    "text": "Send a salami to your boy in the Army began in World War II, when the owners’ families were mailing food to their own sons overseas.",
+    "src": "https://en.wikipedia.org/wiki/Katz%27s_Delicatessen",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "Katz’s is open and you can sit at the actual table under its sign. Expect a line, and check current hours before you go.",
+   "src": "https://www.untappedcities.com/when-harry-met-sally-nyc-film-locations-35-years-later/",
+   "conf": "high"
+  },
+  "corrections": [
+   "No errors found. Quote, speaker, address and note check out. Optional addition: Billy Crystal wrote the line that Estelle Reiner delivers."
+  ]
+ },
+ "home-alone-2": {
+  "why": {
+   "text": "Director Chris Columbus wanted the Plaza’s real lobby and said it could not be rebuilt on a soundstage, so the production paid to film there.",
+   "src": "https://ca.news.yahoo.com/home-alone-2-director-says-185131738.html",
+   "conf": "high"
+  },
+  "story": {
+   "text": "Columbus says a cameo was Trump’s price for using the hotel. Trump denies pushing his way in. Test audiences cheered, so the moment stayed.",
+   "src": "https://ca.news.yahoo.com/home-alone-2-director-says-185131738.html",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The Talkboy",
+    "text": "Kevin’s recorder was invented for the movie by Tiger Electronics. The first store version could not slow voices down like his, and it flopped.",
+    "src": "https://www.mentalfloss.com/posts/talkboy-origins-history",
+    "conf": "high"
+   },
+   {
+    "title": "Slippery Lobby Floor",
+    "text": "The lobby normally had carpet. The crew got permission to roll it up so Macaulay Culkin could slide across the bare floor.",
+    "src": "https://abc7ny.com/post/starring-the-plaza-the-iconic-hotel-and-entertainment/3621194/",
+    "conf": "medium"
+   },
+   {
+    "title": "Gangster on TV",
+    "text": "The black and white gangster film is a fake, made for the movie. Its star, Ralph Foody, never took another acting role.",
+    "src": "https://en.wikipedia.org/wiki/Ralph_Foody",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "Go soon. The Plaza plans to close in January 2027 for at least four years of facade repairs, and no reopening date has been announced.",
+   "src": "https://resident.com/accommodations/2026/10/28/plaza-hotel-closing-restoration-2027",
+   "conf": "high"
+  },
+  "corrections": [
+   "Time-sensitive: the Plaza announced on 14 October 2026 that it will close in January 2027 for at least four years. Any \"visit today\" copy needs a flag.",
+   "\"Filmed here\" is right for the lobby and entrance, but the family reunion suite was the Conrad Hilton Suite at the Chicago Hilton (movie-locations.com), so do not claim the suite is at the Plaza.",
+   "Quote is the first half of the line, which continues \"and a happy New Year.\" The gangster is named Johnny."
+  ]
+ },
+ "a-bronx-tale": {
+  "why": {
+   "text": "De Niro and Chazz Palminteri picked Astoria’s 30th Avenue because its older buildings had survived and it was less crowded than Arthur Avenue in the Bronx.",
+   "src": "https://forgotten-ny.com/2025/01/bronx-in-queens/",
+   "conf": "medium"
+  },
+  "story": {
+   "text": "No actor could play the neighborhood jinx, so De Niro cast the real Eddie Mush. Palminteri joked that it rained on his very first day.",
+   "src": "https://mentalfloss.com/article/558094/facts-about-a-bronx-tale-robert-de-niro",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "Lorenzo’s City Bus",
+    "text": "De Niro had to earn a bus driver’s license for the role. Trouble getting it, plus his broken foot, reportedly delayed the production.",
+    "src": "https://catalog.afi.com/Film/59476-A-BRONXTALE",
+    "conf": "medium"
+   },
+   {
+    "title": "Chez Bippy Sign",
+    "text": "In his one-man show, Palminteri calls the wise guys’ bar beside his childhood building Chez Joey. On film, the hangout became Chez Bippy.",
+    "src": "https://www.pbs.org/video/bronx-tale-one-man-show-w3h45l/",
+    "conf": "medium"
+   },
+   {
+    "title": "Racetrack Bet",
+    "text": "Eddie Mush was a real gambler playing himself. At the track he bets on the same horse as our heroes, Kryptonite, and dooms them all.",
+    "src": "https://mentalfloss.com/article/558094/facts-about-a-bronx-tale-robert-de-niro",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "Both places are ordinary public streets you can walk. The Chez Bippy corner is 30th Avenue at 44th Street in Astoria. Its current tenant could not be confirmed.",
+   "src": "https://forgotten-ny.com/2025/01/bronx-in-queens/",
+   "conf": "medium"
+  },
+  "corrections": [
+   "No clear errors. \"Set here\" Belmont and \"Filmed here\" Astoria are both right; the Chez Bippy corner is 44-02 30th Ave (Giggster listing, Forgotten New York).",
+   "Belmont coordinates could not be checked against a geocoder; confirm the pin sits on E. 187th St at Belmont Ave.",
+   "Source conflict: Mental Floss says the real Eddie Mush (Eddie Montanaro) played himself; a 2012 Bronx Times piece appears to credit Joe Black. Check the film credits before featuring this."
+  ]
+ },
+ "men-in-black": {
+  "why": {
+   "text": "Barry Sonnenfeld thought plenty of New York structures already looked like flying saucers and rocket ships. Earlier drafts were set in Kansas, Washington and Nevada.",
+   "src": "https://en.wikipedia.org/wiki/Men_in_Black_(1997_film)",
+   "conf": "medium"
+  },
+  "story": {
+   "text": "At least part of the showdown happened in California. With so many effects needed, the crew built a large Flushing Meadows set on a Sony soundstage.",
+   "src": "https://theasc.com/articles/extraterrestrial-escapades-men-in-black",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "Saucer Towers",
+    "text": "The movie’s parked spaceships are observation towers from the 1964 World’s Fair. The tallest, at 226 feet, was the highest structure there.",
+    "src": "https://en.wikipedia.org/wiki/New_York_State_Pavilion",
+    "conf": "high"
+   },
+   {
+    "title": "Black Sunglasses",
+    "text": "The agents wear Ray-Ban Predator 2 shades. After the film came out, sales reportedly tripled to about $5 million.",
+    "src": "https://en.wikipedia.org/wiki/Men_in_Black_(1997_film)",
+    "conf": "medium"
+   },
+   {
+    "title": "Giant Road Map",
+    "text": "Beside the towers, the pavilion floor was a New York State highway map made of 567 terrazzo panels, each weighing about 400 pounds.",
+    "src": "https://en.wikipedia.org/wiki/New_York_State_Pavilion",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "See the towers from the park any day. Restoration was due to finish in October 2026, with guided tours to follow. Check NYC Parks for the latest.",
+   "src": "https://www.timeout.com/newyork/news/the-new-york-state-pavilionof-men-in-black-spaceship-fameis-undergoing-a-50-million-renovation-122925",
+   "conf": "medium"
+  },
+  "corrections": [
+   "\"Filmed here\" needs a caveat: American Cinematographer says the Flushing Meadows exterior was built on a Sony stage in Los Angeles. Other guides say the park was also used, with the studio for some sequences. Suggest \"Set here, partly filmed on a Sony stage\".",
+   "Coordinates are about 60 m off, under a block. Wikipedia gives 40.74403, -73.84442."
+  ]
+ },
+ "youve-got-mail": {
+  "why": null,
+  "story": {
+   "text": "Nora Ephron saw the Upper West Side as a small village inside the city, like the one in The Shop Around the Corner, and filmed it that way.",
+   "src": "https://www.mentalfloss.com/entertainment/movies/15-fun-facts-about-youve-got-mail",
+   "conf": "medium"
+  },
+  "details": [
+   {
+    "title": "The Garden Gate",
+    "text": "The garden is fenced but its gate is never locked. In the 1980s, police caught its stolen plants being sold by the Queens Midtown Tunnel.",
+    "src": "https://www.westsiderag.com/2018/09/01/how-the-garden-people-of-riverside-park-grew-a-community",
+    "conf": "medium"
+   },
+   {
+    "title": "Brinkley’s Leash",
+    "text": "Joe’s dog worked by cue. A trainer set him on his mark or handed him to the actor, then directed him by voice or hand signals.",
+    "src": "https://www.americanhumane.org/production/youve-got-mail/",
+    "conf": "high"
+   },
+   {
+    "title": "Scattering Pigeons",
+    "text": "Pigeons take off as Kathleen walks into the park to meet Joe. American Humane noted that moment in its report on the film’s animals.",
+    "src": "https://www.americanhumane.org/production/youve-got-mail/",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "Free to visit, on the Promenade between 90th and 91st Streets, where about 40 volunteers tend the plots. Come spring through fall for flowers.",
+   "src": "https://riversideparknyc.org/garden-people/",
+   "conf": "high"
+  },
+  "corrections": [
+   "No errors found. Location is confirmed by the Riverside Park Conservancy; it sits between 90th and 91st Streets. Coordinates could not be checked against a geocoder but look right."
+  ]
+ },
+ "royal-tenenbaums": {
+  "why": {
+   "text": "Wes Anderson told The Observer it needed to be a New York house that was not stereotypical.",
+   "src": "https://www.indiewire.com/features/general/royal-tenenbaums-house-rent-1234639455/",
+   "conf": "medium"
+  },
+  "story": {
+   "text": "The owner had just bought the place in foreclosure. He put off moving in, and the film reportedly paid him about what the house had cost.",
+   "src": "https://www.mentalfloss.com/article/61053/28-things-you-might-not-have-known-about-royal-tenenbaums",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "Rooftop Bird Coop",
+    "text": "The birdcage really stood on this roof. On day one a falcon spotted a pigeon and flew off, so a hawk was used for the reshoot.",
+    "src": "https://www.avclub.com/new-york-the-royal-tenenbaums-house-1798163254",
+    "conf": "medium"
+   },
+   {
+    "title": "Zebra Wallpaper",
+    "text": "Margot’s leaping red zebras were not made for the film. Scalamandré designed them in the 1940s for Gino, an Italian restaurant in Manhattan.",
+    "src": "https://www.yahoo.com/entertainment/iconic-royal-tenenbaums-wallpaper-now-113554062.html",
+    "conf": "high"
+   },
+   {
+    "title": "Spotted Mice",
+    "text": "Chas’s dalmatian mice are not a real breed. They were ordinary mice, with the spots drawn on by hand using a Sharpie.",
+    "src": "https://www.mentalfloss.com/article/61053/28-things-you-might-not-have-known-about-royal-tenenbaums",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "It is a private home at 339 Convent Avenue, so admire it from the sidewalk only. It was offered for rent in 2021 at $20,000 a month.",
+   "src": "https://therealdeal.com/2021/05/16/harlem-townhouse-of-the-royal-tenenbaums-fame-now-20k-rental",
+   "conf": "high"
+  },
+  "corrections": [
+   "Address can be exact: 339 Convent Ave, at W. 144th St, Hamilton Heights. Coordinates are fine (OpenStreetMap: 40.82379, -73.94656).",
+   "Avoid the popular tale that the hawk was kidnapped for ransom: The A.V. Club account says a falcon flew off after a pigeon, so the ransom story is contested."
+  ]
+ },
+ "joker": {
+  "why": {
+   "text": "Location manager Sam Hutchins had scouted nearly every staircase in the city. This one won mainly because it connected to the building used for Arthur’s apartment.",
+   "src": "https://www.timeout.com/news/how-the-joker-stairs-became-new-yorks-platform-9-050922",
+   "conf": "high"
+  },
+  "story": {
+   "text": "The famous dance was not in the plan. Arthur was meant to trudge up, beaten and bruised, until Joaquin Phoenix improvised his way down.",
+   "src": "https://www.timeout.com/news/how-the-joker-stairs-became-new-yorks-platform-9-050922",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The Red Suit",
+    "text": "The script asked for terra cotta. Costume designer Mark Bridges went with maroon instead, which he found more dynamic.",
+    "src": "https://www.motionpictures.org/2019/11/costume-designer-mark-bridges-deconstructs-jokers-bespoke-lunatic-elegance/",
+    "conf": "high"
+   },
+   {
+    "title": "Two-Tone Shoes",
+    "text": "Joker’s spectator shoes mix vinyl and cloth. Bridges wanted them clownish but also a bit smart, in a very seventies way.",
+    "src": "https://www.motionpictures.org/2019/11/costume-designer-mark-bridges-deconstructs-jokers-bespoke-lunatic-elegance/",
+    "conf": "high"
+   },
+   {
+    "title": "The Long Steps",
+    "text": "One stair-street explorer counted 132 steps here, split into 11 flights of 12.",
+    "src": "https://onfootonwheels.squarespace.com/the-stair-streets-of-new-york-city/the-joker-stairs-west-bronx-and-high-bridge-bronx-to-manhattan",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "A public walkway near the 167th Street stop on the 4 train. Neighbors use it to commute and have complained about crowds, so keep photo stops short.",
+   "src": "https://en.wikipedia.org/wiki/Joker_Stairs",
+   "conf": "high"
+  },
+  "corrections": [
+   "No errors found. Address and coordinates check out; the stairs run from Shakespeare Ave up to Anderson Ave at W. 167th St."
+  ]
+ },
+ "in-the-heights": {
+  "why": {
+   "text": "The writers wanted a corner east of Broadway, the neighborhood’s Latino side. St. Nicholas Avenue was considered, but its streets could not be closed.",
+   "src": "https://www.yahoo.com/lifestyle/location-took-build-perfect-york-070000212.html",
+   "conf": "high"
+  },
+  "story": {
+   "text": "After filming here, the crew took the storefronts apart and rebuilt them in a Brooklyn armory, with sidewalks, street and trees, to match the interiors.",
+   "src": "https://assets.adg.org/media/submissions/2021-12-16_13-22-39/HGHTS_ADG_11x8-5_PRESENTATION_V2.pdf",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "Yellow Bodega Awning",
+    "text": "The real grocery’s awning is green and was judged too small. The film’s yellow one was built big enough to cover the salon next door.",
+    "src": "https://www.yahoo.com/lifestyle/location-took-build-perfect-york-070000212.html",
+    "conf": "high"
+   },
+   {
+    "title": "Bottle Cap Map",
+    "text": "The Dominican Republic map behind the counter is made of bodega bits: bottle caps, MetroCards, lotto tickets, candy, and sand from a Dominican beach.",
+    "src": "https://assets.adg.org/media/submissions/2021-12-16_13-22-39/HGHTS_ADG_11x8-5_PRESENTATION_V2.pdf",
+    "conf": "high"
+   },
+   {
+    "title": "Man in Boat Mural",
+    "text": "Designers painted a man in a boat dreaming of going back to the Dominican Republic. When filming ended, neighbors rallied to keep it.",
+    "src": "https://untappedcities.com/2021/06/10/filming-locations-in-the-heights/?displayall=true",
+    "conf": "medium"
+   }
+  ],
+  "now": {
+   "text": "The real shop is Sto Domingo Grocery at 196 Audubon Avenue, a family store since 1993. It was open in 2021. Check that it and the mural remain.",
+   "src": "https://latinorebels.com/?p=186589",
+   "conf": "medium"
+  },
+  "corrections": [
+   "No errors found. The exact address is 196 Audubon Ave, southwest corner of W. 175th St. \"Filmed here\" is right for exteriors only; the bodega interior was a set in a Brooklyn armory."
+  ]
+ }
+}
