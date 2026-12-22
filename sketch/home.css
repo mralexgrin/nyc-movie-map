@@ -1,0 +1,30 @@
+/* ---- the front page: a wall of movies ---- */
+#home{position:absolute;inset:0;z-index:25;overflow-y:auto;background:var(--water);padding:32px max(32px,calc(50vw - 660px)) 48px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap}
+#home h1{font-size:clamp(44px,5.4vw,76px);line-height:.9;margin:0 0 8px}
+.top p{margin:0;font-size:24px;line-height:1.2}
+.ways{display:flex;gap:8px}.ways .btn{height:48px;font:400 22px/1 "Caveat Brush",cursive}
+.view{display:inline-flex;margin:24px 0 18px;border:2px solid var(--ink);border-radius:8px 5px 9px 4px;overflow:hidden;background:var(--card)}
+.view button{height:44px;padding:0 20px;border:0;background:none}
+.view [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.view button:focus-visible{outline-offset:-4px}
+#wall{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+#wall.scenes{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.tile{display:flex;flex-direction:column;padding:0;border:0;background:none;text-align:left;transition:transform .16s}
+.tile svg{display:block;width:100%;background:#fff}
+.tile strong,.tile small{display:block;font-weight:400}
+.posters .tile{aspect-ratio:2/3;background:var(--bg);color:var(--fg);border:2.5px solid #26272b;border-radius:3px 5px 2px 6px;padding:10px;text-align:center;overflow:hidden;container-type:inline-size}
+.posters svg{flex:none;aspect-ratio:1;border:2px solid #26272b}
+.posters .flip{flex-direction:column-reverse}
+.posters span{flex:1;display:grid;align-content:center;gap:5px;width:100%}
+.posters strong{font:400 calc(15.5cqw*var(--size))/.92 "Caveat Brush",cursive;text-wrap:balance}
+.posters small{font-size:max(14px,7cqw);line-height:1.1}
+.scenes svg{aspect-ratio:16/9;border:2.5px solid #26272b;border-radius:3px 5px 2px 6px}
+.scenes strong{font:400 25px/1.1 "Caveat Brush",cursive;margin-top:7px}.scenes small{font-size:17px;color:var(--soft);line-height:1.2}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.tile:hover{transform:rotate(-1deg) scale(1.03)}}
+#opts.one{grid-template-columns:minmax(0,340px);justify-content:center}#opts .hail{background:var(--cab)}
+@media(max-width:700px){
+ #home{padding:20px 12px 28px}#home h1{font-size:43px}.top{gap:14px}.top p{font-size:20px}.ways{width:100%;gap:6px}.ways .btn{flex:1;padding:0 4px;font-size:19px}
+ .view{display:flex;margin:12px 0}.view button{flex:1}#wall{gap:12px}#wall.posters{grid-template-columns:1fr 1fr}#wall.scenes{grid-template-columns:1fr}
+ #opts.one{grid-template-columns:1fr}
+}

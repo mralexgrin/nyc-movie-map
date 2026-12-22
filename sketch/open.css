@@ -1,0 +1,51 @@
+/* ---- the opening ---- */
+#cold{position:absolute;inset:0;z-index:30;background:var(--bg,#1c2747);color:var(--fg,#fff);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+#cold.in{animation:iris .8s cubic-bezier(.6,0,.3,1)}
+#cold.out{clip-path:circle(0px at var(--x) var(--y));animation:shut .9s cubic-bezier(.6,0,.3,1)}
+@keyframes iris{from{clip-path:circle(0px at var(--x) var(--y))}to{clip-path:circle(150% at var(--x) var(--y))}}
+@keyframes shut{from{clip-path:circle(150% at var(--x) var(--y))}to{clip-path:circle(0px at var(--x) var(--y))}}
+#scene{position:relative;background:var(--bg,#1c2747);border-bottom:3px solid #26272b;overflow:hidden}
+#scene svg{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}#scene svg.show{visibility:visible}
+.brand{position:absolute;left:20px;top:16px;margin:0;height:44px;display:grid;place-items:center;padding:0 14px;background:#26272b;color:#fff;border:2px solid #fff;border-radius:8px 5px 9px 4px;font:400 24px/1 "Caveat Brush",cursive}
+#skip{position:absolute;right:20px;top:16px;background:#fff;color:#26272b;border-color:#26272b}
+.ask{width:min(1080px,100%);margin:0 auto;padding:18px 24px 24px;display:grid;gap:14px;justify-items:center;text-align:center}
+#line{quotes:none;font:400 clamp(34px,4.6vw,62px)/.98 "Caveat Brush",cursive;text-wrap:balance}
+#line.long{font-size:clamp(28px,3.6vw,48px)}
+#line span{display:inline-block;white-space:pre}#line i{font-style:normal}
+#ask{margin:0;padding:0;border:0;font:400 22px/1.2 "Patrick Hand",cursive}
+#opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(780px,100%)}
+#opts .btn{height:60px;background:#fff;color:#26272b;border-color:#26272b;font:400 25px/1 "Caveat Brush",cursive;opacity:1;white-space:normal}
+#opts .btn:disabled{cursor:default;transform:none}
+#opts .yes{background:#8fd14f}#opts .no{background:#f0a297}
+#found h2{outline:0;font-size:44px}#found p{margin:0 0 8px}#who{font:400 26px/1.1 "Caveat Brush",cursive}
+#tally{color:var(--soft)}
+#found .go{margin:6px 0 8px}
+body.reveal header,body.reveal #strip,body.reveal .zoom{display:none}
+#ticket .go{font-size:clamp(20px,2vw,26px);padding:0 6px}#films{font-family:"Caveat Brush",cursive}
+.wrong{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+.wrong i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50% 46% 52% 48%;background:#de4530;border:2px solid var(--ink)}
+.wrong span{position:absolute;left:0;top:13px;transform:translateX(-50%);white-space:nowrap;background:var(--card);border:2px solid var(--ink);border-radius:4px 6px 3px 7px;padding:2px 8px;font-size:16px;line-height:1.15}
+@media(prefers-reduced-motion:reduce){#cold.in,#cold.out{animation:none}}
+@media(prefers-reduced-motion:no-preference){
+ #line i{opacity:0;animation:ink .01s linear forwards;animation-delay:calc(.5s + var(--n)*42ms)}
+ .live .drift{animation:drift 3.2s infinite ease-in-out}
+ .live .beam{animation:zap .24s infinite steps(2)}.live .two{animation-delay:-.12s}
+ .live .beacon{animation:wink .7s infinite ease-in-out}
+ .live .dance{animation:dance 1.9s infinite ease-in-out;transform-origin:50% 100%}
+ .live .hopa{animation:hop .9s infinite}.live .hopb{animation:hop .9s infinite -.45s}
+ .live .key{animation:key 1.8s infinite steps(1)}.live .k4{animation-delay:-.45s}.live .k6{animation-delay:-.9s}.live .k7{animation-delay:-1.35s}
+ .live .note{animation:steam 1.8s infinite ease-in-out}
+}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(-7px,6px) rotate(5deg)}}
+@keyframes zap{50%{transform:translate(1.5px,-1px);opacity:.75}}
+@keyframes dance{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-3px)}}
+@keyframes hop{0%,55%,100%{transform:none}25%{transform:translateY(-9px)}}
+@keyframes key{0%{opacity:1}30%,100%{opacity:0}}
+@media(max-width:700px){
+ .brand{left:12px;top:12px;font-size:19px;padding:0 10px}#skip{right:12px;top:12px;padding:0 12px}
+ #cold{padding-top:66px;grid-template-rows:minmax(0,100vw) minmax(auto,1fr)}#scene{border-top:3px solid #26272b}
+ .ask{padding:14px 12px 16px;gap:10px;align-content:space-evenly}#line{font-size:44px}#line.long{font-size:30px}#ask{font-size:20px}
+ #opts{grid-template-columns:1fr;gap:8px}#opts .btn{height:50px;font-size:24px}
+ #found{bottom:8px}#found h2{font-size:36px}#found p{margin-bottom:5px;line-height:1.2}#found .pair{margin:0}
+}
+@media(max-height:560px){.ask{gap:8px;padding:10px 20px 12px}#line,#line.long{font-size:28px}#opts .btn{height:46px}}

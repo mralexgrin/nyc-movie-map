@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New York movie map</title>
+<meta name="claude:search" content="A hand-drawn, interactive map of New York City showing where famous movies were filmed or set. Pick a movie from a wall of hand-drawn posters or scenes, watch it move, then see where in New York it was filmed. Or guess the neighborhood from the scene. Start a themed cab ride through four romantic comedies, with full-screen animated sketches and a running meter, or pick a film and a yellow cab drives across the map to its corner, where a pencil storyboard scene, a famous quote, the cast and the address appear. Search by film, actor, director or street. Looks like a director's sketchbook. Also: film locations map, movie scene explorer.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--water:light-dark(#dfe6ea,#17191d);--hatch:light-dark(#c3ced5,#24282e);--land:light-dark(#fff,#2b2e34);--ink:light-dark(#26272b,#f1f1ee);--soft:light-dark(#5d6067,#b7b9be);--road:light-dark(#c9cbd0,#4b4f57);--park:light-dark(#8dbb7a,#4f7a48);--card:light-dark(#fff,#1f2126);--cab:#ffc21a;--dot:light-dark(#777a82,#a2a5ac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--water);color:var(--ink);font:18px/1.35 "Patrick Hand","Comic Sans MS",cursive;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #3a72c2;outline-offset:2px}
+#stage{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none}
+#stage.drag{cursor:grabbing}
+#map{position:absolute;inset:0;width:100%;height:100%}
+#w{position:absolute;inset:0;width:100%;height:100%}
+.boro{position:absolute;left:0;top:0;font:26px/1 "Caveat Brush",cursive;color:var(--soft);pointer-events:none;white-space:nowrap}
+.pin{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;border:0;padding:0;background:none;will-change:transform}
+.pin i{position:absolute;left:14px;top:14px;width:16px;height:16px;border-radius:50% 46% 52% 48%;background:var(--cab);border:2px solid var(--ink)}
+.pin span{position:absolute;left:50%;bottom:31px;width:112px;margin-left:-56px;background:#fff;color:#26272b;border:2px solid #26272b;border-radius:3px 5px 2px 6px;padding:3px;display:none;font-size:14px;line-height:1.05;transform:rotate(var(--r));text-align:center}
+.pin svg{display:block;width:100%;margin-bottom:3px}
+.pin.big span{display:block}
+.pin:hover{z-index:5}.pin:hover span{display:block}
+.pin.on{z-index:4}.pin.on i{background:#de4530}
+.pin.on span{background:var(--cab)}
+.pin.off{display:none}
+#cab{position:absolute;left:0;top:0;width:58px;margin:-34px 0 0 -29px;pointer-events:none;z-index:6;display:none}
+header{position:absolute;left:20px;top:14px;z-index:8;pointer-events:none;width:min(330px,calc(100% - 40px))}
+header>*{pointer-events:auto}
+h1{font:400 40px/.95 "Caveat Brush",cursive;margin:0 0 10px;text-wrap:balance;pointer-events:none}
+.find{display:flex;gap:8px}
+input{flex:1;height:44px;border:2px solid var(--ink);border-radius:5px 8px 4px 9px;background:var(--card);padding:0 12px;font-size:17px}
+input::placeholder{color:var(--soft);opacity:1}
+.btn{height:44px;border:2px solid var(--ink);border-radius:8px 5px 9px 4px;background:var(--card);padding:0 14px;white-space:nowrap}
+.hail{background:var(--cab);color:#26272b;border-color:#26272b;font:22px/1 "Caveat Brush",cursive}
+.btn:hover{transform:translateY(-1px)}
+#hits{list-style:none;margin:6px 0 0;padding:4px;background:var(--card);border:2px solid var(--ink);border-radius:5px 8px 4px 9px;max-height:min(340px,50vh);overflow:auto}
+#hits:empty{display:none}
+#hits button{display:block;width:100%;min-height:44px;text-align:left;border:0;background:none;padding:6px 10px;line-height:1.15;border-radius:4px}
+#hits button:hover,#hits button:focus{background:var(--cab);color:#26272b}
+#hits small{display:block;font-size:15px;opacity:.8}
+#hits li.none{padding:10px}
+.zoom{position:absolute;left:20px;bottom:118px;z-index:7;display:flex;gap:6px}
+.zoom .sq{width:44px;padding:0;font-size:24px}
+#strip{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;gap:0;overflow-x:auto;background:#26272b;padding:15px 0;scrollbar-width:none;height:104px;background-image:repeating-linear-gradient(90deg,#fff 0 9px,transparent 9px 20px),repeating-linear-gradient(90deg,#fff 0 9px,transparent 9px 20px);background-size:100% 6px;background-position:0 5px,0 calc(100% - 5px);background-repeat:no-repeat}
+#strip::-webkit-scrollbar{display:none}
+#strip button{flex:none;width:118px;height:74px;margin:0 3px;border:0;padding:0;background:#fff;color:#26272b;position:relative;overflow:hidden;border-radius:2px}
+#strip svg{width:100%;height:100%;display:block}
+#strip b{position:absolute;left:0;bottom:0;background:#fff;font-weight:400;font-size:14px;line-height:1;padding:2px 5px}
+#strip .on{outline:4px solid var(--cab);outline-offset:-2px}
+#strip .on b{background:var(--cab)}
+#card{position:absolute;right:20px;top:20px;bottom:124px;width:min(420px,44vw);z-index:9;background:var(--card);border:2.5px solid var(--ink);border-radius:6px 10px 5px 12px;padding:12px 16px 14px;overflow:auto;overscroll-behavior:contain}
+#card[hidden]{display:none}
+#frame{position:relative;background:#fff;border:2.5px solid #26272b;margin:0 -4px;aspect-ratio:16/9;overflow:hidden;border-radius:3px}
+#frame svg{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+#frame svg.show{visibility:visible}
+#frame p{position:absolute;inset:0;margin:0;display:grid;place-content:center;color:#5d6067;font:26px/1 "Caveat Brush",cursive}
+blockquote{font:400 clamp(26px,2.7vw,34px)/1.02 "Caveat Brush",cursive;margin:14px 0 4px;text-wrap:balance}
+blockquote:empty,.by:empty{display:none}
+.by{color:var(--soft);margin:0 0 12px}
+h2{font:400 28px/1 "Caveat Brush",cursive;margin:12px 0 2px;padding-top:12px;border-top:2px dashed var(--road)}
+#card p{margin:0 0 8px}
+.places{display:grid;gap:6px;margin:10px 0}
+.places button{text-align:left;border:2px solid var(--ink);border-radius:5px 8px 4px 9px;background:none;padding:7px 11px;min-height:44px;line-height:1.2}
+.places button.at{background:var(--cab);color:#26272b;border-color:#26272b}
+.places strong{display:block;font:400 22px/1.1 "Caveat Brush",cursive}
+#x{float:right;margin:12px 0 4px 10px;width:44px;height:44px;background:#fff;color:#26272b;border:2px solid #26272b;border-radius:50%;font-size:22px;line-height:1;padding:0}
+.src{font-size:14px;color:var(--soft)}
+@media(max-width:700px){
+ header{left:12px;top:10px;width:calc(100% - 24px)}h1{font-size:30px;margin-bottom:6px}
+ #card{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:58%;padding:10px 14px}
+ body.open #strip,body.open .zoom{display:none}body.open h1{display:none}
+ blockquote{font-size:27px;margin-top:10px}.zoom{left:12px}
+ .pin span{width:92px;margin-left:-46px}
+}
+</style>
+<link rel="stylesheet" href="ride.css"><link rel="stylesheet" href="open.css"><link rel="stylesheet" href="home.css">
+</head>
+<body>
+<main id="home"><div class="top"><div><h1>New York, scene by scene</h1><p>Pick a movie. See where in New York it happened.</p></div>
+<div class="ways"><button class="btn" id="guess">Guess where</button><button class="btn" id="ride">Rom-com ride</button><button class="btn" id="look">Open the map</button></div></div>
+<div class="view" role="group" aria-label="Show movies as"><button aria-pressed="true" data-v="posters">Posters</button><button aria-pressed="false" data-v="scenes">Scenes</button></div>
+<div id="wall" class="posters"></div></main>
+<section id="cold" hidden aria-label="Movie scene"><div id="scene" class="live" role="img" aria-label="A movie scene, drawn in pencil"></div><p class="brand">New York, scene by scene</p><button class="btn" id="skip">All movies</button><div class="ask"><q id="line"></q><h2 id="ask" aria-live="polite"></h2><div id="opts"></div></div></section>
+<script>if(location.hash.length>1)document.getElementById('home').hidden=true</script>
+<div id="stage" aria-label="Map of New York City">
+<svg id="map" aria-hidden="true">
+<defs>
+<pattern id="wat" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path d="M0 4Q6 2.500 13 4" fill="none" stroke="var(--hatch)" stroke-width="1.200"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#wat)"/>
+</svg>
+<canvas id="w" aria-hidden="true"></canvas>
+<div id="pins"></div>
+<svg id="cab" viewBox="0 0 100 60" aria-hidden="true"></svg>
+</div>
+<header>
+<h1>New York, scene by scene</h1>
+<div class="find"><input id="q" type="search" placeholder="Film, actor, street" aria-label="Search films, actors, directors or streets" autocomplete="off"><button class="btn hail" id="hail">Hail a cab</button></div>
+<ul id="hits"></ul>
+</header>
+<div class="zoom"><button class="btn sq" id="zi" aria-label="Zoom in">+</button><button class="btn sq" id="zo" aria-label="Zoom out">−</button><button class="btn" id="all">Whole city</button></div>
+<nav id="strip" aria-label="Scenes, oldest to newest"></nav>
+<section id="card" aria-live="polite" hidden>
+<div id="frame"></div>
+<button id="x" aria-label="Close scene">×</button>
+<blockquote></blockquote><p class="by"></p>
+<h2></h2><p id="meta"></p><p id="cast"></p>
+<div class="places"></div><p id="note"></p>
+<p class="src">First sketch. Grey dots are films from the city’s own 2006 locations list, waiting to be drawn.</p>
+</section>
+<section id="ticket" class="panel"><h2>Rom-com New York</h2><p>A cab ride through four movies, start to finish.</p><div class="thumbs"></div><div class="pair"><button class="btn hail go" id="start">Start the ride</button><button class="btn go" id="films">All movies</button></div></section>
+<section id="found" class="panel" hidden><h2 tabindex="-1"></h2><p id="off"></p><p id="who"></p><p id="spot"></p><p id="fact"></p><p id="tally"></p><button class="btn hail go" id="more">Another scene</button><div class="pair"><button class="btn" id="other">All movies</button><button class="btn" id="roam">Explore the map</button></div></section>
+<section id="receipt" class="panel" hidden><h2>Thanks for riding</h2><ol></ol><p class="sum"><span id="sum"></span><b id="total"></b></p><div class="pair"><button class="btn hail" id="again">Ride again</button><button class="btn" id="explore">Explore the map</button></div></section>
+<div id="hud"><div id="meter"><div id="fare">$3.00</div><div id="street">Times Square<div id="legs"></div></div></div><div class="side"><button class="btn" id="snd" aria-pressed="false">Sound off</button><button class="btn" id="quit">End ride</button></div></div>
+<div id="say"><p></p><button class="btn" id="ahead">Skip ahead</button></div>
+<section id="show" aria-live="polite" hidden><div id="big" class="live"></div><div class="under"><q id="quote"></q><p id="where"></p><button class="btn hail" id="next">Drive on</button></div></section>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="data.js"></script><script src="films.js"></script><script src="scenes.js"></script><script src="ride-scenes.js"></script><script src="open-scenes.js"></script><script src="routes.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const xy=([a,b])=>[(a+74.26)*Math.cos(40.7*Math.PI/180)*2300,(40.92-b)*2300];
+
+/* ---------- pencil ---------- */
+function kit(svg,seed,fine){
+ let T=svg;
+ const rc=rough.svg(svg);let n=seed*1000;
+ const o=(f,w=1.5,s=I)=>({seed:++n,roughness:fine?.8:1,bowing:1.2,stroke:s||I,strokeWidth:fine?w*.72:w,...(f?{fill:f,fillStyle:f==W?'solid':'hachure',hachureGap:fine?2.3:3.2,fillWeight:fine?1:1.5,hachureAngle:-42}:{})});
+ // a pale wash under each hatch keeps shapes readable where they overlap
+ const add=(g,f,shape)=>{if(f&&f!=W&&shape){const u=shape();u.setAttribute('fill',f);u.setAttribute('fill-opacity',f==I?.75:.38);const b=u.cloneNode();b.setAttribute('fill','#fff');b.setAttribute('fill-opacity',1);T.append(b,u)}T.append(g)};
+ const k={
+  g(name,f){const o=T;T=el('g',{class:name},o);f();T=o},
+  r:(x,y,w,h,f)=>add(rc.rectangle(x,y,w,h,o(f)),f,()=>el('rect',{x,y,width:w,height:h})),
+  c:(x,y,d,f,w,s)=>add(rc.circle(x,y,d,o(f,w||(d<8?1:1.5),s)),f,()=>el('circle',{cx:x,cy:y,r:d/2})),
+  l:(a,b,c,d,w=1.5,s=I)=>add(rc.line(a,b,c,d,o(0,w,s))),
+  p:(d,f,w,s)=>add(rc.path(d,o(f,w,s)),f,()=>el('path',{d})),
+  poly:(p,f)=>k.p('M'+p.map(q=>q.join(' ')).join('L')+'Z',f),
+  t(x,y,s,z,f=I){const e=el('text',{x,y,'font-size':z,fill:f,'text-anchor':'middle','font-family':'"Caveat Brush",cursive',stroke:f==W?I:'none','stroke-width':f==W?2.6:0,'paint-order':'stroke'},T);e.textContent=s},
+  sky(){k.r(-4,-4,328,188,'#cfe0ee')},
+  wave:(x,y)=>k.p(`M${x} ${y}q6 -7 12 0q6 7 12 0`),
+  plane(x,y,s=1){k.p(`M${x} ${y}q${14*s} -7 ${30*s} 0q${-14*s} 7 ${-30*s} 0Z`,R);k.l(x+10*s,y-9,x+16*s,y-9,3);k.l(x+9*s,y+7,x+17*s,y+7,3);k.l(x+31*s,y-8,x+31*s,y+8)},
+  cab(x,y,s){const q=(a,b)=>`${x+a*s} ${y+b*s}`;k.p(`M${q(2,38)}L${q(4,22)}L${q(24,19)}L${q(36,5)}L${q(68,5)}L${q(80,20)}L${q(97,24)}L${q(98,38)}Z`,Y);k.p(`M${q(31,19)}L${q(39,8)}L${q(50,8)}L${q(50,19)}Z`,W);k.p(`M${q(54,8)}L${q(66,8)}L${q(74,19)}L${q(54,19)}Z`,W);k.r(x+44*s,y-1*s,16*s,6*s,W);for(let i=0;i<7;i++)k.r(x+(26+i*7)*s,y+(i%2?27:24)*s,6*s,3*s,I);k.c(x+22*s,y+39*s,17*s,I);k.c(x+78*s,y+39*s,17*s,I);k.c(x+22*s,y+39*s,7*s,W);k.c(x+78*s,y+39*s,7*s,W)},
+  // x,y = feet. h = height. a1/a2 = hand offsets from the shoulders, on a 100-high body
+  fig(x,y,h,f,{dress,hair,hat,bun,vest,step,o:open,skin='#f3d5ba',a1=[-12,20],a2=[12,20]}={}){
+   const u=h/100,q=(a,b)=>`${x+a*u} ${y-b*u}`,hx=x,hy=y-87*u;
+   const hip=dress?34:46;
+   if(dress!=2){k.l(x-5*u,y-hip*u,x-(step?17:6)*u,y,Math.max(2,6*u),dress?skin:I);k.l(x+5*u,y-hip*u,x+(step?15:6)*u,y-(step?3:0)*u,Math.max(2,6*u),dress?skin:I)}
+   for(const[s,a]of[[-10,a1],[10,a2]]){const ex=x+(s+a[0])*u*1.15,ey=y-(68-a[1])*u,mx=(x+s*u+ex)/2+s*.35*u,my=(y-68*u+ey)/2+3*u;const w=Math.max(2,6*u);
+    k.p(`M${x+s*u} ${y-68*u}Q${mx} ${my} ${ex} ${ey}`,0,w+2,I);k.p(`M${x+s*u} ${y-68*u}Q${mx} ${my} ${ex} ${ey}`,0,Math.max(1,w-1),vest||dress?skin:f)}
+   if(dress==1)k.p(`M${q(-9,72)}L${q(9,72)}L${q(6,54)}Q${q(20,40)} ${q(27,28)}Q${q(0,20)} ${q(-27,30)}Q${q(-18,42)} ${q(-6,54)}Z`,f);
+   else if(dress==2)k.p(`M${q(-10,71)}L${q(10,71)}L${q(7,52)}L${q(12,2)}L${q(-12,2)}L${q(-7,52)}Z`,f);
+   else{k.p(`M${q(-13,73)}L${q(13,73)}L${q(10,42)}L${q(-10,42)}Z`,f);if(vest)k.p(`M${q(-4,73)}L${q(4,73)}L${q(3,43)}L${q(-3,43)}Z`,skin)}
+   k.c(hx,hy,21*u,skin);
+   if(hair)k.p(`M${q(-11,85)}Q${q(-13,100)} ${q(0,100)}Q${q(13,100)} ${q(11,85)}Q${q(8,95)} ${q(-1,93)}Q${q(-9,94)} ${q(-11,85)}Z`,hair);
+   if(bun)k.c(x,y-103*u,12*u,hair);
+   if(hat){k.l(x-17*u,y-94*u,x+17*u,y-94*u,3);k.p(`M${q(-9,95)}L${q(-7,107)}L${q(0,hat==2?103:107)}L${q(7,107)}L${q(9,95)}Z`,hat==2?'#9a6a3a':I)}
+   if(open)k.c(hx,hy+4*u,6*u,I);
+   else if(h>80)k.l(hx-3*u,hy+5*u,hx+4*u,hy+5*u,1);
+   if(h>80&&dress!=2){k.c(hx-4*u,hy-1*u,1.6,I);k.c(hx+4*u,hy-1*u,1.600,I)}
+  }};return k}
+const draw=(id,seed,fine)=>{const s=el('svg',{viewBox:'0 0 320 180'});SCENES[id](kit(s,seed,fine));return s};
+kit($('#cab'),7).cab(0,10,1);
+
+/* ---------- map ---------- */
+const cv=$('#w'),cx=cv.getContext('2d');
+// each outline or street is kept with its bounds, so a frame only draws what is in view
+const lines=d=>d.split('M').slice(1).map(t=>{const p=t.replace('Z','').split('L').map(q=>q.split(' ').map(Number)),x=p.map(q=>q[0]),y=p.map(q=>q[1]);return{p,b:[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]}});
+const LANDS=lines(Object.values(LAND).join('')),PARKS=lines(PARK),STREETS=lines(FINE),MAIN=lines(ROADS);let R=[],C={},hatch;
+const tone=n=>{const e=$('#pins');e.style.color='var(--'+n+')';const c=getComputedStyle(e).color;e.style.color='';return c};
+function colours(){for(const n of['land','ink','road','park','dot'])C[n]=tone(n);const h=document.createElement('canvas');h.width=h.height=12;const g=h.getContext('2d');g.strokeStyle=C.park;g.lineWidth=2.6;g.beginPath();for(const o of[-6,0,6,12,18]){g.moveTo(o-3,15);g.lineTo(o+15,-3)}g.stroke();hatch=cx.createPattern(h,'repeat')}
+function chart(){
+ const D=Math.min(2,devicePixelRatio||1),bw=Math.round(W0*D),bh=Math.round(H0*D);if(cv.width!=bw||cv.height!=bh){cv.width=bw;cv.height=bh}
+ const[m,n]=mid(),z=V.z,ox=m-V.x*z,oy=n-V.y*z,x0=-ox/z-1,y0=-oy/z-1,x1=(W0-ox)/z+1,y1=(H0-oy)/z+1;
+ cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W0,H0);cx.lineJoin=cx.lineCap='round';
+ const trace=(L,dx=0,dy=0)=>{cx.beginPath();for(const{p,b}of L){if(b[0]>x1||b[2]<x0||b[1]>y1||b[3]<y0)continue;cx.moveTo(p[0][0]*z+ox+dx,p[0][1]*z+oy+dy);for(let i=1;i<p.length;i++)cx.lineTo(p[i][0]*z+ox+dx,p[i][1]*z+oy+dy)}};
+ const pen=(c,w)=>{cx.strokeStyle=c;cx.lineWidth=w;cx.stroke()};
+ trace(LANDS);cx.fillStyle=C.land;cx.fill();
+ hatch.setTransform(new DOMMatrix().translate(ox%12,oy%12));trace(PARKS);cx.fillStyle=hatch;cx.fill();pen(C.park,1);
+ if(z>5){trace(STREETS);pen(C.road,1)}trace(MAIN);pen(C.road,Math.max(1.3,Math.min(5,z*.22)));
+ trace(LANDS);pen(C.ink,1.8);cx.globalAlpha=.45;trace(LANDS,1.8,-1.5);pen(C.ink,1);cx.globalAlpha=1;
+ if(!tour){cx.fillStyle=C.dot;const q=Math.min(5,2+z/2);cx.beginPath();for(const c of EXTRA){const x=c[4]*z+ox,y=c[5]*z+oy;if(x<-9||y<-9||x>W0+9||y>H0+9)continue;cx.moveTo(x+q,y);cx.arc(x,y,q,0,7)}cx.fill()}
+ if(R.length){const L=R.filter(p=>p.length>1).map(p=>({p,b:[x0,y0,x1,y1]}));trace(L);pen(C.ink,7);pen('#ffc21a',4)}
+}
+const mine=new Set(FILMS.map(f=>f.t.toLowerCase().replace(/’/g,"'").replace('…','...')));
+const EXTRA=CITY.filter(c=>!mine.has(c[0].toLowerCase()));
+const boros=[['Manhattan',-74.034,40.775],['Brooklyn',-73.945,40.638],['Queens',-73.80,40.715],['The Bronx',-73.862,40.868],['Staten Island',-74.150,40.572]].map(([t,a,b])=>{const e=document.createElement('div');e.className='boro';e.textContent=t;$('#pins').append(e);return{e,p:xy([a,b])}});
+const pins=FILMS.map((f,i)=>{f.p0=xy(f.ll);if(f.alt)f.alt.p0=xy(f.alt.ll);f.art=draw(f.id,i+1);
+ const b=document.createElement('button');b.className='pin';b.style.setProperty('--r',((i*37)%7-3)*.7+'deg');b.setAttribute('aria-label',f.t+', '+f.p);
+ b.innerHTML='<i></i><span></span>';const s=b.lastChild;s.append(f.art.cloneNode(true),f.t);b.onclick=()=>{if(!moved)go(f)};$('#pins').append(b);f.pin=b;
+ const c=document.createElement('button');c.append(f.art);c.insertAdjacentHTML('beforeend',`<b>${f.y}</b>`);c.setAttribute('aria-label',f.t+', '+f.y);c.onclick=()=>go(f);$('#strip').append(c);f.cell=c;return b});
+// who gets a drawing when there isn't room for all
+const rank=['ghostbusters','joker','the-warriors','do-the-right-thing','the-godfather','men-in-black','king-kong','coming-to-america','a-bronx-tale','working-girl','royal-tenenbaums','when-harry-met-sally','saturday-night-fever'];
+const order=[...FILMS].sort((a,b)=>(rank.indexOf(a.id)+99)%99-(rank.indexOf(b.id)+99)%99);
+
+const MARKS=[[-73.98566,40.74844,k=>{k.r(24,30,26,44,G);k.r(29,16,16,14,G);k.l(37,16,37,0);for(let i=0;i<3;i++)k.l(31+i*6,34,31+i*6,72,1)}],
+ [-73.9897,40.7411,k=>{k.poly([[22,74],[24,22],[42,14],[56,24],[54,74]],'#d9b98a');k.l(42,14,42,74);for(let i=0;i<4;i++)k.l(25,34+i*10,54,34+i*10,1)}],
+ [-73.9971,40.7312,k=>{k.p('M14 74 L14 30 L60 30 L60 74 L48 74 L48 56 Q37 40 26 56 L26 74Z',W);k.l(12,30,62,30,3)}],
+ [-73.9908,40.7072,k=>{k.r(12,14,7,60,'#7f9bb8');k.r(55,14,7,60,'#7f9bb8');k.l(0,56,74,56,4);k.p('M-4 40 Q8 18 15 15 Q37 60 58 15 Q66 18 78 40',0,2)}],
+ [-73.9969,40.7057,k=>{k.p('M24 74 L24 20 L30 12 L46 12 L52 20 L52 74Z','#b59a80');k.p('M30 50 L30 32 Q34 26 37 32 L37 50Z',W);k.p('M40 50 L40 32 Q43 26 46 32 L46 50Z',W);k.l(0,54,74,54,4)}],
+ [-73.9755,40.7516,k=>{k.r(26,32,24,42,W);k.p('M26 32 Q38 4 50 32Z','#c9ced6');k.l(38,16,38,-4,2);k.l(31,28,45,28);k.l(33,22,43,22)}],
+ [-73.968,40.778,k=>{for(const[x,y]of[[18,44],[40,34],[58,46]]){k.r(x-2,y,4,28,'#7a4a2a');k.c(x,y-4,24,'#6fae5a')}}],
+ [-74.0445,40.6892,k=>{k.r(22,58,30,16,G);k.p('M28 58 L32 28 L44 28 L48 58Z','#86bfae');k.c(38,22,11,'#86bfae');k.l(44,30,54,12,3);k.c(55,9,6,Y)}],
+ [-74.0131,40.7127,k=>{k.p('M26 74 L30 20 L46 20 L50 74Z','#a9c4d6');k.l(38,20,38,-6,2);k.l(30,20,42,74,1)}]].map(([a,b,f],i)=>{const e=document.createElement('div'),s=el('svg',{viewBox:'0 0 74 74'});f(kit(s,90+i));e.className='mark';e.append(s);$('#pins').prepend(e);return{e,p:xy([a,b])}});
+let tour=null,miss=null;const noGuess=()=>{miss?.e.remove();miss=null};
+let V={x:480,y:500,z:1},W0=1,H0=1,cur=null,curP=null,cabAt=null,anim=0,moved=false;
+const phone=()=>innerWidth<=700,panel=()=>['#card','#ticket','#receipt','#found'].map(q=>$(q)).find(e=>!e.hidden),open=()=>!!panel(),cardOpen=()=>!$('#card').hidden;
+function pad(){if(document.body.classList.contains('riding'))return{l:0,r:0,t:60,b:phone()?150:120};const c=open()?panel().getBoundingClientRect():0;if(document.body.classList.contains('reveal'))return phone()?{l:0,r:0,t:8,b:H0-c.top}:{l:0,r:W0-c.left,t:8,b:8};return phone()?{l:0,r:0,t:cardOpen()?60:120,b:open()?H0-c.top:104}:{l:0,r:open()?W0-c.left:0,t:open()?20:0,b:104}}
+const mid=()=>{const p=pad();return[(p.l+W0-p.r)/2,(p.t+H0-p.b)/2]};
+const home=()=>{const p=pad(),w=W0-p.l-p.r,h=H0-p.t-p.b;return{x:492,y:492,z:Math.min(w/985,h/1000)*.97}};
+const at=p=>{const[m,n]=mid();return[(p[0]-V.x)*V.z+m,(p[1]-V.y)*V.z+n]};
+function paint(){
+ const z=V.z;chart();
+ for(const b of boros){const[x,y]=at(b.p);b.e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;b.s=[x,y]}
+ const used=[],bw=phone()?92:112,bh=bw*.56+36,list=tour||(cur&&cur.pin?[cur,...order.filter(f=>f!=cur)]:order);
+ for(const f of FILMS)f.pin.classList.toggle('off',!!tour&&!tour.includes(f));const hd=$('header').getBoundingClientRect();used.push([hd.left,hd.top,hd.right+8,hd.bottom+8]);if(miss){const[x,y]=at(miss.p);used.push([x-45,y-12,x+45,y+42])}
+ for(const f of list){const p=f==cur&&curP?curP:f.p0,[x,y]=at(p);f.pin.style.transform=`translate(${x}px,${y}px)`;
+  const box=[x-bw/2-3,y-bh-10,x+bw/2+3,y+10],hit=used.some(u=>box[0]<u[2]&&box[2]>u[0]&&box[1]<u[3]&&box[3]>u[1]);
+  const big=tour?!!f.stamp&&(!tour.mine||f==cur||!hit):(f==cur&&!anim)||(!hit&&box[1]>0);f.pin.classList.toggle('big',big);if(big)used.push(box);else used.push([x-8,y-8,x+8,y+8])}
+ for(const m of MARKS){const[x,y]=at(m.p),on=z>5&&!used.some(u=>x-34<u[2]&&x+34>u[0]&&y-64<u[3]&&y+6>u[1]);m.e.style.transform=`translate(${x}px,${y}px)`;m.e.style.display=on?'':'none';if(on)used.push([x-34,y-64,x+34,y+6])}
+ for(const b of boros){const[x,y]=b.s,q=b.e.offsetWidth/2;b.e.style.opacity=(!tour||tour.mine)&&z<3.5&&!used.some(u=>u[2]-u[0]>30&&x-q<u[2]&&x+q>u[0]&&y-12<u[3]&&y+12>u[1])?1:0}
+ if(miss){const[x,y]=at(miss.p);miss.e.style.transform=`translate(${x}px,${y}px)`}
+ if(cabAt){const[x,y]=at(cabAt);$('#cab').style.transform=`translate(${x}px,${y}px) scaleX(${cabAt[2]||1})`}
+}
+const clamp=z=>Math.max(home().z*.7,Math.min(60,z));
+function fly(to,from,dest){
+ if(tour&&!tour.mine&&dest)from=[V.x,V.y];
+ cancelAnimationFrame(anim);anim=0;const cab=$('#cab');
+ const a={...V},dist=dest?Math.hypot(dest[0]-from[0],dest[1]-from[1]):0;
+ R=[];
+ let pts=null;
+ if(dest&&dist>1){const nx=-(dest[1]-from[1])/dist,ny=(dest[0]-from[0])/dist,b=dist*.16;pts=[];for(let i=0;i<=60;i++){const u=i/60,s=Math.sin(u*Math.PI)*b+Math.sin(u*19)*Math.min(1.5,dist*.006);pts.push([from[0]+(dest[0]-from[0])*u+nx*s,from[1]+(dest[1]-from[1])*u+ny*s])}}
+ const end=()=>{anim=0;V={...to};cab.style.display='none';cabAt=null;if(pts)R=[pts];paint()};
+ if(still)return end();
+ const T=dest?Math.min(2600,1100+dist*4):600,t0=performance.now();
+ const far=dest?Math.min(a.z,to.z,Math.max(home().z,Math.min(W0,H0)*.45/Math.max(dist,1))):0;
+ if(pts){cab.style.display='block'}
+ const step=t=>{const u=Math.min(1,(t-t0)/T),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  if(pts){const i=e*60,j=Math.min(59,i|0),p=pts[j],q=pts[j+1],g=i-j;cabAt=[p[0]+(q[0]-p[0])*g,p[1]+(q[1]-p[1])*g,dest[0]<from[0]?-1:1];
+   R=[[...pts.slice(0,j+1),cabAt]];
+   // pull back, ride along, then drop in
+   const la=Math.log(a.z),lb=Math.log(to.z),lf=Math.log(far),k=u<.35?1-Math.pow(1-u/.35,2):u>.65?1-Math.pow((u-.65)/.35,2):1,base=la+(lb-la)*e;V.z=Math.exp(base+(lf-base)*Math.max(0,k));
+   const s=Math.min(1,u/.3),ss=s*s*(3-2*s),r=Math.max(0,(u-.7)/.3),rr=r*r*(3-2*r);let cx=a.x+(cabAt[0]-a.x)*ss,cy=a.y+(cabAt[1]-a.y)*ss;V.x=cx+(to.x-cx)*rr;V.y=cy+(to.y-cy)*rr}
+  else{V.x=a.x+(to.x-a.x)*e;V.y=a.y+(to.y-a.y)*e;V.z=Math.exp(Math.log(a.z)+(Math.log(to.z)-Math.log(a.z))*e)}
+  if(u<1){anim=requestAnimationFrame(step);paint()}else end()};
+ anim=requestAnimationFrame(step)}
+
+/* ---------- scene card ---------- */
+let boil=0;const seen=new Set();
+function fill(f){
+ $('#frame').replaceChildren();clearInterval(boil);
+ if(f.id){const s=[1,2,3].map(n=>draw(f.id,n*31));$('#frame').append(...s);s[0].classList.add('show');let i=0;
+  if(!still)boil=setInterval(()=>{s[i].classList.remove('show');i=(i+1)%3;s[i].classList.add('show')},190)}
+ else{const p=document.createElement('p');p.textContent='Scene not drawn yet';$('#frame').append(p)}
+ $('blockquote').textContent=f.q?`“${f.q}”`:'';$('.by').textContent=f.by||'';$('h2').textContent=f.t;
+ $('#meta').textContent=`${f.y}, directed by ${f.d}`;$('#cast').textContent=f.c?'With '+f.c.join(', '):'';$('#cast').hidden=!f.c;$('#note').textContent=f.n||'';
+ const L=$('.places');L.replaceChildren();for(const s of[f,f.alt].filter(Boolean)){const b=document.createElement('button'),h=document.createElement('strong');h.textContent=s.p;b.append(h,(s.k?s.k+': ':'')+s.a);b.className=s.p0==curP?'at':'';b.onclick=()=>go(f,s);L.append(b)}
+ $('#card').scrollTop=0}
+function go(f,spot=f,quiet){
+ if(tour&&!tour.includes(f))tour=null;const from=curP||[V.x,V.y];cur=f;curP=spot.p0;noGuess();document.body.classList.remove('reveal');if(f.id)seen.add(f.id);
+ $('#card').hidden=false;$('#ticket').hidden=$('#receipt').hidden=$('#found').hidden=true;document.body.classList.add('open');$('#hits').replaceChildren();fill(f);
+ FILMS.forEach(g=>{g.pin.classList.toggle('on',g==f);g.cell.classList.toggle('on',g==f);g==f?g.cell.setAttribute('aria-current','true'):g.cell.removeAttribute('aria-current')});
+ if(f.cell){const s=$('#strip');s.scrollTo({left:f.cell.offsetLeft-(W0-(phone()?0:430))/2+60,behavior:still?'auto':'smooth'});if(!quiet&&location.hash.slice(1)!=f.id)history.replaceState(null,'','#'+f.id)}else history.replaceState(null,'',location.pathname);
+ if(quiet=='wide'){V=home();return paint()}
+ fly({x:curP[0],y:curP[1],z:Math.max(9,Math.min(V.z,20))},from,curP)}
+function shut(){if(tour?.mine){tour=null;FILMS.forEach(f=>f.stamp=false)}history.replaceState(null,'',location.pathname);$('#card').hidden=true;$(tour?'#receipt':'#ticket').hidden=false;document.body.classList.remove('open');clearInterval(boil);cur=null;FILMS.forEach(g=>{g.pin.classList.remove('on');g.cell.classList.remove('on')});paint()}
+$('#x').onclick=shut;addEventListener('keydown',e=>{if(e.key=='Escape'){$('#hits').replaceChildren();cardOpen()&&shut()}});
+$('#hail').onclick=()=>{let l=FILMS.filter(f=>!seen.has(f.id));if(!l.length){seen.clear();l=FILMS.filter(f=>f!=cur)}go(l[Math.random()*l.length|0])};
+$('#all').onclick=()=>fly(home());
+const zoomAt=(k,x,y)=>{cancelAnimationFrame(anim);if(anim){anim=0;$('#cab').style.display='none'}const[m,n]=mid(),z=clamp(V.z*k),a=(x-m)/V.z+V.x,b=(y-n)/V.z+V.y;V={z,x:a-(x-m)/z,y:b-(y-n)/z};paint()};
+$('#zi').onclick=()=>zoomAt(1.7,...mid());$('#zo').onclick=()=>zoomAt(1/1.7,...mid());
+
+/* ---------- search ---------- */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’'.]/g,'');
+const cityF=c=>({t:c[0],y:c[1],d:c[2],p:c[3].split(', ')[0],a:c[3].split(', ').slice(1).join(', ')||'New York',p0:[c[4],c[5]],k:'Filmed here'});
+const index=[...FILMS.map(f=>({f,s:norm([f.t,f.y,f.d,...f.c,f.p,f.a,f.q,f.alt?f.alt.p+' '+f.alt.a:''].join(' ')),l:f.c[0]+', '+f.p})),...EXTRA.map(c=>({f:cityF(c),s:norm(c.slice(0,4).join(' ')),l:c[3]}))];
+$('#q').oninput=()=>{const v=norm($('#q').value.trim()),u=$('#hits');u.replaceChildren();if(v.length<2)return;
+ const r=index.filter(i=>v.split(/\s+/).every(t=>i.s.includes(t))).slice(0,30);
+ if(!r.length){const l=document.createElement('li');l.className='none';l.textContent='No scene on the map for that yet.';u.append(l)}
+ for(const i of r){const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');b.append(`${i.f.t} (${i.f.y})`,s);s.textContent=i.l;b.onclick=()=>{$('#q').value='';go(i.f)};l.append(b);u.append(l)}};
+$('#q').onkeydown=e=>{if(e.key=='Enter')$('#hits button')?.click()};
+
+/* ---------- drag, pinch, tap ---------- */
+const st=$('#stage'),P=new Map();let last=null,trip=0;
+st.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==1){trip=0;moved=false}last=null});
+addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+ if(P.size==1){const dx=e.clientX-o[0],dy=e.clientY-o[1];trip+=Math.hypot(dx,dy);if(trip<5)return;if(!moved){moved=true;st.classList.add('drag');if(anim){cancelAnimationFrame(anim);anim=0;$('#cab').style.display='none'}}V.x-=dx/V.z;V.y-=dy/V.z;paint()}
+ else{moved=true;const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last)zoomAt(d/last,(a[0]+b[0])/2,(a[1]+b[1])/2);last=d}});
+const up=e=>{P.delete(e.pointerId);last=null;st.classList.remove('drag')};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+st.addEventListener('click',e=>{if(moved||e.target.closest('.pin'))return;let b=null,d=18;for(const c of EXTRA){const[x,y]=at([c[4],c[5]]),h=Math.hypot(x-e.clientX,y-e.clientY);if(h<d){d=h;b=c}}if(b)go(cityF(b))});
+st.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.012:.0022)),e.clientX,e.clientY)},{passive:false});
+
+/* ---------- start ---------- */
+const byHash=()=>FILMS.find(f=>f.id==location.hash.slice(1));
+addEventListener('hashchange',()=>{const f=byHash();if(f&&f!=cur)go(f)});
+const size=()=>{const fresh=W0==1,h=!fresh&&Math.abs(V.z-home().z)<.02;W0=innerWidth;H0=innerHeight;if(fresh||h)V=home();paint()};
+const ro=new ResizeObserver(size);W0=1;colours();size();new MutationObserver(()=>{colours();paint()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{colours();paint()});ro.observe(document.body);
+const f0=byHash();
+const setR=a=>{R=a};
+window.MAP={xy,linked:!!f0,
+ // show only the scenes found so far, the current one on top, plus the wrong guess if there was one
+ reveal(f,list,guess){MAP.stop();MAP.close();R=[];cabAt=null;$('#cab').style.display='none';FILMS.forEach(g=>g.stamp=list.includes(g));tour=list;tour.mine=true;cur=f;f.pin.classList.add('on');if(guess){const e=document.createElement('div');e.className='wrong';e.append(document.createElement('i'),Object.assign(document.createElement('span'),{textContent:guess.t}));$('#pins').append(e);miss={e,p:guess.p}}V=home();paint()},
+ approach(p,g){const q=pad(),h=home().z,w=W0-q.l-q.r,t=H0-q.t-q.b;if(!g)return fly({x:p[0],y:p[1]-40/(h*3),z:h*3});const z=Math.min(h*3.4,(w-120)/Math.max(1,Math.abs(p[0]-g[0])),(t-170)/Math.max(1,Math.abs(p[1]-g[1])));fly({x:(p[0]+g[0])/2,y:(p[1]+g[1])/2-35/z,z},g,p)},V:()=>V,setV:v=>{V=v},W:()=>W0,paint,at,draw,el,kit,still,go,route:setR,
+ cab(c){cabAt=c;$('#cab').style.display='block'},cabOff(hide){if(hide){cabAt=null;$('#cab').style.display='none'}},
+ stop(){cancelAnimationFrame(anim);anim=0},close(){noGuess();$('#card').hidden=true;document.body.classList.remove('open');clearInterval(boil);cur=curP=null;FILMS.forEach(g=>{g.pin.classList.remove('on');g.cell.classList.remove('on')});history.replaceState(null,'',location.pathname)},
+ setTour(t){tour=t;if(!t)FILMS.forEach(f=>f.stamp=false);paint()},home(){fly(home())},
+ fit(a,b,c,d){const p=pad(),keep=R;fly({x:(a+c)/2,y:(b+d)/2-13,z:Math.min((W0-p.l-p.r)/(c-a+45),(H0-p.t-p.b)/(d-b+50))});R=keep}};
+if(f0)go(f0);
+}
+</script>
+<script src="ride.js"></script>
+<script src="open.js"></script>
+</body>
+</html>

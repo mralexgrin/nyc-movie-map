@@ -1,0 +1,83 @@
+/* ---- the ride ---- */
+[hidden]{display:none!important}
+.mark{position:absolute;left:0;top:0;width:74px;height:74px;margin:-66px 0 0 -37px;pointer-events:none}
+.mark svg{width:100%;height:100%;display:block;overflow:visible}
+.panel{position:absolute;z-index:9;right:20px;top:20px;width:min(400px,44vw);max-height:calc(100% - 144px);overflow:auto;background:var(--card);border:2.5px solid var(--ink);border-radius:6px 10px 5px 12px;padding:18px}
+.panel h2{font-size:40px;border:0;margin:0 0 6px;padding:0;line-height:.95}
+.panel p{margin:0 0 14px}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.thumbs svg{display:block;width:100%;border:2px solid #26272b;border-radius:3px;background:#fff}
+.go{height:56px;width:100%;font-size:28px}
+#receipt ol{list-style:none;margin:0 0 12px;padding:0}
+#receipt li button{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;width:100%;border:0;border-bottom:2px dashed var(--road);background:none;padding:8px 0;text-align:left;line-height:1.15}
+#receipt li svg{display:block;width:76px;border:2px solid #26272b;background:#fff}
+#receipt li strong{display:block;font:400 21px/1.1 "Caveat Brush",cursive}
+#receipt .sum{display:flex;justify-content:space-between;align-items:baseline;font-size:20px}
+#receipt .sum b{font:400 44px/1 "Caveat Brush",cursive}
+.pair{display:flex;gap:8px}.pair .btn{flex:1}
+body.riding header,body.riding #strip,body.riding .zoom{display:none}
+#hud,#say{display:none}
+body.riding #hud{display:flex;position:absolute;z-index:22;left:20px;right:20px;top:16px;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+#hud .btn{pointer-events:auto}
+#meter{display:flex;align-items:center;gap:14px;background:#26272b;color:#fff;border:2px solid #fff;border-radius:8px 5px 9px 4px;padding:8px 16px 8px 12px;min-width:250px}
+#fare{font:400 34px/1 "Caveat Brush",cursive;color:var(--cab);min-width:92px}
+#street{line-height:1.1;font-size:18px}
+#legs{display:flex;gap:5px;margin-top:5px}#legs i{width:22px;height:7px;border-radius:4px 3px 5px 2px;background:#6b6e76}#legs i.done{background:var(--cab)}
+.side{display:flex;gap:8px}
+body.driving #say{display:grid;justify-items:center;gap:12px;position:absolute;z-index:8;left:20px;right:20px;bottom:28px;text-align:center;pointer-events:none}
+#say p{margin:0;background:#fff;color:#26272b;border:2.5px solid #26272b;border-radius:6px 12px 5px 14px;padding:10px 22px 12px;font:400 clamp(24px,3vw,36px)/1.05 "Caveat Brush",cursive;text-wrap:balance}
+#say button{pointer-events:auto}
+#show{position:absolute;inset:0;z-index:20;background:var(--bg);color:var(--fg);display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding:84px 24px 24px;gap:18px;clip-path:circle(0 at 50% 50%)}
+#show.in{clip-path:circle(150% at var(--x) var(--y));transition:clip-path .85s cubic-bezier(.6,0,.3,1)}
+#show.out{clip-path:circle(0px at var(--x) var(--y));transition:clip-path .7s cubic-bezier(.6,0,.4,1)}
+#big{position:relative;aspect-ratio:16/9;height:100%;max-width:100%;background:#fff;border:3px solid #26272b;border-radius:4px;overflow:hidden;box-shadow:9px 9px 0 rgb(0 0 0/.18)}
+#big svg{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}#big svg.show{visibility:visible}
+.under{width:min(1080px,100%);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:end}
+.under q{quotes:none;font:400 clamp(30px,4.3vw,58px)/.98 "Caveat Brush",cursive;grid-column:1/-1;min-height:1em;text-wrap:balance}
+.under q span{display:inline-block;white-space:pre}.under q i{font-style:normal}
+#where{margin:0;font-size:20px;line-height:1.25}
+#where strong{font-weight:400;font-size:24px}
+#next{font-size:26px;height:52px;padding:0 24px;background:#26272b;color:#ffc21a;border-color:#fff}
+@media(prefers-reduced-motion:no-preference){
+ .under q i{opacity:0;animation:ink .01s linear forwards;animation-delay:calc(1.5s + var(--n)*42ms)}
+ #where,#next{animation:rise .5s both 1.2s}
+ .live g{transform-box:fill-box;transform-origin:50% 50%}
+ .live .sunup{animation:up 5s both ease-out;--d:46px}
+ .live .moonup{animation:up 4s both ease-out;--d:80px}
+ .live .glint,.live .star{animation:wink 1.9s infinite ease-in-out}
+ .live .star:nth-of-type(2n){animation-delay:-.9s}
+ .live .steam{animation:steam 2.4s infinite ease-in-out}
+ .live .faraway{animation:off 9s both linear}
+ .live .howl{animation:howl 2.6s infinite ease-in-out;transform-origin:50% 100%}
+ .live .sway{animation:sway 3.4s infinite ease-in-out;transform-origin:50% 0}
+ .live .slam{animation:slam .62s infinite cubic-bezier(.6,0,.9,.4)}
+ .live .rattle{animation:rattle .62s infinite}
+ .live .sally{animation:nod .62s infinite}
+ .live .she{animation:walk 3.6s both 1.2s ease-out}
+ .live .brinkley{animation:run 2.4s both 1.2s ease-out}
+ .live .wag{animation:wag .3s infinite alternate;transform-origin:100% 100%}
+}
+@keyframes ink{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes up{from{transform:translateY(var(--d))}}
+@keyframes wink{50%{opacity:.1}}
+@keyframes steam{0%{transform:translateY(3px);opacity:0}50%{opacity:1}100%{transform:translateY(-5px);opacity:0}}
+@keyframes off{from{transform:translate(26px,8px) scale(1.5)}}
+@keyframes howl{0%,100%{transform:none}40%,60%{transform:scaleY(1.07)}}
+@keyframes sway{0%,100%{transform:skewX(1.2deg)}50%{transform:skewX(-1.2deg)}}
+@keyframes slam{0%,100%{transform:translateY(0)}45%{transform:translateY(-9px)}}
+@keyframes rattle{0%,70%{transform:none}82%{transform:translateY(-2.5px)}}
+@keyframes nod{45%{transform:translateY(-1.5px)}}
+@keyframes walk{from{transform:translateX(62px)}}
+@keyframes run{from{transform:translateX(130px)}}
+@keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@media(max-width:700px){
+ .panel{left:8px;right:8px;top:auto;bottom:112px;width:auto;padding:12px 14px;max-height:none}
+ .panel h2{font-size:28px;margin-bottom:2px}.panel p{margin-bottom:8px}#ticket .thumbs{grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+ .go{height:48px;font-size:24px}body:not(.open) .zoom{display:none}
+ #receipt ol{display:none}
+ body.riding #hud{left:8px;right:8px;top:8px;gap:6px}#hud .btn{padding:0 10px}#meter{min-width:0;padding:6px 10px;gap:8px;flex:1}#fare{font-size:27px;min-width:70px}#street{font-size:16px}
+ #show{padding:84px 12px 16px;grid-template-rows:auto minmax(0,1fr);align-content:start}
+ #big{height:auto;width:100%}.under{grid-template-columns:minmax(0,1fr);height:100%;grid-template-rows:auto auto 1fr;gap:14px}.under q{font-size:clamp(44px,15vw,64px);margin-top:10px}#next{width:100%;align-self:end}
+}
+@media(max-height:620px) and (min-width:701px){.under q{font-size:32px}#show{padding-top:76px;gap:10px}}
