@@ -8,7 +8,7 @@ const lines=d=>d.split('M').slice(1).map(t=>t.replace('Z','').split('L').map(q=>
 
 export const CITY_SET={keep:1,near:1,far:420,sky:['#1b3759','#2f5a86'],fog:['#22406b',120,300],hemi:['#cfe2f4','#3a4f66',1.25],key:['#ffd9a0',2.5,[-34,34,26]],span:52,env:.3,
  build(k){const T=k.T,V=(x,y)=>new T.Vector2(x,-y),keep=e=>{e.userData.keep=1;return e};
-  k.floor(900,900,'#1d3a62',0,0,0,{rough:.35});
+  k.floor(900,900,'#1d3a62',0,0,0,{rough:.75});
   // land
   for(const p of lines(Object.values(LAND).join(''))){if(p.length<4)continue;const g=new T.ExtrudeGeometry(new T.Shape(p.map(q=>V(...q))),{depth:TOP,bevelEnabled:false});const m=k.plane(1,1,'#8b9fae',0,0,0,{});m.geometry=g;m.rotation.x=-Math.PI/2;m.castShadow=false}
   for(const p of lines(PARK)){if(p.length<4)continue;const m=k.plane(1,1,'#5f8f6c',0,TOP+.03,0,{});m.geometry=new T.ShapeGeometry(new T.Shape(p.map(q=>V(...q))));m.rotation.x=-Math.PI/2;m.castShadow=false}

@@ -30,6 +30,8 @@ async function lower(me){if(me!=turnNo)return false;live='';line.hidden=true;spo
 
 // keep the subject clear of the board, whatever the screen
 function fit(now){if(view=='home'){st?.pad(small()?{t:64,b:112}:{t:70,b:120},now);return}const r=panel.hidden?null:panel.getBoundingClientRect(),w=innerWidth,h=innerHeight,bar=68;let p={t:bar};if(r&&r.height){if(small())p.b=Math.min(r.height,h*.62);else p.l=r.right+(step&&mode=='set'?0:-60)}
+ // lift the scene clear of the subtitle
+ if(!line.hidden)p.b=(p.b||0)+line.offsetHeight+(small()?30:24);
  st?.pad(p,now);
  line.style.bottom=(small()?(r?.height||0)+22:44)+'px';line.style.left=small()||!r?'50%':(r.right+w)/2+'px';line.style.maxWidth=small()?'':w-r?.right-60+'px'}
 new ResizeObserver(()=>fit()).observe(panel);
@@ -39,7 +41,9 @@ let sized=0;new ResizeObserver(()=>{cancelAnimationFrame(sized);sized=requestAni
 let every=null;
 function tick(){
  every?.();if(st.set==CITY_SET&&CITY_SET.tall){low+=(lowTo-low)*.07;CITY_SET.tall.scale.y=low}
- if(mode=='set'&&film&&!step){const S=SETS[film.id];[...spots.children].forEach((b,i)=>{const[x,y,ok]=st.where(S.shots[i+1].at);b.style.transform=`translate(${x}px,${y}px)`;const r=panel.getBoundingClientRect(),hid=!ok||x<14||y<74||x>innerWidth-14||(small()?y>r.top-10:x<r.right+6&&y>r.top-10);b.style.visibility=hid?'hidden':''})}
+ if(mode=='set'&&film&&!step){const S=SETS[film.id],set=[];[...spots.children].forEach((b,i)=>{let[x,y,ok]=st.where(S.shots[i+1].at);
+  // dots that would touch step aside
+  for(const[u,v]of set){const d=Math.hypot(x-u,y-v);if(d<40){const a=d>4?Math.atan2(y-v,x-u):1;x=u+Math.cos(a)*40;y=v+Math.sin(a)*40}}set.push([x,y]);b.style.transform=`translate(${x}px,${y}px)`;const r=panel.getBoundingClientRect(),hid=!ok||x<14||y<74||x>innerWidth-14||(small()?y>r.top-10:x<r.right+6&&y>r.top-10);b.style.visibility=hid?'hidden':''})}
  if(pins.childElementCount)place()}
 
 /* ---------- board ---------- */
@@ -71,13 +75,14 @@ async function openSet(id,at,me){
  if(!same){film=f;mode='set';step=0;every=null;const S=SETS[id];
   if(!await lower(me))return;clearPins();
   spots.replaceChildren(...f.details.map((d,i)=>el('button',{class:'spot',type:'button','aria-label':'Look closer: '+d.title,onclick:()=>goto(i+1)},el('span',{text:d.title}))));
-  line.textContent='“'+f.q+'”';document.title=f.t+', New York is the set';canvas.setAttribute('aria-label',`The set of ${f.t}: ${f.p}`);
+  line.textContent='“'+f.q+'”';line.hidden=!!at;document.title=f.t+', New York is the set';canvas.setAttribute('aria-label',`The set of ${f.t}: ${f.p}`);
   talk(at||0);await raise(S,id,me);if(me!=turnNo)return;live=id;visit(id);step=-1}
  shootStep(at||0,same)}
-const goto=i=>{location.hash=film.id+(i?'/'+i:'')};
+const goto=i=>{location.hash=film.id+(i?'--'+i:'')};
+const where=f=>f.p+', '+(f.p.includes(f.b)?f.a:f.b);
 function reel(){return el('div',{class:'reel',role:'group','aria-label':'Shots'},['Wide shot',...film.details.map(d=>d.title),'The place'].map((t,i)=>el('button',{type:'button','aria-label':t,title:t,class:i<step?'done':'','aria-current':i==step?'step':null,onclick:()=>goto(i)},el('i'))))}
 function talk(i){step=i;const f=film,d=f.details[i-1],last=f.details.length;
- if(!i)board('',reel(),head(f.t,`${f.y}, directed by ${f.d}`),el('p',{class:'txt',text:`${f.p}, ${f.b}.`}),el('div',{class:'act'},btn('Look closer',()=>goto(1))));
+ if(!i)board('',reel(),head(f.t,`${f.y}, directed by ${f.d}`),el('p',{class:'txt',text:`${where(f)}.`}),el('div',{class:'act'},btn('Look closer',()=>goto(1))));
  else if(i<=last)board('',reel(),head(d.title),el('p',{class:'txt',text:d.text}),source(d.src),el('div',{class:'act'},btn('Back',()=>goto(i-1),'alt'),btn(i<last?'Next close-up':f.why?'Why this place?':'What happened here?',()=>goto(i+1))));
  else{const s=f.why||f.story,maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(f.a);
   board('story',reel(),head(f.why?'Why this place?':'What happened here?',f.p),el('p',{class:'txt',text:s.text}),source(s.src),
@@ -85,7 +90,7 @@ function talk(i){step=i;const f=film,d=f.details[i-1],last=f.details.length;
    f.line&&[el('h3',{text:'Movie magic'}),el('p',{class:'txt',text:f.line})],
    el('h3',{text:'If you go'}),el('p',{class:'txt',text:f.now.text}),source(f.now.src),
    el('dl',{},el('dt',{text:'Where'}),el('dd',{},el('a',{href:maps,target:'_blank',rel:'noopener',text:f.a})),el('dt',{text:'With'}),el('dd',{text:f.c.join(', ')}),el('dt',{text:'Line by'}),el('dd',{text:f.by})),
-   el('div',{class:'act'},btn('Share',share,'alt'),btn('See it on the map',()=>{location.hash='map/'+f.id})))}}
+   el('div',{class:'act'},btn('Share',share,'alt'),btn('See it on the map',()=>{location.hash='map--'+f.id})))}}
 function shootStep(i,move){if(step!=i||move)talk(i);step=i;const wide=!i,end=i>film.details.length;
  line.hidden=!wide;spots.className=wide?'spots-on':'';[...spots.children].forEach((b,j)=>b.classList.toggle('done',!!film.looked?.has(j+1)));(film.looked??=new Set).add(i);
  fit();if(st)move?st.go(end?0:i,end?1800:1500):st.cut(end?0:i);else{cover.src=photo(film.id,end?0:i);cover.classList.add('on')}
@@ -103,7 +108,7 @@ async function toCity(me,start){
  if(st?.set!=CITY_SET||mode=='home'){if(!await crane(me))return false;clearPins();spots.replaceChildren();
   if(!st){curtain.classList.remove('on');cover.classList.remove('on')}else{cover.classList.remove('on');await new Promise(r=>setTimeout(r,20));if(me!=turnNo)return false;st.load(CITY_SET);st.size();st.cut(start||ALL);st.play(tick);curtain.classList.remove('on')}}
  return me==turnNo}
-function makePins(){pinList=FILMS.map(f=>{const e=el('button',{class:'pin',type:'button','aria-label':`${f.t}, ${f.p}`,onclick:()=>{location.hash='map/'+f.id}},el('img',{src:`img/${f.id}-1.webp`,alt:'',width:46,height:46,decoding:'async'}),el('b',{text:f.t}));return{e,f,ll:f.ll,img:1}});pins.replaceChildren(...pinList.map(p=>p.e))}
+function makePins(){pinList=FILMS.map(f=>{const e=el('button',{class:'pin',type:'button','aria-label':`${f.t}, ${f.p}`,onclick:()=>{location.hash='map--'+f.id}},el('img',{src:`img/${f.id}-1.webp`,alt:'',width:46,height:46,decoding:'async'}),el('b',{text:f.t}));return{e,f,ll:f.ll,img:1}});pins.replaceChildren(...pinList.map(p=>p.e))}
 function place(){const taken=[];const L=[...pinList].sort((a,b)=>(b.f==picked)-(a.f==picked));for(const p of L){const[x,z]=spot(p.ll),[u,v,ok]=st.where([x,TOP+.1,z]);const out=!ok||u<-40||v<-40||u>innerWidth+40||v>innerHeight+60;p.e.style.display=out?'none':'';if(out)continue;if(p.img){const c=taken.some(q=>Math.abs(q[0]-u)<50&&Math.abs(q[1]-v)<54)&&p.f!=picked;p.e.classList.toggle('small',c);if(!c)taken.push([u,v])}p.e.style.transform=`translate(${u}px,${v}px)`}}
 async function openMap(id,me){
  const f=id&&by(id),fresh=st?.set!=CITY_SET||mode!='map';
@@ -111,14 +116,14 @@ async function openMap(id,me){
  if(fresh)panel.hidden=true;if(!await toCity(me,from))return;mode='map';step=0;every=null;trail(null);flatten(false);CITY_SET.cab.visible=false;document.title=(f?f.t+' on the map':'Map')+', New York is the set';canvas.setAttribute('aria-label','A model of New York City');
  if(fresh)makePins();picked=f||null;pinList.forEach(p=>p.e.classList.toggle('on',p.f==picked));
  if(f){mapCard(f);if(from)st.cut(from);st.go(over(f.ll),from?2400:1500);if(!fresh)focus()}
- else{board('',head('Every set, where it belongs'),el('p',{class:'txt',text:'Drag to move, pinch or scroll to get closer. Pick a pin to see the place.'}),el('div',{class:'act'},btn('Surprise me',()=>{const l=FILMS.filter(x=>!seen.includes(x.id)),p=l.length?l:FILMS;location.hash='map/'+p[Math.random()*p.length|0].id})));st.go(ALL,1500)}}
+ else{board('',head('Every set, where it belongs'),el('p',{class:'txt',text:'Drag to move, pinch or scroll to get closer. Pick a pin to see the place.'}),el('div',{class:'act'},btn('Surprise me',()=>{const l=FILMS.filter(x=>!seen.includes(x.id)),p=l.length?l:FILMS;location.hash='map--'+p[Math.random()*p.length|0].id})));st.go(ALL,1500)}}
 function near(f){const l=FILMS.filter(x=>x!=f&&!seen.includes(x.id)),p=l.length?l:FILMS.filter(x=>x!=f);return p.map(x=>[miles(f.ll,x.ll),x]).sort((a,b)=>a[0]-b[0])[0]}
 function mapCard(f,alt){const p=alt?f.alt:f,been=seen.includes(f.id),[m,n]=near(f);
  board('',head(p.p,p.a),el('p',{class:'txt',text:`${f.t}, ${f.y}. ${p.k}.`}),
   f.alt&&el('p',{},btn(alt?'Back to '+f.p:'There’s a second place',()=>{mapCard(f,!alt);st?.go(over(alt?f.ll:f.alt.ll),1800);const q=pinList.find(q=>q.f==f);if(q)q.ll=alt?f.ll:f.alt.ll},'src')),
   el('div',{class:'act'},link(been?'Back to the set':'Step onto the set','#'+f.id,been?'alt':'go'),been&&link('Next: '+n.t,'#'+n.id)),
   been&&el('p',{class:'by',text:m<.1?'It’s right around the corner.':`It’s ${m.toFixed(1)} miles from here.`}))}
-function flatMap(f){mode='map';spots.replaceChildren();line.hidden=true;cover.src=photo((f||FILMS[0]).id);cover.classList.add('on');curtain.classList.remove('on');if(f)mapCard(f);else board('',head('The map needs 3D'),el('p',{class:'txt',text:'This browser can’t draw the model city. You can still visit every set.'}),el('div',{class:'act'},link('Pick a movie','#')))}
+function flatMap(f){mode='map';spots.replaceChildren();line.hidden=true;cover.src=photo((f||FILMS[0]).id);cover.classList.add('on');curtain.classList.remove('on');if(f)mapCard(f);else board('',head('The map needs 3D'),el('p',{class:'txt',text:'This browser can’t draw the model city. You can still visit every set.'}),el('div',{class:'act'},link('Pick a movie','#movies')))}
 
 /* ---------- guess where ---------- */
 const HOOD={'Midtown':[-73.984,40.7549],'Midtown East':[-73.9722,40.7577],'Fifth Avenue':[-73.9738,40.763],'East Village':[-73.9865,40.7285],'Tribeca':[-74.0085,40.7175],'Lower East Side':[-73.986,40.718],'Financial District':[-74.0105,40.7067],'Upper West Side':[-73.976,40.79],'Harlem':[-73.9455,40.8125],'Washington Heights':[-73.937,40.843],'Chinatown':[-73.997,40.7155],'Coney Island':[-73.98,40.5755],'Bensonhurst':[-73.996,40.61],'Bed-Stuy':[-73.94,40.687],'Brooklyn Heights':[-73.995,40.696],'Williamsburg':[-73.957,40.714],'Park Slope':[-73.98,40.671],'Astoria':[-73.918,40.766],'Elmhurst, Queens':[-73.879,40.737],'Flushing, Queens':[-73.838,40.75],'Highbridge, the Bronx':[-73.926,40.837],'Belmont, the Bronx':[-73.888,40.8553],'Staten Island':[-74.12,40.6],'New York Harbor':[-74.036,40.682]};
@@ -134,7 +139,7 @@ async function answer(id,t){const me=++turnNo,f=by(id),yes=ASK[id][0],ok=t==yes;
  const m=miles(f.ll,HOOD[t]);board('',marks(),head(ok?'Yes, '+yes+'.':'It’s '+yes+'.'),el('p',{class:'txt',text:`${f.p}, from ${f.t}.`+(ok?'':` You were ${m.toFixed(1)} miles off.`)}),el('div',{class:'act'},link('Visit the set','#'+id,'alt'),btn(end?'See your score':'Next set',()=>end?score():round())));focus();
  if(!st)return;mode='set';if(!await toCity(me,over(f.ll,3.4)))return;mode='guess';trail(null);flatten(false);CITY_SET.cab.visible=false;const flag=(ll,s,c)=>({e:el('span',{class:'flag '+c,text:s}),ll,f:null});pinList=[flag(f.ll,ok?yes:f.t,'yes'),...(ok?[]:[flag(HOOD[t],'You said '+t,'')])];picked=null;pins.replaceChildren(...pinList.map(p=>p.e));
  const[a,b]=spot(f.ll),[c,d]=spot(HOOD[t]);if(ok)st.go(over(f.ll,16),2200);else{const w=Math.max(16,Math.abs(a-c)*1.7+7,Math.abs(b-d)*1.7+7);st.go({at:[(a+c)/2,TOP,(b+d)/2],w,h:w,pw:Math.abs(a-c)*1.6+9,ph:Math.abs(b-d)*1.35+9,yaw:0,pitch:54},2400)}}
-function score(){const n=game.marks.filter(x=>x).length;turnNo++;board('',marks(),head(n==5?'You know this town.':`${n} out of 5.`),el('p',{class:'txt',text:n==5?'Five for five. Nobody is giving you directions.':n>2?'A solid New Yorker. There are more sets to try.':'You’d make a great tourist. The next five are new.'}),el('div',{class:'act'},link('All movies','#','alt'),btn('Play again',()=>guess(++turnNo))));focus();clearPins();st?.set==CITY_SET&&st.go(ALL,2000)}
+function score(){const n=game.marks.filter(x=>x).length;turnNo++;board('',marks(),head(n==5?'You know this town.':`${n} out of 5.`),el('p',{class:'txt',text:n==5?'Five for five. Nobody is giving you directions.':n>2?'A solid New Yorker. There are more sets to try.':'You’d make a great tourist. The next five are new.'}),el('div',{class:'act'},link('All movies','#movies','alt'),btn('Play again',()=>guess(++turnNo))));focus();clearPins();st?.set==CITY_SET&&st.go(ALL,2000)}
 
 /* ---------- the ride ---------- */
 // the skyline sinks while the cab drives, so the street stays in view
@@ -150,9 +155,9 @@ function drive(me){const L=LEGS[trip],id=STOPS[trip][0],f=by(id),base=done,c=CIT
   const want=h+Math.PI;yaw??=want;yaw+=(((want-yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI)*.018;if(!st.moving)st.aim({at:[p.x,TOP+.2,p.z],w:9,h:7.5,pw:5.6,ph:8,yaw:yaw*180/Math.PI,pitch:37});
   const m=base+e*L.miles;const s='$'+(3+.7*Math.floor(m*5)).toFixed(2);if(fare.value!=s)fare.value=s;const r=street(L,e);if(road.textContent!=r)road.textContent=r;if(u>=1)finish()};
  if(still)return finish();every=go}
-async function arrive(me){const id=STOPS[trip][0],f=by(id),last=trip==3;if(!await lower(me))return;mode='stop';film=null;step=0;line.textContent='“'+f.q+'”';board('',head(f.t,`${f.p}, ${f.b}`),el('p',{class:'txt',text:f.details[0].text}),el('div',{class:'act'},link('Look around','#'+id,'alt'),btn(last?'Pay the driver':'Back in the cab',()=>last?pay():again())));await raise(SETS[id],id,me);if(me!=turnNo)return;line.hidden=false;visit(id);fit(true);focus()}
+async function arrive(me){const id=STOPS[trip][0],f=by(id),last=trip==3;if(!await lower(me))return;mode='stop';film=null;step=0;line.textContent='“'+f.q+'”';board('',head(f.t,where(f)),el('p',{class:'txt',text:f.details[0].text}),el('div',{class:'act'},link('Look around','#'+id,'alt'),btn(last?'Pay the driver':'Back in the cab',()=>last?pay():again())));await raise(SETS[id],id,me);if(me!=turnNo)return;line.hidden=false;visit(id);fit(true);focus()}
 async function again(){const me=++turnNo;trip++;if(!await lower(me))return;st.load(CITY_SET);st.size();const p=along(LEGS[trip],0);st.cut({at:[p.x,TOP,p.z],w:9,h:7.5,pw:5.6,ph:8,yaw:(p.h+Math.PI)*180/Math.PI,pitch:37});st.play(tick);curtain.classList.remove('on');drive(me)}
-function pay(){turnNo++;board('',head('$'+(3+.7*Math.floor(done*5)).toFixed(2)+', plus tip.',`${done.toFixed(1)} miles, four movies`),el('p',{class:'txt',text:'Two pastries short of a perfect day. There are twenty more sets out there.'}),el('div',{class:'act'},link('All movies','#','alt'),link('Open the map','#map')));focus()}
+function pay(){turnNo++;board('',head('$'+(3+.7*Math.floor(done*5)).toFixed(2)+', plus tip.',`${done.toFixed(1)} miles, four movies`),el('p',{class:'txt',text:'Four movies in one fare. There are twenty more sets to visit.'}),el('div',{class:'act'},link('All movies','#movies','alt'),link('Open the map','#map')));focus()}
 
 /* ---------- hands ---------- */
 const touch=new Map();let gap=0,moved=0;
@@ -166,14 +171,14 @@ canvas.addEventListener('pointermove',e=>{const p=touch.get(e.pointerId);if(!p||
 for(const n of['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(n,e=>{touch.delete(e.pointerId);gap=0});
 canvas.addEventListener('wheel',e=>{if(!st||view=='home')return;e.preventDefault();if(mapHands())zoomCity(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.0035))},{passive:false});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;panel.dataset.keys=1;
- if(mode=='set'&&film){if(e.key=='ArrowRight'&&step<=film.details.length)goto(step+1);else if(e.key=='ArrowLeft'&&step>0)goto(step-1);else if(e.key=='Escape')location.hash=step?film.id:'';else return;e.preventDefault()}
- else if(mode=='map'){const d={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(d)panCity(...d);else if(e.key=='+'||e.key=='=')zoomCity(.8);else if(e.key=='-')zoomCity(1.25);else if(e.key=='Escape')location.hash=picked?'map':'';else return;e.preventDefault()}
- else if(e.key=='Escape'&&view!='home')location.hash=''});
+ if(mode=='set'&&film){if(e.key=='ArrowRight'&&step<=film.details.length)goto(step+1);else if(e.key=='ArrowLeft'&&step>0)goto(step-1);else if(e.key=='Escape')location.hash=step?film.id:'movies';else return;e.preventDefault()}
+ else if(mode=='map'){const d={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(d)panCity(...d);else if(e.key=='+'||e.key=='=')zoomCity(.8);else if(e.key=='-')zoomCity(1.25);else if(e.key=='Escape')location.hash=picked?'map':'movies';else return;e.preventDefault()}
+ else if(e.key=='Escape'&&view!='home')location.hash='movies'});
 addEventListener('pointerdown',()=>delete panel.dataset.keys,true);
 
 /* ---------- addresses: every screen has one, so Back always works ---------- */
 let homeAt=0;
-function route(){const h=decodeURIComponent(location.hash.slice(1)),[a,b]=h.split('/'),me=++turnNo,was=view;
+function route(){const h=decodeURIComponent(location.hash.slice(1)),[a,b]=h.split('--'),me=++turnNo,was=view;
  if(was=='home')homeAt=scrollY;
  view=by(a)?'set':['map','guess','ride'].includes(a)?a:'home';if(a=='wall')return;
  document.body.dataset.view=view;for(const n of document.querySelectorAll('[data-nav]'))n.dataset.nav==(view=='set'?'home':view)?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current');

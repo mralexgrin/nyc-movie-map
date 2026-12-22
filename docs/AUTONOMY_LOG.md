@@ -1,0 +1,17 @@
+# Autonomy log
+
+## 22 December 2026
+**Decisions**
+- Direction: "New York is the set". Alternatives set aside: retouched stills (rights), flat illustration (too close to the sketch).
+- 3D is drawn live with three.js, not pre-rendered video: you can look around, and the whole site stays small.
+- Repo is private. Free GitHub Pages needs it public, so going live waits for the owner.
+- Nine films have no reliable account of why the place was chosen. Those show what happened there instead.
+- Pins moved or added where research showed the old one was wrong: see `tools/films.mjs`.
+
+**For a person to check**
+- Facts rated "medium" in `docs/facts.json` rest on one source or on search excerpts. Read those sources before promoting the site widely.
+- "If you go" notes change. The Plaza is due to close in January 2027.
+- Short movie quotes and store names appear as references. Get a view on this before any commercial use.
+- Not tested on a real phone.
+
+**Next:** see [ROADMAP.md](ROADMAP.md).
