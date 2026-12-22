@@ -7,6 +7,9 @@
 <meta name="claude:search" content="An explorable 3D gallery of 24 New York movies, each rebuilt as a miniature film set. Move the camera, open three close-ups per set with sourced facts, read why the place was used, then rise up to a model of the city with every location pinned. Includes a guess-the-neighborhood game and a cab ride between four romantic comedies.">
 <meta name="description" content="24 New York movies rebuilt as miniature film sets. Step in, look closer, then see where in the city it happened.">
 <meta name="theme-color" content="#22406b">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-touch.png">
+<meta name="apple-mobile-web-app-title" content="NYC sets">
 <meta property="og:title" content="New York is the set">
 <meta property="og:description" content="24 New York movies rebuilt as miniature film sets. Step in and look around.">
 <meta property="og:type" content="website">
@@ -18,10 +21,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7b916'/%3E%3Cpath d='M6 12h20v11H6z' fill='%2318222f'/%3E%3Cpath d='M6 9l20-3v3L6 12z' fill='%2318222f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/app.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/films.js">
+<link rel="modulepreload" href="js/stage.js">
+<link rel="modulepreload" href="js/kit.js">
+<link rel="modulepreload" href="js/city.js">
+<link rel="modulepreload" href="js/sound.js">
+<link rel="modulepreload" href="js/sets/index.js">
+<link rel="modulepreload" href="vendor/RoomEnvironment.js">
+<link rel="modulepreload" href="vendor/RoundedBoxGeometry.js">
 </head>
 <body data-view="home">
 <a class="skip" href="#wall">Skip to the movies</a>

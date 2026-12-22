@@ -1,7 +1,7 @@
 import {FILMS} from './films.js';
-import {SETS} from './sets/index.js';
+import {SETS,need} from './sets/index.js';
 import {makeStage} from './stage.js';
-import {CITY_SET,LEGS,along,street,trail,spot,TOP,flat,others} from './city.js';
+import {CITY_SET,LEGS,along,street,trail,spot,TOP,flat,others,survey} from './city.js';
 import {sound} from './sound.js';
 
 const $=s=>document.querySelector(s),by=id=>FILMS.find(f=>f.id==id),still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<=760;
@@ -28,11 +28,17 @@ const photo=(id,i=0)=>`img/${id}${i?'-'+i:innerWidth/innerHeight<.8?'':'-wide'}.
 const fonts=Promise.all(['800','600'].map(w=>document.fonts?.load(w+' 30px "Sofia Sans Extra Condensed"').catch(()=>{}))).then(()=>{});
 // raise the curtain on a set: the photograph shows first, the live set fades in behind it
 async function raise(set,id,me){
- sound.set(id);if(!st){cover.src=photo(id);cover.classList.add('on');curtain.classList.remove('on');return}
- if(id){cover.src=photo(id);await cover.decode?.().catch(()=>{});if(me!=turnNo)return;cover.classList.add('on')}
- curtain.classList.remove('on');
+ sound.set(id);const got=st&&need(id).catch(()=>null);cover.src=photo(id);const pic=await cover.decode().then(()=>true,()=>false);if(me!=turnNo)return;
+ cover.classList.toggle('on',pic);curtain.classList.remove('on');if(!st)return pic||away(me);
+ set=await got;if(me!=turnNo)return;if(!set)return away(me);
  await Promise.race([fonts,wait(1500)]);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,20)));if(me!=turnNo)return;
- st.load(set);st.size();fit(true);st.cut(0);st.play(tick);await new Promise(r=>requestAnimationFrame(r));cover.classList.remove('on')}
+ st.pause();st.load(set);await st.ready();if(me!=turnNo)return;st.size();fit(true);st.cut(0);st.play(tick);await new Promise(r=>requestAnimationFrame(r));cover.classList.remove('on');settle()}
+// no connection, and this one was never kept on the device
+function away(me){if(me!=turnNo)return;turnNo++;const far=!navigator.onLine,last=[...seen].reverse().map(by).find(f=>SETS[f.id]||f!=film);
+ if(view=='home'){$('#lead').textContent=(far?'You’re offline. ':'The set couldn’t load. ')+(last?'Sets you’ve visited still work.':'Come back when you’re connected.');$('#ask').hidden=true;$('#doors').replaceChildren(last?link('Open '+last.t,'#'+last.id):btn('Try again',()=>location.reload()));return}
+ line.hidden=true;spots.className='';mode='away';
+ board('',head(view=='map'||view=='ride'?'The map needs a connection':'This set needs a connection'),el('p',{class:'txt',text:(far?'You’re offline. ':'It couldn’t load just now. ')+(last?'Sets you’ve already visited still work.':'Try again when you’re connected.')}),el('div',{class:'act'},btn('Try again',()=>location.reload(),last?'alt':'go'),last&&link(last.t,'#'+last.id)));curtain.classList.remove('on')}
+addEventListener('online',()=>{if(mode=='away')location.reload()});
 // the set now standing on the stage, once its curtain is fully up
 let live='';
 async function lower(me){if(me!=turnNo)return false;live='';line.hidden=true;spots.className='';curtain.classList.add('on');if(!still)await wait(330);return me==turnNo}
@@ -48,9 +54,12 @@ let sized=0;new ResizeObserver(()=>{cancelAnimationFrame(sized);sized=requestAni
 
 /* ---------- every frame ---------- */
 let every=null;
-function tick(){
+let kids=[],calm=0;
+function tick(t,moved){
  every?.();if(st.set==CITY_SET&&CITY_SET.tall){low+=(lowTo-low)*.07;CITY_SET.tall.scale.y=low}
- if(mode=='set'&&film&&!step){const S=SETS[film.id],set=[];[...spots.children].forEach((b,i)=>{let[x,y,ok]=st.where(S.shots[i+1].at);
+ // dots and pins only need placing when the camera or the list of them has changed
+ const k=[pins.firstChild,pins.lastChild,spots.firstChild,mode,step,picked];if(moved===false&&++calm%15&&k.every((x,i)=>x==kids[i]))return;kids=k;
+ if(mode=='set'&&film&&!step&&SETS[film.id]==st.set){const S=st.set,set=[];[...spots.children].forEach((b,i)=>{let[x,y,ok]=st.where(S.shots[i+1].at);
   // dots that would touch step aside
   for(const[u,v]of set){const d=Math.hypot(x-u,y-v);if(d<40){const a=d>4?Math.atan2(y-v,x-u):1;x=u+Math.cos(a)*40;y=v+Math.sin(a)*40}}set.push([x,y]);b.style.transform=`translate(${x}px,${y}px)`;const r=panel.getBoundingClientRect(),hid=!ok||x<14||y<74||x>innerWidth-14||(small()?y>r.top-10:x<r.right+6&&y>r.top-10);b.style.visibility=hid?'hidden':''})}
  if(pins.childElementCount)place()}
@@ -73,7 +82,7 @@ function wall(){
  $('#chips').hidden=!!q;$('#more').hidden=!hits.length;$('#hits').replaceChildren(...hits.slice(0,12).map(([c,i])=>el('li',{},el('a',{href:'#map--p'+i},el('b',{text:c.t}),el('small',{text:c.y+', '+c.p})))));$('#rest').textContent=hits.length>12?`And ${hits.length-12} more. Add a word to narrow it down.`:'';
  $('#chips').replaceChildren(...['All','Manhattan','Brooklyn','Queens','The Bronx','Staten Island'].map(b=>{const L=FILMS.filter(f=>b=='All'||f.b==b),w=L.filter(f=>wrapped(f.id)).length;return el('button',{type:'button','data-b':b,'aria-pressed':String(b==boro),'aria-label':w?`${b}, ${w} of ${L.length} wrapped`:null,onclick(){boro=b;wall();[...$('#chips').children].find(e=>e.dataset.b==b)?.focus()}},b,w>0&&el('small',{text:`${w}/${L.length}`}))}));
  $('#posters').replaceChildren(...sets.map((f,i)=>el('li',{},el('a',{href:'#'+f.id},el('span',{class:'pic'},el('img',{src:`img/${f.id}.webp`,alt:'',width:560,height:840,loading:i>5?'lazy':null,decoding:'async'}),wrapped(f.id)&&el('i',{class:'stamp',text:'Wrapped'})),el('b',{text:f.t}),el('small',{text:f.y+(wrapped(f.id)||!seen.includes(f.id)?'':parts(f.id).length?`, ${parts(f.id).length} of 4 parts seen`:', visited')})))))}
-$('#q').oninput=e=>{query=e.target.value;wall()};$('#find').onsubmit=e=>{e.preventDefault();$('#q').blur()};
+$('#q').onfocus=()=>ground().then(ok=>ok&&query&&wall());$('#q').oninput=e=>{query=e.target.value;wall()};$('#find').onsubmit=e=>{e.preventDefault();$('#q').blur()};
 // the board out front: a question for a newcomer, the unfinished set for someone who left one, otherwise today's set
 function front(){
  const n=wraps(),open=[...seen].reverse().find(x=>!wrapped(x)),day=dayNo(),ask=$('#ask'),say=t=>$('#lead').textContent=t,doors=(...k)=>$('#doors').replaceChildren(...k);ask.hidden=true;
@@ -133,13 +142,13 @@ const over=(ll,w=15)=>{const[x,z]=spot(ll);return{at:[x,TOP,z],w,h:w*.8,pw:w*.62
 const ALL=CITY_SET.shots[0];
 // from inside a set the camera cranes up; the cut to the city hides in the move
 async function crane(me){if(st&&st.set&&st.set!=CITY_SET&&!still&&mode=='set'){const s=st.shot;spots.className='';line.hidden=true;st.go({at:s.at,w:s.w*2.6,h:s.h*2.6,yaw:(s.yaw||0),pitch:66},1300);await wait(620)}return lower(me)}
-async function toCity(me,start){
+async function toCity(me,start){if(!await ground(me))return false;
  if(st?.set!=CITY_SET||mode=='home'){if(!await crane(me))return false;clearPins();spots.replaceChildren();
   if(!st){curtain.classList.remove('on');cover.classList.remove('on')}else{cover.classList.remove('on');await new Promise(r=>setTimeout(r,20));if(me!=turnNo)return false;st.load(CITY_SET);sound.set('city');st.size();st.cut(start||ALL);st.play(tick);curtain.classList.remove('on')}}
  return me==turnNo}
 function makePins(){pinList=FILMS.map(f=>{const e=el('button',{class:'pin',type:'button','aria-label':`${f.t}, ${f.p}`,onclick:()=>{location.hash='map--'+f.id}},el('img',{src:`img/${f.id}-1.webp`,alt:'',width:46,height:46,decoding:'async'}),el('b',{text:f.t}));return{e,f,ll:f.ll,img:1}});pins.replaceChildren(...pinList.map(p=>p.e))}
 function place(){const taken=[];const L=[...pinList].sort((a,b)=>(b.f==picked)-(a.f==picked));for(const p of L){const[x,z]=p.at||spot(p.ll),[u,v,ok]=st.where([x,TOP+.1,z]);const out=!ok||u<-40||v<-40||u>innerWidth+40||v>innerHeight+60;p.e.style.display=out?'none':'';if(out)continue;if(p.img){const c=taken.some(q=>Math.abs(q[0]-u)<50&&Math.abs(q[1]-v)<54)&&p.f!=picked;p.e.classList.toggle('small',c);if(!c)taken.push([u,v])}p.e.style.transform=`translate(${u}px,${v}px)`}}
-async function openMap(id,me){
+async function openMap(id,me){if(!await ground(me))return;
  const f=id&&by(id),c=/^p\d+$/.test(id||'')&&POSTS[id.slice(1)],fresh=st?.set!=CITY_SET||mode!='map';
  const from=f&&mode=='set'?over(f.ll,3.4):null;if(!st){flatMap(f);if(c)showPost(c);return}
  if(fresh)panel.hidden=true;if(!await toCity(me,from))return;mode='map';step=0;every=null;trail(null);flatten(false);CITY_SET.posts.visible=true;unpost();CITY_SET.cab.visible=false;document.title=(f?f.t+' on the map':'Map')+', New York is the set';canvas.setAttribute('aria-label','A model of New York City');
@@ -148,7 +157,8 @@ async function openMap(id,me){
  else if(f){mapCard(f);if(from)st.cut(from);st.go(over(f.ll),from?2400:1500);if(!fresh)focus()}
  else{board('',head('Every set, where it belongs'),el('p',{class:'txt',text:'Drag to move, pinch or scroll to get closer. Pins are sets you can visit. Red posts are other places movies were filmed.'}),el('div',{class:'act'},btn('Surprise me',()=>{const l=FILMS.filter(x=>!seen.includes(x.id)),p=l.length?l:FILMS;location.hash='map--'+p[Math.random()*p.length|0].id})));st.go(ALL,1500)}}
 // the red posts: places from the city's own film list 
-const POSTS=others(new Set());let post=null;
+const POSTS=[];let post=null;
+const ground=me=>survey().then(()=>{if(!POSTS.length)POSTS.push(...others(new Set()));return me==null||me==turnNo},()=>{if(me!=null)away(me);return false});
 function unpost(){if(!post)return;post.e.remove();pinList=pinList.filter(p=>p!=post);post=null}
 function tapPost(x,y){let best=null,d=28;for(const c of POSTS){const[u,v,ok]=st.where([c.at[0],TOP+.5,c.at[1]]),q=Math.hypot(u-x,v-y);if(ok&&q<d){d=q;best=c}}if(best)showPost(best)}
 function showPost(best){unpost();picked=null;pinList.forEach(p=>p.e.classList.remove('on'));const here=POSTS.filter(c=>c!=best&&Math.hypot(c.at[0]-best.at[0],c.at[1]-best.at[1])<.12);if(st){post={e:el('span',{class:'flag',text:best.t}),at:best.at,f:null};pins.append(post.e);pinList.push(post)}
@@ -234,5 +244,14 @@ function route(){const h=decodeURIComponent(location.hash.slice(1)),[a,b]=h.spli
  if(view=='home'){home(me);scrollTo(0,was?homeAt:0)}else{if(was=='home'&&mode=='home')mode='';scrollTo(0,0);if(view=='set')openSet(a,Math.max(0,Math.min(4,parseInt(b)||0)),me);else if(view=='map')openMap(b,me);else if(view=='guess')guess(me);else ride(me)}}
 addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{sound.hush(document.hidden);if(!st?.set)return;document.hidden?st.pause():st.play(tick)});
+/* ---------- once the first set is up: fetch the map quietly, and keep what is here for a trip underground ---------- */
+let settled=false;
+function settle(){if(settled)return;settled=true;const later=self.requestIdleCallback||(f=>setTimeout(f,600));setTimeout(()=>later(()=>{if(!navigator.connection?.saveData)ground();keep()}),900)}
+async function keep(){const local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);if(!('serviceWorker'in navigator)||local&&!new URLSearchParams(location.search).has('worker'))return;
+ try{await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});const r=await navigator.serviceWorker.ready;
+  // the first visit starts before the worker does, so tell it what has been fetched already
+  const send=()=>r.active.postMessage({keep:performance.getEntriesByType('resource').map(e=>e.name)});send();addEventListener('pagehide',send)}catch{}}
+addEventListener('beforeinstallprompt',e=>e.preventDefault());
+if(!st)addEventListener('load',settle);
 window.APP={get st(){return st},get mode(){return mode},get step(){return step}};
 route();

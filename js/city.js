@@ -1,5 +1,8 @@
 // The model city: New York on a tabletop, about 480 metres to a unit, built from the city's own map data.
-import {LAND,PARK,ROADS,FINE,ROUTES,CITY} from './geo.js';
+// The map data is big, so it is fetched after the first set is up. Ask survey() before building the city or using LEGS or others().
+let LAND,PARK,ROADS,FINE,CITY=[],asked=null;
+export const LEGS=[];
+export const survey=()=>asked??=import('./geo.js').then(g=>{({LAND,PARK,ROADS,FINE,CITY}=g);LEGS.push(...legs(g.ROUTES))},e=>{asked=null;throw e});
 export const flat=([a,b])=>[(a+74.26)*Math.cos(40.7*Math.PI/180)*2300,(40.92-b)*2300];
 export const put=([x,y])=>[(x-520)/10,(y-430)/10];
 export const spot=ll=>put(flat(ll));
@@ -40,7 +43,7 @@ export const CITY_SET={keep:1,near:1,far:420,sky:['#1b3759','#2f5a86'],fog:['#22
  shots:[{at:[-1,0,3],w:62,h:64,yaw:0,pitch:56,pw:36,ph:62,pat:[-1.5,0,5.5]}]};
 
 // the four legs of the ride, in tabletop units, with running length
-export const LEGS=ROUTES.map(r=>{const p=r.line.map(put),d=[0];for(let i=1;i<p.length;i++)d.push(d[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return{miles:r.miles,names:r.names,p,d,len:d.at(-1)}});
+const legs=R=>R.map(r=>{const p=r.line.map(put),d=[0];for(let i=1;i<p.length;i++)d.push(d[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return{miles:r.miles,names:r.names,p,d,len:d.at(-1)}});
 export function along(L,u){const t=Math.max(0,Math.min(1,u))*L.len;let i=1;while(i<L.d.length-1&&L.d[i]<t)i++;const f=(t-L.d[i-1])/((L.d[i]-L.d[i-1])||1),a=L.p[i-1],b=L.p[i];return{x:a[0]+(b[0]-a[0])*f,z:a[1]+(b[1]-a[1])*f,h:Math.atan2(b[0]-a[0],b[1]-a[1])}}
 export function street(L,u){let n=L.names[0][1];for(const[m,t]of L.names)if(m<=u*L.miles)n=t;return n}
 export function trail(leg){const S=CITY_SET,T=S.T;if(S.trail){S.trail.removeFromParent();S.trail.geometry.dispose();S.trail=null}if(leg==null)return;const p=LEGS[leg].p,q=new T.CurvePath();for(let i=1;i<p.length;i++)q.add(new T.LineCurve3(new T.Vector3(p[i-1][0],TOP+.12,p[i-1][1]),new T.Vector3(p[i][0],TOP+.12,p[i][1])));S.trail=new T.Mesh(new T.TubeGeometry(q,p.length*3,.1,6),new T.MeshStandardMaterial({color:'#f7b916',emissive:'#f7b916',emissiveIntensity:.35}));S.root.add(S.trail)}
