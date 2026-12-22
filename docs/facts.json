@@ -1018,5 +1018,47 @@
    "Only the outside is here. The kiss was shot on the Warner Bros. lot. Some guides list other streets (Fuller Place in Brooklyn, Sunnyside); two location guides and two local newspaper reports agree on 69th Road.",
    "Take count and glue come from DVD commentaries quoted by the press; Snopes had not confirmed them independently."
   ]
+ },
+ "uncut-gems": {
+  "why": {
+   "text": "They searched 47th Street for a real shop. The trouble was the elevator: on Fridays and Saturdays it runs by itself for the Sabbath and stops at every floor. So they built the shop on a stage.",
+   "src": "https://www.dga.org/craft/dgaq/issues/2002-spring-2020/gen-next-josh-benny-safdie",
+   "conf": "high"
+  },
+  "story": {
+   "text": "The film took about ten years to get made. It took Josh Safdie a couple of those years to win the jewelers' trust, before they let him photograph their shops.",
+   "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city",
+   "conf": "high"
+  },
+  "details": [
+   {
+    "title": "The black opal",
+    "text": "No single stone that size was affordable. The designers packed chunks of real opal together, worth perhaps $20,000 to $30,000.",
+    "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city",
+    "conf": "high"
+   },
+   {
+    "title": "The jeweled Furbies",
+    "text": "Howard sells Furbies on gold chains, eyes and all. The sparkle on the real props isn't diamond. It's cubic zirconia.",
+    "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city",
+    "conf": "high"
+   },
+   {
+    "title": "The buzzer door",
+    "text": "Real shops here buzz you in too. The set was built with one way in, and every actor had to come through it.",
+    "src": "https://www.dga.org/craft/dgaq/issues/2002-spring-2020/gen-next-josh-benny-safdie",
+    "conf": "high"
+   }
+  ],
+  "now": {
+   "text": "The block between Fifth and Sixth Avenues still trades in diamonds. The street-level counters are open to anyone. The bigger deals happen upstairs.",
+   "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city",
+   "conf": "medium"
+  },
+  "corrections": [
+   "Set on 47th Street and filmed in and around it, but Howard's shop is a set, built at Gold Coast Studios on Long Island (Kodak's interview with the cinematographer).",
+   "That real shops buzz visitors in comes from The Ringer; the single door on the set comes from the directors in DGA Quarterly.",
+   "'Still trades' rests on 2019 reporting. Not checked in person."
+  ]
  }
 }

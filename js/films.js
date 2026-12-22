@@ -1271,6 +1271,58 @@ export const FILMS=[
   ]
  },
  {
+  "id": "uncut-gems",
+  "t": "Uncut Gems",
+  "y": 2019,
+  "d": "Josh Safdie, Benny Safdie",
+  "c": [
+   "Adam Sandler",
+   "Julia Fox",
+   "LaKeith Stanfield",
+   "Kevin Garnett"
+  ],
+  "q": "This is how I win.",
+  "by": "Howard Ratner",
+  "p": "The Diamond District",
+  "a": "W. 47th St between Fifth and Sixth Aves, Manhattan",
+  "ll": [
+   -73.98041,
+   40.75719
+  ],
+  "k": "Set here",
+  "line": "The street is real. Howard’s shop was built on a stage on Long Island.",
+  "b": "Manhattan",
+  "why": {
+   "text": "They searched 47th Street for a real shop. The trouble was the elevator: on Fridays and Saturdays it runs by itself for the Sabbath and stops at every floor. So they built the shop on a stage.",
+   "src": "https://www.dga.org/craft/dgaq/issues/2002-spring-2020/gen-next-josh-benny-safdie"
+  },
+  "story": {
+   "text": "The film took about ten years to get made. It took Josh Safdie a couple of those years to win the jewelers’ trust, before they let him photograph their shops.",
+   "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city"
+  },
+  "now": {
+   "text": "The block between Fifth and Sixth Avenues still trades in diamonds. The street-level counters are open to anyone. The bigger deals happen upstairs.",
+   "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city"
+  },
+  "details": [
+   {
+    "title": "The black opal",
+    "text": "No single stone that size was affordable. The designers packed chunks of real opal together, worth perhaps $20,000 to $30,000.",
+    "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city"
+   },
+   {
+    "title": "The jeweled Furbies",
+    "text": "Howard sells Furbies on gold chains, eyes and all. The sparkle on the real props isn’t diamond. It’s cubic zirconia.",
+    "src": "https://www.theringer.com/movies/2019/12/12/21011249/uncut-gems-diamond-district-setting-new-york-city"
+   },
+   {
+    "title": "The buzzer door",
+    "text": "Real shops here buzz you in too. The set was built with one way in, and every actor had to come through it.",
+    "src": "https://www.dga.org/craft/dgaq/issues/2002-spring-2020/gen-next-josh-benny-safdie"
+   }
+  ]
+ },
+ {
   "id": "in-the-heights",
   "t": "In the Heights",
   "y": 2021,
