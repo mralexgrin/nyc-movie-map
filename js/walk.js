@@ -40,11 +40,11 @@ export function makeWalk({el,btn,link,head,board,focus,save,FILMS,POSTS,stage,ma
  // the red posts come with the map data. Until then, saved ones are kept as they are
  let mapped=false;const posts=()=>{if(mapped||!POSTS.length)return;mapped=true;POSTS.forEach((c,i)=>add(postKey(c),{t:c.t,p:c.p,ll:[(c.at[0]*10+520)/2300/Math.cos(40.7*Math.PI/180)-74.26,40.92-(c.at[1]*10+430)/2300],...(/Staten Island Ferry/.test(c.p)&&FERRY),href:'#map--p'+i}))};
  const stop=k=>{const s=all.get(k);if(s)s.area??=land(s.ll);return s};
- let keys=[],gone=null;
+ let keys=[],gone=null,full=false; // full: the device has no room, so the walk lasts for this visit
  // another tab may have changed it, so look again each time
  const known=k=>all.has(k)||!mapped&&typeof k=='string'&&k.startsWith('p:');
- const read=()=>{posts();let raw;try{raw=localStorage.getItem(KEY)}catch{return keys}if(raw==null)return keys=[];try{const l=JSON.parse(raw);keys=Array.isArray(l)?[...new Set(l)].filter(known):[]}catch{keys=[]}return keys};
- const has=k=>read().includes(k),put=l=>{keys=l;save(KEY,l)},toggle=k=>put(has(k)?keys.filter(x=>x!=k):[...keys,k]);
+ const read=()=>{posts();if(full)return keys;let raw;try{raw=localStorage.getItem(KEY)}catch{return keys}if(raw==null)return keys=[];try{const l=JSON.parse(raw);keys=Array.isArray(l)?[...new Set(l)].filter(known):[]}catch{keys=[]}return keys};
+ const has=k=>read().includes(k),put=l=>{keys=l;full=!save(KEY,l)},toggle=k=>put(has(k)?keys.filter(x=>x!=k):[...keys,k]);
  const name=()=>{const n=read().length;return n?`My walk (${n})`:'My walk'};
  // the control on every place: add, or see that it is in and take it out again
  function saver(key){const row=el('div',{class:'keep'}),draw=()=>{const on=has(key);row.replaceChildren(el('button',{type:'button',class:on?'in':'','aria-label':on?'In my walk. Take it out':null,onclick(){toggle(key);draw();row.querySelector('button').focus({preventScroll:true})}},on?'In my walk':'Add to my walk'),...(on?[el('a',{href:'#walk',text:'See my walk'})]:[]))};draw();return row}
