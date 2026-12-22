@@ -17,6 +17,7 @@ Plain HTML, CSS and JavaScript. No build step.
 | `js/city.js` | The model city and the cab route |
 | `js/app.js` | Screens |
 | `js/sets/index.js` | Which file holds which film. A new set file is one line |
+| `js/walk.js` | My walk: saved places, walking order and Google Maps links |
 | `sw.js` | Keeps the app working offline. Off on localhost unless the address has `?worker` |
 | `tools/offline.mjs` | Finds every file by itself and marks its version in `sw.js` |
 | `tools/icons.mjs` | Makes the home-screen icons from the app's cab |

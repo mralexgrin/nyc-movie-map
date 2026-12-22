@@ -1,6 +1,6 @@
 // The model city: New York on a tabletop, about 480 metres to a unit, built from the city's own map data.
 // The map data is big, so it is fetched after the first set is up. Ask survey() before building the city or using LEGS or others().
-let LAND,PARK,ROADS,FINE,CITY=[],asked=null;
+export let LAND;let PARK,ROADS,FINE,CITY=[],asked=null;
 export const LEGS=[];
 export const survey=()=>asked??=import('./geo.js').then(g=>{({LAND,PARK,ROADS,FINE,CITY}=g);LEGS.push(...legs(g.ROUTES))},e=>{asked=null;throw e});
 export const flat=([a,b])=>[(a+74.26)*Math.cos(40.7*Math.PI/180)*2300,(40.92-b)*2300];
