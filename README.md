@@ -2,6 +2,8 @@
 
 24 New York movies rebuilt as miniature 3D film sets. Step in, look closer, then see where in the city it happened.
 
+**Live:** https://mralexgrin.github.io/nyc-movie-map/
+
     node serve.mjs   # http://localhost:4220
 
 Plain HTML, CSS and JavaScript. No build step.
