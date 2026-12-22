@@ -81,11 +81,12 @@ let boro='All',query='';
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f’'.,]/g,'').toLowerCase(),has=(q,...s)=>{const t=plain(s.join(' '));return plain(q).split(/\s+/).every(w=>t.includes(w))};
 function wall(){
  const n=wraps(),q=query.trim(),sets=FILMS.filter(f=>q?has(q,f.t,f.y,f.p,f.a,f.b,f.d,f.c.join(' ')):boro=='All'||f.b==boro),hits=q?POSTS.map((c,i)=>[c,i]).filter(([c])=>has(q,c.t,c.y,c.p,c.d)):[];
- $('#seen').textContent=q?(sets.length||hits.length?`${sets.length} ${sets.length==1?'set':'sets'}, ${hits.length} other ${hits.length==1?'place':'places'}`:'Nothing by that name. Try a street or a director.'):n==FILMS.length?'You’ve wrapped every set.':n?`${n} of ${FILMS.length} sets wrapped`:`${FILMS.length} sets to explore`;
+ $('#seen').textContent=q?(sets.length||hits.length?`${sets.length} ${sets.length==1?'set':'sets'}, ${hits.length} other ${hits.length==1?'place':'places'}`:asked?'Nothing by that name. Try a street or a director.':'Looking…'):n==FILMS.length?'You’ve wrapped every set.':n?`${n} of ${FILMS.length} sets wrapped`:`${FILMS.length} sets to explore`;
  $('#chips').hidden=!!q;$('#more').hidden=!hits.length;$('#hits').replaceChildren(...hits.slice(0,12).map(([c,i])=>el('li',{},el('a',{href:'#map--p'+i},el('b',{text:c.t}),el('small',{text:c.y+', '+c.p})))));$('#rest').textContent=hits.length>12?`And ${hits.length-12} more. Add a word to narrow it down.`:'';
  $('#chips').replaceChildren(...['All','Manhattan','Brooklyn','Queens','The Bronx','Staten Island'].map(b=>{const L=FILMS.filter(f=>b=='All'||f.b==b),w=L.filter(f=>wrapped(f.id)).length;return el('button',{type:'button','data-b':b,'aria-pressed':String(b==boro),'aria-label':w?`${b}, ${w} of ${L.length} wrapped`:null,onclick(){boro=b;wall();[...$('#chips').children].find(e=>e.dataset.b==b)?.focus()}},b,w>0&&el('small',{text:`${w}/${L.length}`}))}));
  $('#posters').replaceChildren(...sets.map((f,i)=>el('li',{},el('a',{href:'#'+f.id},el('span',{class:'pic'},el('img',{src:`img/${f.id}.webp`,alt:'',width:560,height:840,loading:i>5?'lazy':null,decoding:'async'}),wrapped(f.id)&&el('i',{class:'stamp',text:'Wrapped'})),el('b',{text:f.t}),el('small',{text:f.y+(wrapped(f.id)||!seen.includes(f.id)?'':parts(f.id).length?`, ${parts(f.id).length} of 4 parts seen`:', visited')})))))}
-$('#q').onfocus=()=>ground().then(ok=>ok&&query&&wall());$('#q').oninput=e=>{query=e.target.value;wall()};$('#find').onsubmit=e=>{e.preventDefault();$('#q').blur()};
+// the other places come with the map data, fetched as soon as someone starts a search
+let asked=false;const places=()=>{if(!asked)ground().then(()=>{asked=true;if(query)wall()})};$('#q').onfocus=places;$('#q').oninput=e=>{query=e.target.value;places();wall()};$('#find').onsubmit=e=>{e.preventDefault();$('#q').blur()};
 // the board out front: a question for a newcomer, the unfinished set for someone who left one, otherwise today's set
 function front(){
  const n=wraps(),open=[...seen].reverse().find(x=>!wrapped(x)),day=dayNo(),ask=$('#ask'),say=t=>$('#lead').textContent=t,doors=(...k)=>$('#doors').replaceChildren(...k);ask.hidden=true;
@@ -110,7 +111,7 @@ async function openSet(id,at,me){
   if(!await lower(me))return;clearPins();
   spots.replaceChildren(...f.details.map((d,i)=>el('button',{class:'spot',type:'button','aria-label':'Look closer: '+d.title,onclick:()=>goto(i+1)},el('span',{text:d.title}))));
   line.textContent='“'+f.q+'”';line.hidden=!!at;document.title=f.t+', New York is the set';canvas.setAttribute('aria-label',`The set of ${f.t}: ${f.p}`);
-  talk(at||0);await raise(S,id,me);if(me!=turnNo)return;live=id;visit(id)}
+  talk(at||0);need(id).then(()=>visit(id),()=>{});await raise(S,id,me);if(me!=turnNo)return;live=id}
  shootStep(at||0,same)}
 const goto=i=>{location.hash=film.id+(i?'--'+i:'')};
 const where=f=>f.p+', '+(f.p.includes(f.b)?f.a:f.b);
