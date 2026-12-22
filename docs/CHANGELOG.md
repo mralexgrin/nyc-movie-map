@@ -8,3 +8,5 @@
 - **Guess where.** Five rounds, answered on the map, with how many miles off you were.
 - **The ride.** One cab, four romantic comedies, 14.8 miles of real streets.
 - **Works everywhere.** Phone, desktop, keyboard, reduced motion, and photographs of the sets where 3D isn't available.
+- **Sound.** Every set has its own, made in the browser. Off until you turn it on.
+- **217 more places.** Red posts on the map mark other film locations from the city's own list.

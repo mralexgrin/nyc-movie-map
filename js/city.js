@@ -1,9 +1,10 @@
 // The model city: New York on a tabletop, about 480 metres to a unit, built from the city's own map data.
-import {LAND,PARK,ROADS,FINE,ROUTES} from './geo.js';
+import {LAND,PARK,ROADS,FINE,ROUTES,CITY} from './geo.js';
 export const flat=([a,b])=>[(a+74.26)*Math.cos(40.7*Math.PI/180)*2300,(40.92-b)*2300];
 export const put=([x,y])=>[(x-520)/10,(y-430)/10];
 export const spot=ll=>put(flat(ll));
 export const TOP=.34;
+export const others=mine=>CITY.filter(c=>!mine.has(c[0].toLowerCase())).map(([t,y,d,p,a,b])=>({t,y,d,p,at:put([a,b])}));
 const lines=d=>d.split('M').slice(1).map(t=>t.replace('Z','').split('L').map(q=>put(q.split(' ').map(Number))));
 
 export const CITY_SET={keep:1,near:1,far:420,sky:['#1b3759','#2f5a86'],fog:['#22406b',120,300],hemi:['#cfe2f4','#3a4f66',1.25],key:['#ffd9a0',2.5,[-34,34,26]],span:52,env:.3,
@@ -32,6 +33,8 @@ export const CITY_SET={keep:1,near:1,far:420,sky:['#1b3759','#2f5a86'],fog:['#22
   k.group(...(([x,z])=>[x,.06,z])(spot([-74.03575,40.67633])),()=>{k.box(.34,.14,1.0,'#e8752a',0,0,0,{r:.05});k.box(.26,.13,.7,'#f08a3a',0,.14,0);k.box(.2,.1,.12,w,0,.27,.2)},{ry:.5});
   // the cab and its route, used by the ride
   const cab=k.group(0,TOP+.1,0,()=>k.cab(0,0,{ry:0}),{live:1,s:.24});cab.visible=false;CITY_SET.cab=cab;
+  // the city's own list of film locations, as small red posts
+  const posts=k.group(0,0,0,()=>{for(const[, , , ,a,b]of CITY){const[x,z]=put([a,b]);k.cyl(.035,.035,.5,'#c9202f',x,TOP,z,{n:6,cast:false});k.ball(.12,'#c9202f',x,TOP+.55,z,{n:10,cast:false})}},{live:1});CITY_SET.posts=posts;
   CITY_SET.trail=null;CITY_SET.root=k.at;CITY_SET.T=T;
  },
  shots:[{at:[-1,0,3],w:62,h:64,yaw:0,pitch:56,pw:36,ph:62,pat:[-1.5,0,5.5]}]};

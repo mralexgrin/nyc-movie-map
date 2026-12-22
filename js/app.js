@@ -1,7 +1,8 @@
 import {FILMS} from './films.js';
 import {SETS} from './sets/index.js';
 import {makeStage} from './stage.js';
-import {CITY_SET,LEGS,along,street,trail,spot,TOP,flat} from './city.js';
+import {CITY_SET,LEGS,along,street,trail,spot,TOP,flat,others} from './city.js';
+import {sound} from './sound.js';
 
 const $=s=>document.querySelector(s),by=id=>FILMS.find(f=>f.id==id),still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<=760;
 const el=(t,a={},...kids)=>{const e=document.createElement(t);for(const k in a){const v=a[k];if(v==null||v===false)continue;if(k.startsWith('on'))e[k]=v;else if(k=='class')e.className=v;else if(k=='text')e.textContent=v;else e.setAttribute(k,v===true?'':v)}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e};
@@ -14,12 +15,13 @@ const visit=id=>{if(seen.includes(id))return;seen.push(id);try{localStorage.setI
 
 /* ---------- stage: 3D when the device can, photographs of the same sets when it can't ---------- */
 let st=null;try{if(new URLSearchParams(location.search).has('photos'))throw 0;st=makeStage(canvas,{still})}catch{document.body.classList.add('photos')}
+$('#snd').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String(sound.toggle()));
 let turnNo=0,view='',film=null,step=0,mode='',city=null;
 const photo=(id,i=0)=>`img/${id}${i?'-'+i:innerWidth/innerHeight<.8?'':'-wide'}.webp`;
 const fonts=Promise.all(['800','600'].map(w=>document.fonts?.load(w+' 30px "Sofia Sans Extra Condensed"').catch(()=>{}))).then(()=>{});
 // raise the curtain on a set: the photograph shows first, the live set fades in behind it
 async function raise(set,id,me){
- if(!st){cover.src=photo(id);cover.classList.add('on');curtain.classList.remove('on');return}
+ sound.set(id);if(!st){cover.src=photo(id);cover.classList.add('on');curtain.classList.remove('on');return}
  if(id){cover.src=photo(id);await cover.decode?.().catch(()=>{});if(me!=turnNo)return;cover.classList.add('on')}
  curtain.classList.remove('on');
  await Promise.race([fonts,wait(1500)]);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,20)));if(me!=turnNo)return;
@@ -106,17 +108,23 @@ const ALL=CITY_SET.shots[0];
 async function crane(me){if(st&&st.set&&st.set!=CITY_SET&&!still&&mode=='set'){const s=st.shot;spots.className='';line.hidden=true;st.go({at:s.at,w:s.w*2.6,h:s.h*2.6,yaw:(s.yaw||0),pitch:66},1300);await wait(620)}return lower(me)}
 async function toCity(me,start){
  if(st?.set!=CITY_SET||mode=='home'){if(!await crane(me))return false;clearPins();spots.replaceChildren();
-  if(!st){curtain.classList.remove('on');cover.classList.remove('on')}else{cover.classList.remove('on');await new Promise(r=>setTimeout(r,20));if(me!=turnNo)return false;st.load(CITY_SET);st.size();st.cut(start||ALL);st.play(tick);curtain.classList.remove('on')}}
+  if(!st){curtain.classList.remove('on');cover.classList.remove('on')}else{cover.classList.remove('on');await new Promise(r=>setTimeout(r,20));if(me!=turnNo)return false;st.load(CITY_SET);sound.set('city');st.size();st.cut(start||ALL);st.play(tick);curtain.classList.remove('on')}}
  return me==turnNo}
 function makePins(){pinList=FILMS.map(f=>{const e=el('button',{class:'pin',type:'button','aria-label':`${f.t}, ${f.p}`,onclick:()=>{location.hash='map--'+f.id}},el('img',{src:`img/${f.id}-1.webp`,alt:'',width:46,height:46,decoding:'async'}),el('b',{text:f.t}));return{e,f,ll:f.ll,img:1}});pins.replaceChildren(...pinList.map(p=>p.e))}
-function place(){const taken=[];const L=[...pinList].sort((a,b)=>(b.f==picked)-(a.f==picked));for(const p of L){const[x,z]=spot(p.ll),[u,v,ok]=st.where([x,TOP+.1,z]);const out=!ok||u<-40||v<-40||u>innerWidth+40||v>innerHeight+60;p.e.style.display=out?'none':'';if(out)continue;if(p.img){const c=taken.some(q=>Math.abs(q[0]-u)<50&&Math.abs(q[1]-v)<54)&&p.f!=picked;p.e.classList.toggle('small',c);if(!c)taken.push([u,v])}p.e.style.transform=`translate(${u}px,${v}px)`}}
+function place(){const taken=[];const L=[...pinList].sort((a,b)=>(b.f==picked)-(a.f==picked));for(const p of L){const[x,z]=p.at||spot(p.ll),[u,v,ok]=st.where([x,TOP+.1,z]);const out=!ok||u<-40||v<-40||u>innerWidth+40||v>innerHeight+60;p.e.style.display=out?'none':'';if(out)continue;if(p.img){const c=taken.some(q=>Math.abs(q[0]-u)<50&&Math.abs(q[1]-v)<54)&&p.f!=picked;p.e.classList.toggle('small',c);if(!c)taken.push([u,v])}p.e.style.transform=`translate(${u}px,${v}px)`}}
 async function openMap(id,me){
  const f=id&&by(id),fresh=st?.set!=CITY_SET||mode!='map';
  const from=f&&mode=='set'?over(f.ll,3.4):null;if(!st)return flatMap(f);
- if(fresh)panel.hidden=true;if(!await toCity(me,from))return;mode='map';step=0;every=null;trail(null);flatten(false);CITY_SET.cab.visible=false;document.title=(f?f.t+' on the map':'Map')+', New York is the set';canvas.setAttribute('aria-label','A model of New York City');
+ if(fresh)panel.hidden=true;if(!await toCity(me,from))return;mode='map';step=0;every=null;trail(null);flatten(false);CITY_SET.posts.visible=true;unpost();CITY_SET.cab.visible=false;document.title=(f?f.t+' on the map':'Map')+', New York is the set';canvas.setAttribute('aria-label','A model of New York City');
  if(fresh)makePins();picked=f||null;pinList.forEach(p=>p.e.classList.toggle('on',p.f==picked));
  if(f){mapCard(f);if(from)st.cut(from);st.go(over(f.ll),from?2400:1500);if(!fresh)focus()}
- else{board('',head('Every set, where it belongs'),el('p',{class:'txt',text:'Drag to move, pinch or scroll to get closer. Pick a pin to see the place.'}),el('div',{class:'act'},btn('Surprise me',()=>{const l=FILMS.filter(x=>!seen.includes(x.id)),p=l.length?l:FILMS;location.hash='map--'+p[Math.random()*p.length|0].id})));st.go(ALL,1500)}}
+ else{board('',head('Every set, where it belongs'),el('p',{class:'txt',text:'Drag to move, pinch or scroll to get closer. Pins are sets you can visit. Red posts are other places movies were filmed.'}),el('div',{class:'act'},btn('Surprise me',()=>{const l=FILMS.filter(x=>!seen.includes(x.id)),p=l.length?l:FILMS;location.hash='map--'+p[Math.random()*p.length|0].id})));st.go(ALL,1500)}}
+// the red posts: places from the city's own film list 
+const POSTS=others(new Set());let post=null;
+function unpost(){if(!post)return;post.e.remove();pinList=pinList.filter(p=>p!=post);post=null}
+function tapPost(x,y){let best=null,d=28;for(const c of POSTS){const[u,v,ok]=st.where([c.at[0],TOP+.5,c.at[1]]),q=Math.hypot(u-x,v-y);if(ok&&q<d){d=q;best=c}}if(!best)return;
+ unpost();picked=null;pinList.forEach(p=>p.e.classList.remove('on'));const here=POSTS.filter(c=>c!=best&&Math.hypot(c.at[0]-best.at[0],c.at[1]-best.at[1])<.12);post={e:el('span',{class:'flag',text:best.t}),at:best.at,f:null};pins.append(post.e);pinList.push(post);
+ board('',head(best.t,best.y+', directed by '+best.d),el('p',{class:'txt',text:best.p}),here.length&&el('p',{class:'by',text:'Also filmed here: '+here.slice(0,4).map(c=>c.t).join(', ')+'.'}),el('div',{class:'act'},link('Find on a map','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(best.p+', New York'),'alt')));const a=panel.querySelector('.act a');a.target='_blank';a.rel='noopener'}
 function near(f){const l=FILMS.filter(x=>x!=f&&!seen.includes(x.id)),p=l.length?l:FILMS.filter(x=>x!=f);return p.map(x=>[miles(f.ll,x.ll),x]).sort((a,b)=>a[0]-b[0])[0]}
 function mapCard(f,alt){const p=alt?f.alt:f,been=seen.includes(f.id),[m,n]=near(f);
  board('',head(p.p,p.a),el('p',{class:'txt',text:`${f.t}, ${f.y}. ${p.k}.`}),
@@ -135,9 +143,9 @@ const marks=()=>el('div',{class:'score',role:'img','aria-label':`${game.marks.fi
 async function round(me=++turnNo){const id=game.list[game.marks.length],f=by(id);if(!await lower(me))return;mode='guess';film=null;step=0;every=null;clearPins();spots.replaceChildren();
  board('',marks(),head('Where in New York is this?'),el('div',{class:'opts'},shuffle(ASK[id]).map(t=>el('button',{type:'button',text:t,onclick:()=>answer(id,t)}))));canvas.setAttribute('aria-label','A film set. Guess which part of New York it belongs to.');
  await raise(SETS[id],id,me);if(me==turnNo&&game.marks.length)focus()}
-async function answer(id,t){const me=++turnNo,f=by(id),yes=ASK[id][0],ok=t==yes;game.marks.push(ok);const end=game.marks.length==game.list.length;
+async function answer(id,t){const me=++turnNo,f=by(id),yes=ASK[id][0],ok=t==yes;game.marks.push(ok);sound.bell(ok);const end=game.marks.length==game.list.length;
  const m=miles(f.ll,HOOD[t]);board('',marks(),head(ok?'Yes, '+yes+'.':'It’s '+yes+'.'),el('p',{class:'txt',text:`${f.p}, from ${f.t}.`+(ok?'':` You were ${m.toFixed(1)} miles off.`)}),el('div',{class:'act'},link('Visit the set','#'+id,'alt'),btn(end?'See your score':'Next set',()=>end?score():round())));focus();
- if(!st)return;mode='set';if(!await toCity(me,over(f.ll,3.4)))return;mode='guess';trail(null);flatten(false);CITY_SET.cab.visible=false;const flag=(ll,s,c)=>({e:el('span',{class:'flag '+c,text:s}),ll,f:null});pinList=[flag(f.ll,ok?yes:f.t,'yes'),...(ok?[]:[flag(HOOD[t],'You said '+t,'')])];picked=null;pins.replaceChildren(...pinList.map(p=>p.e));
+ if(!st)return;mode='set';if(!await toCity(me,over(f.ll,3.4)))return;mode='guess';CITY_SET.posts.visible=false;trail(null);flatten(false);CITY_SET.cab.visible=false;const flag=(ll,s,c)=>({e:el('span',{class:'flag '+c,text:s}),ll,f:null});pinList=[flag(f.ll,ok?yes:f.t,'yes'),...(ok?[]:[flag(HOOD[t],'You said '+t,'')])];picked=null;pins.replaceChildren(...pinList.map(p=>p.e));
  const[a,b]=spot(f.ll),[c,d]=spot(HOOD[t]);if(ok)st.go(over(f.ll,16),2200);else{const w=Math.max(16,Math.abs(a-c)*1.7+7,Math.abs(b-d)*1.7+7);st.go({at:[(a+c)/2,TOP,(b+d)/2],w,h:w,pw:Math.abs(a-c)*1.6+9,ph:Math.abs(b-d)*1.35+9,yaw:0,pitch:54},2400)}}
 function score(){const n=game.marks.filter(x=>x).length;turnNo++;board('',marks(),head(n==5?'You know this town.':`${n} out of 5.`),el('p',{class:'txt',text:n==5?'Five for five. Nobody is giving you directions.':n>2?'A solid New Yorker. There are more sets to try.':'You’d make a great tourist. The next five are new.'}),el('div',{class:'act'},link('All movies','#movies','alt'),btn('Play again',()=>guess(++turnNo))));focus();clearPins();st?.set==CITY_SET&&st.go(ALL,2000)}
 
@@ -146,9 +154,9 @@ function score(){const n=game.marks.filter(x=>x).length;turnNo++;board('',marks(
 let low=1,lowTo=1;const flatten=on=>{lowTo=on?.16:1;if(still||!on&&mode!='map')low=lowTo};
 const STOPS=[['breakfast-at-tiffanys','Early morning. One coffee, one pastry, one address on Fifth.'],['moonstruck','Downtown and over the bridge. The moon is enormous tonight.'],['when-harry-met-sally','Back over the river. Somebody’s hungry.'],['youve-got-mail','All the way uptown, to finally meet.']];
 let trip=0,done=0;
-async function ride(me){document.title='The ride, New York is the set';trip=0;done=0;if(!st)return flatMap();panel.hidden=true;if(!await toCity(me))return;mode='ride';every=null;clearPins();trail(0);flatten(true);const c=CITY_SET.cab,p=along(LEGS[0],0);c.visible=true;c.position.set(p.x,TOP+.12,p.z);c.rotation.y=p.h-Math.PI/2;
+async function ride(me){document.title='The ride, New York is the set';trip=0;done=0;if(!st)return flatMap();panel.hidden=true;if(!await toCity(me))return;mode='ride';every=null;clearPins();trail(0);flatten(true);CITY_SET.posts.visible=false;const c=CITY_SET.cab,p=along(LEGS[0],0);c.visible=true;c.position.set(p.x,TOP+.12,p.z);c.rotation.y=p.h-Math.PI/2;
  board('',head('Rom-com New York','One cab, four movies, 14.8 miles'),el('ol',{class:'stops'},STOPS.map(([id])=>el('li',{},el('img',{src:`img/${id}-1.webp`,alt:'',width:56,height:42}),el('span',{},by(id).t,el('small',{text:by(id).p}))))),el('div',{class:'act'},btn('Get in',()=>drive(++turnNo))));st.go({at:[p.x,TOP,p.z],w:26,h:22,pw:16,ph:22,yaw:0,pitch:48},1600)}
-function drive(me){const L=LEGS[trip],id=STOPS[trip][0],f=by(id),base=done,c=CITY_SET.cab,T=(4.5+L.miles*1.15)*1000;mode='ride';trail(trip);c.visible=true;let t0=performance.now(),yaw=null,ended=false;const fare=el('output'),road=el('p',{class:'by'});
+function drive(me){const L=LEGS[trip],id=STOPS[trip][0],f=by(id),base=done,c=CITY_SET.cab,T=(4.5+L.miles*1.15)*1000;mode='ride';sound.set('cab');trail(trip);c.visible=true;let t0=performance.now(),yaw=null,ended=false;const fare=el('output'),road=el('p',{class:'by'});
  board('',el('div',{class:'meter'},fare,el('span',{text:`Stop ${trip+1} of 4`})),road,el('p',{class:'txt',text:STOPS[trip][1]}),el('div',{class:'act'},btn(`Skip to ${f.p}`,()=>finish(),'alt')));
  const finish=()=>{if(ended)return;ended=true;every=null;done=base+L.miles;arrive(++turnNo)};
  const go=()=>{if(me!=turnNo)return;const u=Math.min(1,(performance.now()-t0)/T),e=st.ease(u)*.55+u*.45,p=along(L,e),q=along(L,Math.min(1,e+.03));c.position.set(p.x,TOP+.12,p.z);const h=Math.atan2(q.x-p.x,q.z-p.z);let w=h-Math.PI/2;let dw=((w-c.rotation.y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;if(u<.97)c.rotation.y+=dw*.16;
@@ -156,7 +164,7 @@ function drive(me){const L=LEGS[trip],id=STOPS[trip][0],f=by(id),base=done,c=CIT
   const m=base+e*L.miles;const s='$'+(3+.7*Math.floor(m*5)).toFixed(2);if(fare.value!=s)fare.value=s;const r=street(L,e);if(road.textContent!=r)road.textContent=r;if(u>=1)finish()};
  if(still)return finish();every=go}
 async function arrive(me){const id=STOPS[trip][0],f=by(id),last=trip==3;if(!await lower(me))return;mode='stop';film=null;step=0;line.textContent='“'+f.q+'”';board('',head(f.t,where(f)),el('p',{class:'txt',text:f.details[0].text}),el('div',{class:'act'},link('Look around','#'+id,'alt'),btn(last?'Pay the driver':'Back in the cab',()=>last?pay():again())));await raise(SETS[id],id,me);if(me!=turnNo)return;line.hidden=false;visit(id);fit(true);focus()}
-async function again(){const me=++turnNo;trip++;if(!await lower(me))return;st.load(CITY_SET);st.size();const p=along(LEGS[trip],0);st.cut({at:[p.x,TOP,p.z],w:9,h:7.5,pw:5.6,ph:8,yaw:(p.h+Math.PI)*180/Math.PI,pitch:37});st.play(tick);curtain.classList.remove('on');drive(me)}
+async function again(){const me=++turnNo;trip++;if(!await lower(me))return;st.load(CITY_SET);sound.set('cab');st.size();const p=along(LEGS[trip],0);st.cut({at:[p.x,TOP,p.z],w:9,h:7.5,pw:5.6,ph:8,yaw:(p.h+Math.PI)*180/Math.PI,pitch:37});st.play(tick);curtain.classList.remove('on');drive(me)}
 function pay(){turnNo++;board('',head('$'+(3+.7*Math.floor(done*5)).toFixed(2)+', plus tip.',`${done.toFixed(1)} miles, four movies`),el('p',{class:'txt',text:'Four movies in one fare. There are twenty more sets to visit.'}),el('div',{class:'act'},link('All movies','#movies','alt'),link('Open the map','#map')));focus()}
 
 /* ---------- hands ---------- */
@@ -168,6 +176,7 @@ canvas.addEventListener('pointerdown',e=>{touch.set(e.pointerId,[e.clientX,e.cli
 canvas.addEventListener('pointermove',e=>{const p=touch.get(e.pointerId);if(!p||!st)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];touch.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
  if(touch.size==2){const[a,b]=[...touch.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap&&mapHands())zoomCity(gap/d);gap=d}
  if(mapHands())panCity(dx/touch.size,dy/touch.size);else if(mode!='ride'&&touch.size==1)st.turn(-dx*.0042,view=='home'?0:dy*.003,step?.6:.42)});
+canvas.addEventListener('pointerup',e=>{if(mode=='map'&&moved<8&&touch.size==1&&st)tapPost(e.clientX,e.clientY)});
 for(const n of['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(n,e=>{touch.delete(e.pointerId);gap=0});
 canvas.addEventListener('wheel',e=>{if(!st||view=='home')return;e.preventDefault();if(mapHands())zoomCity(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.0035))},{passive:false});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;panel.dataset.keys=1;
@@ -184,6 +193,6 @@ function route(){const h=decodeURIComponent(location.hash.slice(1)),[a,b]=h.spli
  document.body.dataset.view=view;for(const n of document.querySelectorAll('[data-nav]'))n.dataset.nav==(view=='set'?'home':view)?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current');
  if(view=='home'){home(me);scrollTo(0,was?homeAt:0)}else{if(was=='home'&&mode=='home')mode='';scrollTo(0,0);if(view=='set')openSet(a,Math.max(0,Math.min(4,parseInt(b)||0)),me);else if(view=='map')openMap(b,me);else if(view=='guess')guess(me);else ride(me)}}
 addEventListener('hashchange',route);
-document.addEventListener('visibilitychange',()=>{if(!st?.set)return;document.hidden?st.pause():st.play(tick)});
+document.addEventListener('visibilitychange',()=>{sound.hush(document.hidden);if(!st?.set)return;document.hidden?st.pause():st.play(tick)});
 window.APP={get st(){return st},get mode(){return mode},get step(){return step}};
 route();

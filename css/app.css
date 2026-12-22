@@ -13,6 +13,7 @@ h1,h2,h3{font-family:var(--title);font-weight:800;line-height:.94;letter-spacing
 #bar nav{display:flex;background:var(--river);border-radius:3px;padding:3px}
 #bar nav a{padding:10px 16px;min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:600;border-radius:2px;line-height:1}
 #bar nav a:hover{background:#ffffff1a}#bar nav a[aria-current]{background:var(--lit);color:var(--ink)}
+#snd{width:46px;min-height:44px;display:grid;place-items:center;border-radius:2px;padding:0;flex:none}#snd:hover{background:#ffffff1a}#snd .son,#snd[aria-pressed=true] .soff{display:none}#snd[aria-pressed=true] .son{display:inline}
 
 /* the stage */
 #stage{position:fixed;inset:0;height:100dvh;overflow:hidden;background:var(--river)}

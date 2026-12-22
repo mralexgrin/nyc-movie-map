@@ -13,5 +13,5 @@ export async function chrome({w=1280,h=800,scale=1,mobile=false}={}){
   async until(x,ms=15000){const t=Date.now();while(Date.now()-t<ms){try{if(await b.js(x))return}catch{}await new Promise(r=>setTimeout(r,60))}throw Error('timed out: '+x+' '+errors.join('\n'))},
   async snap(file,o={}){const r=await send('Page.captureScreenshot',{format:'jpeg',quality:86,...o});fs.writeFileSync(file,Buffer.from(r.result.data,'base64'))},
   sleep:ms=>new Promise(r=>setTimeout(r,ms)),
-  async close(){try{await send('Browser.close')}catch{}p.kill();setTimeout(()=>fs.rmSync(dir,{recursive:true,force:true}),300)}};
+  async close(){try{await send('Browser.close')}catch{}p.kill();setTimeout(()=>fs.rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:200}),300)}};
  await b.size(w,h,{scale,mobile});return b}
